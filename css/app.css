@@ -14,7 +14,7 @@
 [hidden]{display:none !important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding-bottom:60px}
 input,select,textarea{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.9rem}
-input[type="checkbox"]{width:auto;margin:0 8px 0 0}
+input[type="checkbox"],input[type="radio"]{width:auto;margin:0 8px 0 0}
 label{font-size:.78rem;color:var(--muted);display:block}
 label.casilla{display:flex;align-items:center;font-size:.86rem;color:var(--ink);margin-top:10px}
 h1{font-size:1.4rem;margin:0 0 4px;color:var(--accent-dark)}
@@ -80,3 +80,47 @@ main{max-width:760px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+
+/* Navegación de cinco entradas y subnavegación de cada una (3.1). */
+nav#subtabs{max-width:760px;margin:0 auto;padding:0 18px 8px;display:flex;gap:6px;overflow-x:auto}
+nav#subtabs button{flex:0 0 auto;white-space:nowrap;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--muted);font-size:.78rem;cursor:pointer}
+nav#subtabs button.on{background:var(--accent-light);color:var(--accent-dark);border-color:var(--accent)}
+.banner .frase-paquete{font-weight:600;word-break:break-all}
+@media (max-width:700px){
+  body{padding-bottom:76px}
+  nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:none;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--border)}
+  nav#tabs button{flex:1 1 0;padding:10px 4px;font-size:.78rem}
+}
+@media (min-width:900px){
+  body{padding-left:190px}
+  nav#tabs{position:fixed;left:0;top:0;bottom:0;width:180px;max-width:none;margin:0;padding:18px 10px;flex-direction:column;gap:8px;background:var(--panel);border-right:1px solid var(--border)}
+  nav#tabs button{flex:0 0 auto;text-align:left;padding:11px 12px}
+  .cabecera,nav#subtabs,main{max-width:900px}
+}
+
+/* Integración W6: filtro por técnica, conversación de ensayo, protocolo de crisis, banda en el Taller y tendencia del cuerpo. */
+.sim-filtros{align-items:flex-end}
+.sim-filtros label{flex:1 1 180px}
+.sim-conversacion{margin-top:24px;padding-top:8px;border-top:1px solid var(--border)}
+.sim-hilo{margin:10px 0}
+.sim-msg{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:.9rem}
+.sim-msg-persona{background:var(--accent-light);margin-left:24px}
+.sim-msg-personaje{background:var(--panel);border:1px solid var(--border);margin-right:24px}
+.sim-msg-sistema{color:var(--muted);font-size:.84rem;padding:2px 0}
+.sim-msg-quien{color:var(--accent-dark)}
+.sim-crisis{background:var(--accent-light);border:2px solid var(--accent);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+.sim-crisis-pasos li{margin:8px 0}
+.sim-crisis-peligro{font-weight:600}
+.tl-btn-banda{margin-top:14px}
+.tendencia-cuerpo ul{margin:4px 0 8px;padding-left:20px}
+
+/* Guardia de crisis: botón fijo siempre visible y protocolo que cubre la pantalla. */
+.ayuda-ahora{position:fixed;top:8px;right:8px;z-index:60;padding:8px 12px;border-radius:9px;border:2px solid var(--danger);background:var(--panel);color:var(--ink);font-size:.82rem;font-weight:600;cursor:pointer}
+.ayuda-ahora:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cabecera{padding-right:170px}
+.crisis-fondo{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);overflow-y:auto;padding:16px}
+.crisis-caja{max-width:560px;margin:0 auto;background:var(--panel);color:var(--ink);border:2px solid var(--accent);border-radius:12px;padding:18px}
+.crisis-titulo{font-size:1.2rem;margin:0 0 12px;color:var(--accent-dark)}
+.crisis-pasos li{margin:8px 0}
+.crisis-peligro{font-weight:600}
+.crisis-entiendo{margin-top:12px;width:100%}

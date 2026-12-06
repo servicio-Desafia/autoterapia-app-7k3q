@@ -1,0 +1,32 @@
+/* Estilos del modo del psicólogo (ui-lector.js). Solo clases con prefijo lc-. Usan las variables de app.css. */
+.lc-raiz{margin:0}
+.lc-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.lc-nav .lc-nav-boton{width:auto;margin-top:0;padding:8px 12px;font-size:.88rem}
+.lc-nav .lc-activa{background:var(--accent-light);border-color:var(--accent);color:var(--accent-dark);font-weight:600}
+.lc-pantalla{margin:0}
+.lc-titulo{margin:0 0 6px}
+.lc-subtitulo{font-size:.85rem;color:var(--muted);margin:14px 0 4px}
+.lc-texto{margin:6px 0;font-size:.92rem;overflow-wrap:anywhere}
+.lc-nota{margin:4px 0;font-size:.8rem;color:var(--muted)}
+.lc-aviso,.lc-mensaje,.lc-urgencias,.lc-medicacion{margin:12px 0}
+.lc-errores{border-left:4px solid var(--danger);margin:12px 0}
+.lc-error{margin:0 0 4px;color:var(--danger);font-size:.86rem}
+.lc-vacio{margin:10px 0}
+.lc-bloque{margin:10px 0;padding-top:6px;border-top:1px solid var(--border)}
+.lc-lista{margin:4px 0 0;padding-left:20px;font-size:.86rem}
+.lc-lista li{margin:4px 0;overflow-wrap:anywhere}
+.lc-paquetes{list-style:none;padding-left:0}
+.lc-paquete{padding:8px 0;border-top:1px solid var(--border)}
+.lc-actual{background:var(--accent-light)}
+.lc-abrir,.lc-form,.lc-tarea,.lc-test,.lc-modulo,.lc-retiro,.lc-sello,.lc-verificacion{margin:12px 0;padding:14px}
+.lc-campo{display:block;margin-top:10px}
+.lc-rotulo{display:block;color:var(--muted);font-size:.78rem}
+.lc-control{font-size:.9rem;width:100%;box-sizing:border-box}
+.lc-area{min-height:84px}
+.lc-casilla{display:flex;gap:8px;align-items:center;margin-top:10px}
+.lc-item{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lc-boton{width:auto;margin-top:8px}
+@media (max-width:520px){
+  .lc-nav .lc-nav-boton{flex:1 1 40%}
+  .lc-item{flex-direction:column;align-items:stretch}
+}

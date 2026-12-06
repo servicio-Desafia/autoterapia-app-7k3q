@@ -31,18 +31,46 @@ const TIPOS_FUENTE = ["documento", "notas_estudio", "decision_diseno"];
 const COLECCIONES_CASO = ["diario", "estudio", "sesiones", "sesion_corta", "bienestar"];
 const PREFIJOS = { diario: "d_", estudio: "e_", sesiones: "s_", sesion_corta: "c_" };
 const CAMPOS_CIFRAS = ["fc_basal", "vfc_basal", "min_pico", "fc_pico", "fc_cierre", "vfc_cierre"];
-const IDS_CASOS = ["caso-0401", "caso-0402", "caso-0403", "caso-0404", "caso-0405", "caso-0406", "caso-0407", "caso-0408", "caso-0409", "caso-0410"];
+// caso-0401 a caso-0410 vienen del documento de simulaciones; caso-0411 a caso-0442 son borradores nuevos
+// (caso-0431 a caso-0442: autoconstelación, autocoaching y autoárbol, cuatro variantes de cada técnica).
+const TOTAL_CASOS = 42;
+const IDS_CASOS = Array.from({ length: TOTAL_CASOS }, (_, i) => "caso-04" + String(i + 1).padStart(2, "0"));
 const IDS_CARGA = ["caso-0502", "caso-0503"];
 const PREFIJO_NOTAS = "Según las notas de estudio";
+const ESTADO_BORRADOR = "borrador_sin_validar";
+const RESISTENCIAS = ["baja", "media", "alta"];
+// Modelo de la traza: «trazas-1» (trazas.js, por defecto) o «fisio-1» (fisio.js). Los casos de autoárbol, que no son
+// sesión profunda, llevan traza solo con el modelo fisio-1.
+const MODELOS_TRAZA = ["trazas-1", "fisio-1"];
+const FORMATOS_ARBOL_CON_TRAZA = ["cultivo", "accion"];
+// Cada zona de ensayo trae al menos un caso que sale bien, uno que se pausa por activación y uno con parte reactiva.
+const ZONAS_DE_ENSAYO = ["reactiva", "construccion", "cultivo"];
+const VARIACIONES_POR_ZONA = ["sale_bien", "activacion_alta_pausa", "parte_reactiva"];
 
-// Lo que ningún paso de carga pesada puede proponer (sin distinguir mayúsculas ni tildes).
-const PROHIBIDOS_CARGA = ["constel", "silla vac", "focusing", "soltar"];
+// Lo que ningún paso de carga pesada puede proponer (sin distinguir mayúsculas, tildes, espacios dobles, guiones ni
+// caracteres invisibles; cubre plurales y conjugaciones: «sillas vacías», «soltando», «suelta», «soltemos»).
+const PROHIBIDOS_CARGA = [
+  ["constel", /constel/],
+  ["silla vac", /silla\w*\s?vac/],
+  ["focusing", /focusing/],
+  ["soltar", /\b(solt|suelt)/],
+];
+
+// Medicación, diagnóstico y tratamiento no se simulan: ante eso se remite al psicólogo y al profesional tratante.
+const VEDADOS_SALUD = ["medicaci", "medicament", "medico", "pastilla", "antidepres", "psiquiatr", "diagnostic", "farmac", "tratamiento"];
 
 function plano(texto) {
   return String(texto)
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
+}
+
+// Como plano(), y además sin caracteres invisibles y con espacios, guiones y guiones bajos reducidos a un espacio.
+function planoCompacto(texto) {
+  return plano(texto)
+    .replace(/[\u200b-\u200d\u2060\ufeff]/g, "")
+    .replace(/[\s_-]+/g, " ");
 }
 
 function esObjeto(x) {
@@ -78,9 +106,9 @@ export function pasosProhibidos(caso) {
   const hallados = [];
   const pasos = caso && Array.isArray(caso.pasos) ? caso.pasos : [];
   pasos.forEach((paso, i) => {
-    const todo = plano([...textosDe(paso)].join(" | "));
-    for (const palabra of PROHIBIDOS_CARGA) {
-      if (todo.includes(palabra)) hallados.push(`paso ${paso && paso.n !== undefined ? paso.n : i + 1}: «${palabra}»`);
+    const todo = planoCompacto([...textosDe(paso)].join(" | "));
+    for (const [palabra, patron] of PROHIBIDOS_CARGA) {
+      if (patron.test(todo)) hallados.push(`paso ${paso && paso.n !== undefined ? paso.n : i + 1}: «${palabra}»`);
     }
   });
   return hallados;
@@ -90,6 +118,8 @@ export function validarCaso(caso, opciones) {
   const errores = [];
   const err = (m) => errores.push(m);
   const niveles = opciones && Array.isArray(opciones.niveles) ? opciones.niveles : TODOS_LOS_NIVELES;
+  // exigirV2: el caso trae ramas escritas, ficha de voz y quien lo revisó (lo exige validarBanco).
+  const exigirV2 = Boolean(opciones && opciones.exigirV2);
   const cargaPesada = opciones && Array.isArray(opciones.cargaPesada) ? opciones.cargaPesada : NIVELES_POR_ZONA.carga_pesada;
 
   if (!esObjeto(caso)) return { ok: false, errores: ["El caso no es un objeto."] };
@@ -112,13 +142,30 @@ export function validarCaso(caso, opciones) {
     e("nivel desconocido.");
   } else if (caso.zona === "carga_pesada") {
     if (!cargaPesada.includes(caso.nivel)) e("el nivel no es de carga pesada.");
-  } else if (NIVELES_POR_ZONA[caso.zona]) {
+  } else if (Object.hasOwn(NIVELES_POR_ZONA, caso.zona)) {
     if (!NIVELES_POR_ZONA[caso.zona].includes(caso.nivel) || cargaPesada.includes(caso.nivel)) {
       e(`el nivel «${caso.nivel}» no pertenece a la zona «${caso.zona}».`);
     }
   }
 
   if (typeof caso.cifras_ejemplo !== "boolean") e("cifras_ejemplo debe ser verdadero o falso.");
+
+  // Ficha de voz y revisión: el caso declara cómo habla la persona y quién lo validó.
+  if (caso.ficha_voz === undefined || caso.ficha_voz === null) {
+    if (exigirV2) e("falta la ficha de voz.");
+  } else {
+    const f = caso.ficha_voz;
+    if (!esObjeto(f) || !esTexto(f.registro) || f.registro.trim() === "" || !RESISTENCIAS.includes(f.resistencia) || !Array.isArray(f.muletillas) || !f.muletillas.every(esTexto)) {
+      e("ficha_voz debe traer registro, resistencia (baja, media o alta) y muletillas.");
+    }
+  }
+  if (caso.revisado_por === undefined) {
+    if (exigirV2) e("falta «revisado_por» (vacío mientras no lo valide el psicólogo).");
+  } else if (!esTexto(caso.revisado_por)) {
+    e("revisado_por debe ser texto.");
+  } else if (caso.revisado_por.trim() === "" && caso.estado !== ESTADO_BORRADOR && exigirV2) {
+    e(`un caso que nadie revisó es «${ESTADO_BORRADOR}».`);
+  }
 
   // Pasos
   if (!Array.isArray(caso.pasos) || caso.pasos.length === 0) {
@@ -134,12 +181,33 @@ export function validarCaso(caso, opciones) {
         const d = p.decision;
         if (!esObjeto(d) || !esTexto(d.pregunta) || !RESPUESTAS.includes(d.respuesta_del_caso) || !SIGUE_EN.includes(d.sigue_en)) {
           e(`paso ${i + 1}: decisión mal formada.`);
+        } else {
+          const rama = d.si_responde_distinto;
+          if (rama === undefined || rama === null) {
+            if (exigirV2) e(`paso ${i + 1}: la decisión no trae la rama escrita (si_responde_distinto).`);
+          } else if (
+            !esObjeto(rama) ||
+            !esTexto(rama.texto) ||
+            rama.texto.trim() === "" ||
+            !esTexto(rama.regla) ||
+            rama.regla.trim() === "" ||
+            !TIPOS_FUENTE.includes(rama.tipo)
+          ) {
+            e(`paso ${i + 1}: la rama debe traer texto, regla y tipo.`);
+          } else if ((caso.formato === "carga_pesada" || d.sigue_en === "detener_carga_pesada") && PROHIBIDOS_CARGA.some(([, patron]) => patron.test(planoCompacto(rama.texto)))) {
+            e(`paso ${i + 1}: una rama de carga pesada no puede proponer ese trabajo.`);
+          }
         }
       }
     });
   }
   if (caso.formato === "carga_pesada") {
     for (const h of pasosProhibidos(caso)) e(`un caso de carga pesada no puede proponer ese trabajo (${h}).`);
+  }
+
+  // La autoconstelación solo va dentro de la sesión profunda y en la zona reactiva (nunca en carga pesada).
+  if (Array.isArray(caso.pasos) && caso.pasos.some((p) => esObjeto(p) && esTexto(p.nombre) && /constel/.test(plano(p.nombre)))) {
+    if (caso.formato !== "sesion_profunda" || caso.zona !== "reactiva") e("la autoconstelación solo va dentro de la sesión profunda y en la zona reactiva.");
   }
 
   // Registros
@@ -184,11 +252,13 @@ export function validarCaso(caso, opciones) {
     }
   }
 
-  // Traza: objeto o null; solo la sesión profunda la lleva.
+  // Traza: objeto o null. La lleva la sesión profunda y, con el modelo fisio-1, el autoárbol (cultivo o acción).
   if (caso.traza === null) {
     if (caso.formato === "sesion_profunda") e("una sesión profunda lleva traza.");
   } else if (esObjeto(caso.traza)) {
-    if (caso.formato !== "sesion_profunda") e("solo la sesión profunda lleva traza.");
+    const deArbol = FORMATOS_ARBOL_CON_TRAZA.includes(caso.formato) && caso.traza.modelo === "fisio-1";
+    if (caso.formato !== "sesion_profunda" && !deArbol) e("solo la sesión profunda lleva traza; el autoárbol la lleva con el modelo fisio-1.");
+    if (caso.traza.modelo !== undefined && !MODELOS_TRAZA.includes(caso.traza.modelo)) e("traza: modelo desconocido.");
     if (!ESCENARIOS.includes(caso.traza.escenario)) e("traza: escenario desconocido.");
     if (!Number.isInteger(caso.traza.semilla)) e("traza: la semilla debe ser un entero.");
   } else {
@@ -236,6 +306,15 @@ export function validarCaso(caso, opciones) {
     }
   }
 
+  // Medicación, diagnóstico y tratamiento: nunca en un caso ni en una rama.
+  for (const t of textosDe(caso)) {
+    const bajo = plano(t);
+    if (VEDADOS_SALUD.some((w) => bajo.includes(w))) {
+      e("el texto toca medicación, diagnóstico o tratamiento; eso se remite al psicólogo y al profesional tratante, y no se simula.");
+      break;
+    }
+  }
+
   // Nombre propio del psicólogo: nunca fijo.
   for (const t of textosDe(caso)) {
     if (t.includes("Did" + "ier")) {
@@ -255,7 +334,7 @@ export function validarBanco(banco) {
 
   const casos = Array.isArray(banco.casos) ? banco.casos : null;
   const carga = Array.isArray(banco.carga_pesada) ? banco.carga_pesada : null;
-  if (!casos || casos.length !== 10) errores.push("casos debe traer exactamente 10 casos.");
+  if (!casos || casos.length !== TOTAL_CASOS) errores.push(`casos debe traer exactamente ${TOTAL_CASOS} casos.`);
   if (!carga || carga.length !== 2) errores.push("carga_pesada debe traer exactamente 2 casos.");
 
   const idsEsperados = (lista, esperados, nombre) => {
@@ -271,18 +350,24 @@ export function validarBanco(banco) {
 
   if (casos) {
     casos.forEach((c) => {
-      const r = validarCaso(c);
+      const r = validarCaso(c, { exigirV2: true });
       errores.push(...r.errores);
       if (esObjeto(c) && (c.zona === "carga_pesada" || c.formato === "carga_pesada")) {
         errores.push(`${c.id}: un caso de «casos» no es de carga pesada.`);
       }
     });
+    // La mitad o más no sale bien: el banco no enseña que todo sale bien.
     const distintas = casos.filter((c) => esObjeto(c) && c.variacion !== "sale_bien").length;
-    if (distintas < 5) errores.push("al menos 5 de los 10 casos deben tener una variación distinta de sale_bien.");
+    if (distintas * 2 < TOTAL_CASOS) errores.push(`al menos ${TOTAL_CASOS / 2} de los ${TOTAL_CASOS} casos deben tener una variación distinta de sale_bien.`);
+    // Cobertura: cada zona de ensayo trae las tres variaciones.
+    for (const zona of ZONAS_DE_ENSAYO) {
+      const vistas = new Set(casos.filter((c) => esObjeto(c) && c.zona === zona).map((c) => c.variacion));
+      for (const v of VARIACIONES_POR_ZONA) if (!vistas.has(v)) errores.push(`la zona «${zona}» no trae un caso con la variación «${v}».`);
+    }
   }
   if (carga) {
     carga.forEach((c) => {
-      const r = validarCaso(c);
+      const r = validarCaso(c, { exigirV2: true });
       errores.push(...r.errores);
       if (esObjeto(c) && (c.zona !== "carga_pesada" || c.formato !== "carga_pesada")) {
         errores.push(`${c.id}: un caso de carga_pesada debe ser de zona y formato carga_pesada.`);

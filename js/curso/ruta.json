@@ -1,0 +1,476 @@
+{
+  "version_ruta": "1",
+  "validacion": "pendiente de validar con el psicólogo",
+  "modulos": [
+    {
+      "id": "mc_m01_marco",
+      "ruta": "comun",
+      "orden": "1",
+      "titulo": "Qué es la app, qué no es y cuándo parar",
+      "resumen": "Conocer las reglas que no se negocian: privacidad en el dispositivo, mapa que ubica temas, carga pesada con el psicólogo y señales para parar.",
+      "cuerpo": "Para qué sirve\nConocer las reglas que no se negocian: privacidad en el dispositivo, mapa que ubica temas, carga pesada con el psicólogo y señales para parar.\n\nQué se hace\nEscribir a mano las cuatro señales para parar una sesión y las dos señales de pausa entre sesiones. Abrir la app, ir a Ajustes y revisar cómo aparece «tu psicólogo». Hacer una vez la práctica de tres minutos con un tema leve.\n\nPara pensar\n1. ¿Por qué el mapa ubica temas y no califica a la persona?\n2. ¿Qué se hace a solas con un tema de vergüenza, culpa, apatía o sufrimiento?\n3. Nombre las señales para parar durante una sesión.\n4. ¿Qué se hace si aparecen ideas de hacerse daño?\n\nCómo sabes que quedó claro\nExplica con sus palabras las reglas y las señales de parada sin mirar el texto, y sabe a quién acudir si algo no cede.\n\nEn la app\nDiario y Ajustes: Las reglas de este módulo son las que la app muestra en el aviso del mapa y en el bloque «Esto no se trabaja a solas».\n\nLímite\nLa regla de carga pesada depende de que la persona clasifique bien el tema. La app no lo detecta.\n\nLecturas de apoyo\n- Muestra que hasta las prácticas suaves traen efectos no deseados en una parte de quienes las hacen. (DOI 10.1177/2167702621996340)\n- Para {psicologo}: Ordena qué cuenta como daño en programas de práctica contemplativa y cómo vigilarlo. (DOI 10.1016/j.cpr.2019.01.001)\n\nEste módulo se lee con {psicologo}. A solas no se hace ningún ejercicio sobre vergüenza, culpa, apatía o sufrimiento.",
+      "fuentes": [
+        {
+          "cita": "(2021). Defining and measuring meditation-related adverse effects in mindfulness-based programs. Clinical Psychological Science, 9(6), 1185-1204.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1177/2167702621996340"
+        },
+        {
+          "cita": "(2019). Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings. Clinical Psychology Review, 71, 101-114.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1016/j.cpr.2019.01.001"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "app_diseno",
+      "requiere_psicologo": "si",
+      "estado_contenido": "borrador",
+      "tipo_practica": "llevar_a_sesion",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m02_respiracion_vfc",
+      "ruta": "comun",
+      "orden": "2",
+      "titulo": "Respiración lenta y variabilidad de la frecuencia cardíaca",
+      "resumen": "Distinguir el fenómeno (variabilidad), el índice (RMSSD) y la coherencia, y saber qué se puede leer y qué no en un registro hecho en casa.",
+      "cuerpo": "Para qué sirve\nDistinguir el fenómeno (variabilidad), el índice (RMSSD) y la coherencia, y saber qué se puede leer y qué no en un registro hecho en casa.\n\nQué se hace\nTres días seguidos: sentado, misma hora, medir cinco minutos de basal con respiración normal y luego tres minutos con el marcapasos de respiración lenta. Anotar postura, hora y si hubo movimiento. No comparar el número de un día con el de otro como si fuera un resultado.\n\nPara pensar\n1. Explique la diferencia entre variabilidad, RMSSD y coherencia cardíaca.\n2. ¿Por qué no se compara una basal de cinco minutos con un cierre de un minuto?\n3. ¿Qué hace más confiable un registro en casa?\n4. ¿Por qué la frecuencia de resonancia no es siempre seis respiraciones por minuto?\n5. Alguien dice que su variabilidad subió y que eso prueba que la sesión sirvió. ¿Qué responde?\n\nCómo sabes que quedó claro\nHace un registro con protocolo fijo y explica por qué el dato es tendencia personal y no diagnóstico.\n\nEn la app\nSesión profunda: La app lee la banda de pecho por Bluetooth, calcula el RMSSD y muestra el marcapasos. La nota de la gráfica dice que no hay valor bueno ni meta.\n\nLímite\nLa banda y el cálculo no se han probado todavía con el equipo real del usuario. La app no interpreta el dato.\n\nLecturas de apoyo\n- Define las métricas, los valores de referencia y las advertencias de contexto. (DOI 10.3389/fpubh.2017.00258)\n- Resume qué efecto tiene la respiración lenta voluntaria sobre el pulso y la variabilidad. (DOI 10.1016/j.neubiorev.2022.104711)\n- Para {psicologo}: Advierte sobre los registros muy cortos y por qué no reemplazan a los de cinco minutos. (DOI 10.1049/htl.2017.0090)\n- Para {psicologo}: Describe cómo se busca la frecuencia de resonancia de cada persona. (DOI 10.3389/fnins.2020.570400)\n- Para {psicologo}: Lista lo mínimo que hay que anotar para que un registro se pueda interpretar. (DOI 10.1038/tp.2016.73)\n- Para {psicologo}: Compara la señal de intervalos de la banda de pecho con un Holter, en diez personas, en reposo y en ejercicio. (DOI 10.1007/s00421-019-04142-5)",
+      "fuentes": [
+        {
+          "cita": "(2017). An Overview of Heart Rate Variability Metrics and Norms. Frontiers in Public Health, 5, 258.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.3389/fpubh.2017.00258"
+        },
+        {
+          "cita": "(2022). Effects of voluntary slow breathing on heart rate and heart rate variability: A systematic review and a meta-analysis. Neuroscience & Biobehavioral Reviews, 138, 104711.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1016/j.neubiorev.2022.104711"
+        },
+        {
+          "cita": "(2018). Are ultra-short heart rate variability features good surrogates of short-term ones? State-of-the-art review and recommendations. Healthcare Technology Letters, 5(3), 94-100.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1049/htl.2017.0090"
+        },
+        {
+          "cita": "(2020). A Practical Guide to Resonance Frequency Assessment for Heart Rate Variability Biofeedback. Frontiers in Neuroscience, 14, 570400.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.3389/fnins.2020.570400"
+        },
+        {
+          "cita": "(2016). Guidelines for Reporting Articles on Psychiatry and Heart rate variability (GRAPH): recommendations to advance research communication. Translational Psychiatry, 6(5), e803.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1038/tp.2016.73"
+        },
+        {
+          "cita": "(2019). RR interval signal quality of a heart rate monitor and an ECG Holter at rest and during exercise. European Journal of Applied Physiology, 119(7), 1525-1532.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1007/s00421-019-04142-5"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "vfc_coherencia",
+      "requiere_psicologo": "",
+      "estado_contenido": "borrador",
+      "tipo_practica": "practica",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m03_nombrar_registrar",
+      "ruta": "comun",
+      "orden": "3",
+      "titulo": "Nombrar la emoción y registrar",
+      "resumen": "Entender qué es regular una emoción, qué aporta ponerle nombre y por qué el diario de un minuto no es escritura expresiva.",
+      "cuerpo": "Para qué sirve\nEntender qué es regular una emoción, qué aporta ponerle nombre y por qué el diario de un minuto no es escritura expresiva.\n\nQué se hace\nSiete días de diario de un minuto: emoción, nivel del mapa y qué hice con ella. Al final, leer la semana y anotar dos emociones que se repiten, sin buscarles causa.\n\nPara pensar\n1. Distinga regulación emocional, etiquetado afectivo y escritura expresiva.\n2. ¿Por qué un diario de un minuto no es escritura expresiva?\n3. ¿Qué dicen los metaanálisis sobre la escritura expresiva?\n4. ¿Por qué el nivel del mapa no mide la regulación?\n5. «Escribí y me sentí peor; entonces no sirve». ¿Qué responde?\n\nCómo sabes que quedó claro\nLleva el diario una semana y distingue nombrar una emoción de explicarla o de darle vueltas.\n\nEn la app\nDiario: El diario pide emoción, nivel y qué se hizo con ella. La revisión semanal cuenta temas; no saca notas de la persona.\n\nLímite\nLa evidencia del etiquetado viene de laboratorio y de ensayos con guía. No hay estudio de este diario.\n\nLecturas de apoyo\n- Resume el modelo de proceso de la regulación emocional y sus salvedades. (DOI 10.1037/emo0000703)\n- Para {psicologo}: Ensayo sobre ponerle palabras a la emoción durante una exposición. (DOI 10.1016/j.brat.2015.03.004)\n- Para {psicologo}: Ejemplo claro de resultado nulo de la escritura expresiva en una población concreta. (DOI 10.1002/pon.3802)\n- Para {psicologo}: Compara el efecto de las distintas estrategias de regulación. (DOI 10.1037/a0027600)",
+      "fuentes": [
+        {
+          "cita": "(2020). Emotion regulation. Emotion, 20(1), 1-9.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1037/emo0000703"
+        },
+        {
+          "cita": "(2015). Affect labeling enhances exposure effectiveness for public speaking anxiety. Behaviour Research and Therapy, 68, 27-36.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1016/j.brat.2015.03.004"
+        },
+        {
+          "cita": "(2015). The effect of expressive writing intervention on psychological and physical health outcomes in cancer patients—a systematic review and meta-analysis. Psycho-Oncology, 24(11), 1349-1359.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1002/pon.3802"
+        },
+        {
+          "cita": "(2012). Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation. Psychological Bulletin, 138(4), 775-808.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1037/a0027600"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "escritura_expresiva",
+      "requiere_psicologo": "",
+      "estado_contenido": "borrador",
+      "tipo_practica": "practica",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m04_aceptar_rumiar",
+      "ruta": "comun",
+      "orden": "4",
+      "titulo": "Aceptar, suprimir y dar vueltas",
+      "resumen": "Separar aceptar de suprimir y de resignarse, reconocer la rumiación y conocer los efectos no deseados de las prácticas contemplativas.",
+      "cuerpo": "Para qué sirve\nSeparar aceptar de suprimir y de resignarse, reconocer la rumiación y conocer los efectos no deseados de las prácticas contemplativas.\n\nQué se hace\nEn la revisión semanal, poner un límite de diez minutos. Marcar cada vez que la mente repasa lo mismo sin llegar a nada. Al sonar el límite, cerrar y anotar una sola cosa para llevar a la sesión.\n\nPara pensar\n1. Explique la diferencia entre aceptar, suprimir y resignarse.\n2. ¿Por qué las cifras de efectos adversos varían tanto entre estudios?\n3. La app no enseña un programa de ocho semanas. ¿Qué implica?\n4. Proponga una regla para que la revisión semanal no se vuelva rumiación.\n5. ¿Por qué el nivel «aceptación» del mapa no es la aceptación de la investigación?\n\nCómo sabes que quedó claro\nReconoce en su propia semana un momento de rumiación y aplica una regla para cortarlo.\n\nEn la app\nRevisión semanal: La revisión arma la lista «Para llevar a tu psicólogo». Su función es escoger temas, no repasarlos.\n\nLímite\n«Soltar» viene del lenguaje del mapa de niveles. La investigación habla de menos malestar, no de disolver la emoción.\n\nLecturas de apoyo\n- Revisión de referencia sobre la rumiación y sus consecuencias. (DOI 10.1111/j.1745-6924.2008.00088.x)\n- Revisión sistemática de efectos adversos en prácticas de meditación. (DOI 10.1111/acps.13225)\n- Para {psicologo}: Actualiza causas, mecanismos y tratamiento de la rumiación. (DOI 10.1016/j.brat.2020.103573)\n- Para {psicologo}: Encuesta poblacional sobre efectos adversos de la meditación. (DOI 10.1080/10503307.2021.1933646)\n- Para {psicologo}: Encuesta multicéntrica sobre efectos no deseados. Evidencia limitada. (DOI 10.1371/journal.pone.0183137)",
+      "fuentes": [
+        {
+          "cita": "(2008). Rethinking rumination. Perspectives on Psychological Science, 3(5), 400-424.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1111/j.1745-6924.2008.00088.x"
+        },
+        {
+          "cita": "(2020). Adverse events in meditation practices and meditation-based therapies: a systematic review. Acta Psychiatrica Scandinavica, 142(5), 374-393.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1111/acps.13225"
+        },
+        {
+          "cita": "(2020). Reflecting on rumination: Consequences, causes, mechanisms and treatment of rumination. Behaviour Research and Therapy, 127, 103573.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1016/j.brat.2020.103573"
+        },
+        {
+          "cita": "(2022). Prevalence of meditation-related adverse effects in a population-based sample in the United States. Psychotherapy Research, 32(3), 291-305.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1080/10503307.2021.1933646"
+        },
+        {
+          "cita": "(2017). Unwanted effects: Is there a negative side of meditation? A multicentre survey. PLoS ONE, 12(9), e0183137.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1371/journal.pone.0183137"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "aceptacion_regulacion",
+      "requiere_psicologo": "",
+      "estado_contenido": "borrador",
+      "tipo_practica": "practica",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m05_arbol",
+      "ruta": "persona",
+      "orden": "5",
+      "titulo": "Postura del árbol",
+      "resumen": "Aprender la postura de pie como forma de regular el cuerpo y saber qué evidencia tiene y cuál no.",
+      "cuerpo": "Para qué sirve\nAprender la postura de pie como forma de regular el cuerpo y saber qué evidencia tiene y cuál no.\n\nQué se hace\nCinco días: tres a cinco minutos de pie, rodillas sueltas, brazos como si rodearan un tronco, respiración tranquila. Anotar en el diario una sensación del cuerpo antes y otra después. Parar si hay mareo o dolor.\n\nPara pensar\n1. ¿Por qué «postura del árbol» y zhan zhuang no son exactamente lo mismo?\n2. ¿Qué diferencia hay entre la evidencia del qigong y la del zhan zhuang?\n3. ¿Para qué sirve un grupo de comparación con postura normal?\n4. ¿Qué significa que el grado sea «limitada»?\n5. ¿Por qué el árbol no se usa para trabajar carga pesada?\n\nCómo sabes que quedó claro\nSostiene la postura unos minutos sin forzar y describe lo que siente en el cuerpo con palabras sencillas.\n\nEn la app\nSesión corta: El árbol es el primer paso de la sesión corta. Sirve para llegar al cuerpo antes de mirar el tema.\n\nLímite\nNo hay estudio de la postura como paso de una sesión como esta.\n\nLecturas de apoyo\n- Metaanálisis de qigong para estrés y ansiedad en adultos sanos. Evidencia limitada. (DOI 10.1186/1472-6882-14-8)\n- Para {psicologo}: Protocolo con cuatro grupos, pensado para separar la postura de la respiración. (DOI 10.1186/s12906-024-04544-9)\n- Para {psicologo}: Otro protocolo de ensayo de la postura de tres círculos, en universitarios. (DOI 10.1097/MD.0000000000026368)\n- Para {psicologo}: Panorama amplio de qigong y taichí. (DOI 10.4278/ajhp.081013-LIT-248)",
+      "fuentes": [
+        {
+          "cita": "(2014). Managing stress and anxiety through qigong exercise in healthy adults: a systematic review and meta-analysis of randomized controlled trials. BMC Complementary and Alternative Medicine, 14, 8.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1186/1472-6882-14-8"
+        },
+        {
+          "cita": "(2024). Efficacy and underlying mechanisms of three-circle post standing qigong on insomnia in college students: a four-arm, double-blind, randomized controlled trial protocol. BMC Complementary Medicine and Therapies, 24(1), 239.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1186/s12906-024-04544-9"
+        },
+        {
+          "cita": "(2021). The effect of three-circle post standing (Zhanzhuang) qigong on the physical and psychological well-being of college students: A randomized controlled trial. Medicine, 100(24), e26368.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1097/MD.0000000000026368"
+        },
+        {
+          "cita": "(2010). A Comprehensive Review of Health Benefits of Qigong and Tai Chi. American Journal of Health Promotion, 24(6), e1-e25.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.4278/ajhp.081013-LIT-248"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "qigong_arbol",
+      "requiere_psicologo": "",
+      "estado_contenido": "borrador",
+      "tipo_practica": "sesion_corta",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m06_dosificar",
+      "ruta": "comun",
+      "orden": "6",
+      "titulo": "Dosificar: margen de tolerancia y vuelta al cuerpo",
+      "resumen": "Usar la idea de dosis: acercarse poco al tema, volver al cuerpo y parar a tiempo. Saber que el margen de tolerancia es un modelo y no una medida.",
+      "cuerpo": "Para qué sirve\nUsar la idea de dosis: acercarse poco al tema, volver al cuerpo y parar a tiempo. Saber que el margen de tolerancia es un modelo y no una medida.\n\nQué se hace\nCon un tema leve de la zona reactiva: mirar el tema treinta segundos, volver un minuto a los pies y a la respiración, y repetir tres veces. Anotar en qué momento habría parado. No se hace con temas de carga pesada.\n\nPara pensar\n1. ¿Por qué «terapia somática» no es un solo método?\n2. Diferencie titulación, pendulación y descarga.\n3. ¿Por qué el margen de tolerancia no es una medida?\n4. «La teoría polivagal es la base científica de lo somático». Corrija.\n5. Diseñe una regla de seguridad que use la dosis sin aplicar el protocolo clínico.\n\nCómo sabes que quedó claro\nNota cuándo sube la activación y vuelve al cuerpo antes de seguir. Sabe decir «hasta aquí por hoy».\n\nEn la app\nSesión profunda: La app marca los picos de pulso durante la sesión. Son una señal para hacer pausa, no un juicio sobre la sesión.\n\nLímite\nLos métodos estudiados los aplica un terapeuta formado. La app toma solo la lógica de dosis. El trauma no se trabaja a solas.\n\nLecturas de apoyo\n- Ensayo de un método corporal para estrés postraumático, aplicado por terapeutas. Define titulación y pendulación. (DOI 10.1002/jts.22189)\n- Para {psicologo}: Metaanálisis de intervenciones orientadas al cuerpo y al movimiento. (DOI 10.1002/jts.22465)\n- Para {psicologo}: Revisión de alcance del mismo método. Evidencia limitada. (DOI 10.1080/20008198.2021.1929023)\n- Para {psicologo}: Texto teórico de los autores del método. No es evidencia de eficacia. (DOI 10.3389/fpsyg.2015.00093)\n- Para {psicologo}: Crítica de fondo a la teoría polivagal. (DOI 10.1016/j.biopsycho.2023.108589)",
+      "fuentes": [
+        {
+          "cita": "(2017). Somatic Experiencing for posttraumatic stress disorder: A randomized controlled outcome study. Journal of Traumatic Stress, 30(3), 304-312.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1002/jts.22189"
+        },
+        {
+          "cita": "(2019). Body- and Movement-Oriented Interventions for Posttraumatic Stress Disorder: A Systematic Review and Meta-Analysis. Journal of Traumatic Stress, 32(6), 967-976.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1002/jts.22465"
+        },
+        {
+          "cita": "(2021). Somatic experiencing – effectiveness and key factors of a body-oriented trauma therapy: A scoping literature review. European Journal of Psychotraumatology, 12(1), 1929023.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1080/20008198.2021.1929023"
+        },
+        {
+          "cita": "(2015). Somatic experiencing: Using interoception and proprioception as core elements of trauma therapy. Frontiers in Psychology, 6, 93.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.3389/fpsyg.2015.00093"
+        },
+        {
+          "cita": "(2023). Fundamental challenges and likely refutations of the five basic premises of the polyvagal theory. Biological Psychology, 180, 108589.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1016/j.biopsycho.2023.108589"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "somatica_tolerancia",
+      "requiere_psicologo": "",
+      "estado_contenido": "borrador",
+      "tipo_practica": "sesion_corta",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m07_focusing",
+      "ruta": "comun",
+      "orden": "7",
+      "titulo": "Sensación sentida (Focusing)",
+      "resumen": "Aprender a notar la sensación vaga del cuerpo sobre un asunto y ponerle una palabra o una imagen, sin explicarla.",
+      "cuerpo": "Para qué sirve\nAprender a notar la sensación vaga del cuerpo sobre un asunto y ponerle una palabra o una imagen, sin explicarla.\n\nQué se hace\nTres veces en la semana, diez minutos: elegir un asunto leve, preguntarle al cuerpo cómo lo lleva, esperar la sensación vaga y probar una palabra o imagen hasta que encaje. Si no llega nada, también cuenta.\n\nPara pensar\n1. ¿En qué se diferencia la sensación sentida de una explicación del problema?\n2. ¿Por qué los seis pasos son un andamio y no un protocolo rígido?\n3. «Si no sentí el viraje, no hice Focusing». Corrija.\n4. ¿Qué se puede afirmar sobre la evidencia del Focusing?\n5. Diseñe una regla de seguridad con los tres obstáculos.\n\nCómo sabes que quedó claro\nDescribe una sensación del cuerpo con una palabra o imagen propia y nota cuándo pasó a explicar en vez de sentir.\n\nEn la app\nSesión corta y Sesión profunda: Es el paso «sensación en el cuerpo» de la sesión corta y la pregunta «¿Qué palabra o imagen le puse a la sensación?» del guion.\n\nLímite\nLa descripción de los seis pasos sale de un texto público de la tradición y de un borrador. Falta contraste con el libro.\n\nLecturas de apoyo\n- Estudio sobre Focusing, sensación sentida y sentido de vida. Evidencia limitada. (DOI 10.1080/14779757.2022.2028660)\n- Para {psicologo}: Estudio correlacional sobre la actitud de Focusing. (DOI 10.1080/14779757.2018.1517659)\n- Para {psicologo}: Describe cómo se trabaja en terapia y nombra los tres obstáculos frecuentes. (DOI 10.1176/appi.psychotherapy.2007.61.3.271)",
+      "fuentes": [
+        {
+          "cita": "(2022). Focusing, the felt sense, and meaning in life. Person-Centered & Experiential Psychotherapies, 21(3), 250-268.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1080/14779757.2022.2028660"
+        },
+        {
+          "cita": "(2018). Focusing manner and posttraumatic growth. Person-Centered & Experiential Psychotherapies, 17(3), 191-200.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1080/14779757.2018.1517659"
+        },
+        {
+          "cita": "(2007). Focusing-Oriented Experiential Psychotherapy: How To Do It. American Journal of Psychotherapy, 61(3), 271-284.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1176/appi.psychotherapy.2007.61.3.271"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "focusing",
+      "requiere_psicologo": "",
+      "estado_contenido": "borrador",
+      "tipo_practica": "sesion_corta",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m08_silla_partes",
+      "ruta": "comun",
+      "orden": "8",
+      "titulo": "Silla vacía y partes internas",
+      "resumen": "Conocer el diálogo con sillas y la idea de partes, y sobre todo qué parte de eso no se hace a solas.",
+      "cuerpo": "Para qué sirve\nConocer el diálogo con sillas y la idea de partes, y sobre todo qué parte de eso no se hace a solas.\n\nQué se hace\nSolo con un tema leve y ya conversado con el psicólogo: decir en voz alta una frase desde una silla, cambiar de silla y responder una sola vez. Después preguntarse: ¿respondí desde la calma o desde una parte reactiva? Anotar y cerrar. Si un protector no quiere moverse, no se insiste.\n\nPara pensar\n1. Diferencie silla vacía y dos sillas.\n2. ¿Por qué expresar la emoción no es todo el proceso?\n3. ¿Por qué el modelo de partes pide ir primero con los protectores?\n4. ¿Qué toma la app del modelo de partes y qué no?\n5. «Hay muchos ensayos, así que está probado». Corrija.\n\nCómo sabes que quedó claro\nExplica qué de este módulo queda para la sesión con el psicólogo y hace el ejercicio breve sin pasar de una respuesta.\n\nEn la app\nSesión profunda: Corresponde a la pregunta del guion «¿Qué surgió en el diálogo? ¿Calma genuina o parte reactiva?».\n\nLímite\nEl trabajo con lo más vulnerable, con recuerdos de infancia o con trauma no se hace a solas. Una imagen que aparece no es un hecho.\n\nLecturas de apoyo\n- Revisión de ensayos sobre terapias experienciales con trabajo de sillas. (DOI 10.3389/fpsyg.2025.1692630)\n- Para {psicologo}: Revisión de la eficacia de la terapia Gestalt, en una revista de difusión limitada. (DOI 10.4236/jss.2019.76005)\n- Para {psicologo}: Metaanálisis que no halla ventaja de la terapia centrada en las emociones sobre otras psicoterapias. (DOI 10.1080/10503307.2026.2650152)\n- Para {psicologo}: Presenta los mecanismos que propone el modelo de partes. (DOI 10.3389/fpsyg.2026.1892071)\n- Para {psicologo}: Mira el papel del aislamiento en un tratamiento grupal del modelo de partes. (DOI 10.1038/s41598-026-62570-8)\n- Para {psicologo}: Encuesta sobre recuerdos recuperados en terapia. Sirve para la regla de no tomar la imagen por un hecho. (DOI 10.1080/09658211.2026.2714175)\n\nEste módulo se lee con {psicologo}. A solas no se hace ningún ejercicio sobre vergüenza, culpa, apatía o sufrimiento.",
+      "fuentes": [
+        {
+          "cita": "(2026). Experiential therapies including Chairwork: a systematic review of randomized controlled trials. Frontiers in Psychology, 16, 1692630.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.3389/fpsyg.2025.1692630"
+        },
+        {
+          "cita": "(2019). Gestalt Therapy Effectiveness: A Systematic Review of Empirical Evidence. Open Journal of Social Sciences, 7(6), 66-83.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.4236/jss.2019.76005"
+        },
+        {
+          "cita": "(2026). Emotion-focused therapy for distress-based psychopathology in adults: A systematic review and meta-analysis. Psychotherapy Research, en línea, 1-15.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1080/10503307.2026.2650152"
+        },
+        {
+          "cita": "(2026). Mechanistic targets of Internal Family Systems in the treatment of posttraumatic stress disorder. Frontiers in Psychology, 17, 1892071.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.3389/fpsyg.2026.1892071"
+        },
+        {
+          "cita": "(2026). The role of reduced sense of isolation in group-format PTSD treatment. Scientific Reports, 16, 30077.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1038/s41598-026-62570-8"
+        },
+        {
+          "cita": "(2026). Client-reported prevalence of repressed memory recovery in therapy: a representative U.K. sample. Memory, en línea, 1-21.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1080/09658211.2026.2714175"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "gestalt_silla",
+      "requiere_psicologo": "si",
+      "estado_contenido": "borrador",
+      "tipo_practica": "llevar_a_sesion",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m09_autoconstelacion",
+      "ruta": "comun",
+      "orden": "9",
+      "titulo": "Autoconstelación con marcas en el piso",
+      "resumen": "Entender qué es una autoconstelación, por qué su evidencia está en disputa y por qué lo que aparece es simbólico.",
+      "cuerpo": "Para qué sirve\nEntender qué es una autoconstelación, por qué su evidencia está en disputa y por qué lo que aparece es simbólico.\n\nQué se hace\nCon un tema leve: poner dos marcas en el piso (yo y el asunto), pararse en cada una un minuto y anotar la sensación del cuerpo. No sacar conclusiones sobre personas reales. Lo que surja se lleva a la sesión antes de actuar.\n\nPara pensar\n1. Diferencie una constelación en grupo de una autoconstelación.\n2. ¿Por qué se dice que la evidencia está en disputa?\n3. ¿Qué significa «lo simbólico no es diagnóstico»?\n4. «Un ensayo aleatorizado demostró que funciona». Corrija.\n5. Diseñe una regla de seguridad para esta práctica.\n\nCómo sabes que quedó claro\nHace el ejercicio sin sacar conclusiones sobre personas reales y sabe qué lleva a la sesión.\n\nEn la app\nSesión profunda: Son las preguntas del guion sobre anclas o posiciones y sobre lo que se sintió en cada una.\n\nLímite\nNo se localizó ningún estudio de la versión a solas. Qué temas no conviene constelar lo decide el psicólogo.\n\nLecturas de apoyo\n- Revisión sistemática de 2021: efecto moderado con calidad baja de los estudios. (DOI 10.1111/famp.12636)\n- Revisión con metaanálisis de 2026 que no halla evidencia confiable y ve alto riesgo de sesgo. (DOI 10.64898/2026.04.19.26351231)\n- Para {psicologo}: Ensayo aleatorizado: mejoría sin diferencia clara frente al control. (DOI 10.1016/j.jpsychires.2024.07.027)\n\nEste módulo se lee con {psicologo}. A solas no se hace ningún ejercicio sobre vergüenza, culpa, apatía o sufrimiento.",
+      "fuentes": [
+        {
+          "cita": "(2021). The effectiveness of family constellation therapy in improving mental health: A systematic review. Family Process, 60(2), 409-423.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1111/famp.12636"
+        },
+        {
+          "cita": "(2026). Family Constellations for All Clinical Conditions: A Systematic Review and Meta-analysis Showing a Lack of Supporting Evidence. medRxiv (preprint), Preprint 2026.04.19.26351231.",
+          "clase": "por_verificar",
+          "ubicacion": "DOI 10.64898/2026.04.19.26351231"
+        },
+        {
+          "cita": "(2024). The efficacy of pandemic-adjusted family/systemic constellation therapy in improving psychopathological symptoms: A randomized controlled trial. Journal of Psychiatric Research, 177, 271-278.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1016/j.jpsychires.2024.07.027"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "constelaciones",
+      "requiere_psicologo": "si",
+      "estado_contenido": "borrador",
+      "tipo_practica": "llevar_a_sesion",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m10_mapa_soltar",
+      "ruta": "comun",
+      "orden": "10",
+      "titulo": "El mapa como mapa de temas y el gesto de soltar",
+      "resumen": "Usar el mapa para ubicar de qué trata una emoción, distinguir soltar de reprimir y de descargar, y saber por qué la app no usa la prueba muscular.",
+      "cuerpo": "Para qué sirve\nUsar el mapa para ubicar de qué trata una emoción, distinguir soltar de reprimir y de descargar, y saber por qué la app no usa la prueba muscular.\n\nQué se hace\nDurante la semana, en el diario, marcar qué se hizo con la emoción: la permití y la solté, la resistí, la reprimí o la descargué hacia afuera. Una vez, con un tema de la zona reactiva: sentir la sensación sin ponerle etiqueta, dejar de pelear con ella y no seguir la historia mental, dos minutos.\n\nPara pensar\n1. ¿Por qué la app usa el mapa para ubicar temas y no a la persona?\n2. Distinga dejar ir de reprimir y de descargar hacia afuera.\n3. ¿Por qué la app no usa la calibración con prueba muscular?\n4. «La revisión de 2025 demostró que la kinesiología aplicada funciona». Corrija.\n5. Diseñe una regla de seguridad que junte carga pesada, mapa y soltar.\n\nCómo sabes que quedó claro\nUbica un tema en el mapa sin hablar de sí mismo en términos de nivel y reconoce cuál de las cuatro respuestas usó.\n\nEn la app\nMapa y Diario: El mapa muestra los temas de los últimos días por zona. Los textos de guía son una adaptación basada en la obra en que se basa el mapa, no citas.\n\nLímite\nEs un marco espiritual sin validación científica. Lo que se dice de él sale de notas de conferencias; falta contraste con los libros. Este curso no lo amplía.\n\nLecturas de apoyo\n- Crítica que separa la prueba muscular clínica de la kinesiología aplicada. (DOI 10.1186/1746-1340-15-11)\n- Para {psicologo}: Revisión de la fiabilidad y validez de la prueba muscular manual. (DOI 10.1186/1746-1340-15-4)\n- Para {psicologo}: Revisión sistemática de la fiabilidad de la prueba muscular en kinesiología aplicada. (DOI 10.1016/j.jmpt.2025.10.007)",
+      "fuentes": [
+        {
+          "cita": "(2007). Disentangling manual muscle testing and Applied Kinesiology: critique and reinterpretation of a literature review. Chiropractic & Osteopathy, 15, artículo 11.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1186/1746-1340-15-11"
+        },
+        {
+          "cita": "(2007). On the reliability and validity of manual muscle testing: a literature review. Chiropractic & Osteopathy, 15, artículo 4.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1186/1746-1340-15-4"
+        },
+        {
+          "cita": "(2025). Reliability of Manual Muscle Testing in Applied Kinesiology: A Systematic Review. Journal of Manipulative and Physiological Therapeutics, 48(6-9), 862-870.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1016/j.jmpt.2025.10.007"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "app_diseno",
+      "requiere_psicologo": "",
+      "estado_contenido": "borrador",
+      "tipo_practica": "sesion_corta",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m11_creencia_eleccion",
+      "ruta": "comun",
+      "orden": "11",
+      "titulo": "La creencia condicional y la elección de amor sin condición",
+      "resumen": "Usar las dos preguntas que la app toma de la obra en que se basan las preguntas y saber que su redacción es de la app, no del autor.",
+      "cuerpo": "Para qué sirve\nUsar las dos preguntas que la app toma de la obra en que se basan las preguntas y saber que su redacción es de la app, no del autor.\n\nQué se hace\nCinco días, en el diario: completar la frase «estaría bien si…» sobre la emoción del día y responder la elección de amor sin condición con «sí», «en proceso» o «hoy no». «Hoy no» es una respuesta válida. Una vez en la semana, registrar en Estudio el módulo visto, la idea central y la aplicación.\n\nPara pensar\n1. ¿Por qué la aceptología no es la aceptación de la investigación?\n2. ¿Qué toma la app de esta obra y qué no?\n3. ¿De quién es la frase «estaría bien si…»?\n4. ¿En qué no coinciden las notas y la app sobre la ayuda profesional?\n5. «Si sufro es porque no acepto, así que debo aceptar todo». Corrija.\n\nCómo sabes que quedó claro\nFormula una creencia condicional propia sin culparse y responde la elección con honestidad, incluido «hoy no».\n\nEn la app\nDiario y Estudio: Son dos campos del diario y el tercer paso de la sesión corta. La revisión semanal cuenta las elecciones; es un conteo, no una nota.\n\nLímite\nLa atribución al autor está por verificar contra sus materiales. Hay piezas incompletas en las notas. Este curso no las completa.\n\nEste módulo se lee con {psicologo}. A solas no se hace ningún ejercicio sobre vergüenza, culpa, apatía o sufrimiento.",
+      "fuentes": [
+        {
+          "cita": "Notas de estudio de la persona, en paráfrasis. Sin lecturas verificadas.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "app_diseno",
+      "requiere_psicologo": "si",
+      "estado_contenido": "borrador",
+      "tipo_practica": "llevar_a_sesion",
+      "version_contenido": "1"
+    },
+    {
+      "id": "mc_m12_compromiso_supervision",
+      "ruta": "comun",
+      "orden": "12",
+      "titulo": "Del registro a la acción y al trabajo con el psicólogo",
+      "resumen": "Convertir lo visto en una conversación, un pedido o un compromiso concreto, y acordar cómo se revisa con el psicólogo.",
+      "cuerpo": "Para qué sirve\nConvertir lo visto en una conversación, un pedido o un compromiso concreto, y acordar cómo se revisa con el psicólogo.\n\nQué se hace\nEscribir un compromiso pequeño con la forma «cuando…, haré…». Si toca una relación importante, llevarlo primero a la sesión. Preparar la revisión semanal y escoger con el psicólogo qué sigue: repetir un módulo, seguir con la práctica o hacer pausa.\n\nPara pensar\n1. Diferencie afirmación, declaración y juicio.\n2. ¿Por qué no se dice que el coaching ontológico está validado?\n3. ¿Qué añade un plan «cuando…, haré…» a una intención general?\n4. Cumplir tareas se asocia con mejor resultado. ¿Qué no se concluye?\n5. Sale un compromiso grande al final de una sesión intensa. ¿Qué hace?\n\nCómo sabes que quedó claro\nEscribe un compromiso concreto y revisable, y acuerda con el psicólogo qué se comparte y cada cuánto.\n\nEn la app\nSesión profunda y Revisión semanal: Es la última pregunta del guion: «¿Qué conversación, pedido o compromiso concreto se desprende de esto?». La revisión semanal arma la agenda para la sesión.\n\nLímite\nEl paquete semanal para compartir con el psicólogo es un diseño todavía no construido. Hoy se usa el texto de la revisión semanal.\n\nLecturas de apoyo\n- Texto clásico sobre los planes «si pasa esto, entonces hago aquello». (DOI 10.1037/0003-066X.54.7.493)\n- Para {psicologo}: Metaanálisis de esos planes en personas con problemas de salud mental. (DOI 10.1111/bjc.12086)\n- Para {psicologo}: Metaanálisis sobre cumplir tareas entre sesiones y resultado de la terapia. (DOI 10.1007/s10608-010-9297-z)\n- Para {psicologo}: Metaanálisis del coaching en el trabajo. No trata del coaching ontológico. (DOI 10.1111/joop.12119)\n- Para {psicologo}: Único ensayo localizado de coaching ontológico. (DOI 10.1080/10872981.2024.2379109)",
+      "fuentes": [
+        {
+          "cita": "(1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493-503.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1037/0003-066X.54.7.493"
+        },
+        {
+          "cita": "(2016). Does forming implementation intentions help people with mental health problems to achieve goals? A meta-analysis of experimental studies with clinical and analogue samples. British Journal of Clinical Psychology, 55(1), 69-90.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1111/bjc.12086"
+        },
+        {
+          "cita": "(2010). The Relationship Between Homework Compliance and Therapy Outcomes: An Updated Meta-Analysis. Cognitive Therapy and Research, 34(5), 429-438.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1007/s10608-010-9297-z"
+        },
+        {
+          "cita": "(2016). The effectiveness of workplace coaching: A meta-analysis of learning and performance outcomes from coaching. Journal of Occupational and Organizational Psychology, 89(2), 249-277.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1111/joop.12119"
+        },
+        {
+          "cita": "(2024). Ontological coaching among nursing undergraduates: a pilot randomized controlled (OCEAN) trial. Medical Education Online, 29(1), 2379109.",
+          "clase": "verificada",
+          "ubicacion": "DOI 10.1080/10872981.2024.2379109"
+        },
+        {
+          "cita": "Texto propio de la app, armado con la ficha del módulo.",
+          "clase": "texto_propio",
+          "ubicacion": "ruta.json"
+        }
+      ],
+      "marco": "app_diseno",
+      "requiere_psicologo": "",
+      "estado_contenido": "borrador",
+      "tipo_practica": "otra",
+      "version_contenido": "1"
+    }
+  ]
+}

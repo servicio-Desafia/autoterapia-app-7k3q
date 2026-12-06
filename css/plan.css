@@ -1,0 +1,39 @@
+/* Estilos de Plan y tareas, Recomendaciones, Compartir y Bitácora. Solo clases con prefijo pl-. Usan las variables de app.css. */
+.pl-raiz{margin:0}
+.pl-aviso,.pl-pausa,.pl-urgencias,.pl-resultado{margin:12px 0}
+.pl-errores{border-left:4px solid var(--danger)}
+.pl-error{margin:0 0 4px;color:var(--danger);font-size:.86rem}
+.pl-mensaje{margin:8px 0}
+.pl-consentimiento{margin:4px 0}
+.pl-titulo-foco{outline:none;margin:0 0 6px}
+.pl-subtitulo{font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+.pl-plan,.pl-sin-plan,.pl-nueva-tarea,.pl-periodo,.pl-defecto,.pl-sumar,.pl-vista-previa{margin:16px 0}
+.pl-planes{margin:0 0 8px}
+.pl-lista{margin:4px 0 0;padding-left:20px;font-size:.86rem}
+.pl-lista li{margin:4px 0}
+.pl-fase,.pl-tarea,.pl-recomendacion,.pl-permiso{padding:14px}
+.pl-lista-tareas,.pl-lista-recs,.pl-permisos,.pl-bitacora{margin:16px 0}
+.pl-acciones{gap:8px}
+.pl-acciones .ghost,.pl-acciones .btn{width:auto;margin-top:0}
+.pl-en-pausa{margin:8px 0;border-left:4px solid var(--accent)}
+.pl-carga,.pl-remision{margin:8px 0}
+.pl-texto{margin:6px 0;font-size:.92rem}
+.pl-entrega{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.pl-formulario{margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)}
+.pl-campo{margin-top:10px}
+.pl-campo-nombre{display:block;color:var(--muted);font-size:.78rem}
+.pl-control{font-size:.9rem}
+.pl-casilla{margin-top:10px}
+.pl-sumable{justify-content:space-between;padding:6px 0;border-top:1px solid var(--border)}
+.pl-sumable .ghost{width:auto}
+.pl-bloque{margin:10px 0;padding-top:6px;border-top:1px solid var(--border)}
+.pl-linea{justify-content:space-between;gap:8px;margin-top:4px;font-size:.86rem}
+.pl-linea-texto{flex:1;min-width:0;overflow-wrap:anywhere}
+.pl-quitadas{margin-top:12px;font-size:.84rem}
+.pl-sin-paquete{margin:6px 0}
+.pl-entrada{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+.pl-entrada-detalle{font-size:.78rem}
+@media (max-width:520px){
+  .pl-sumable{flex-direction:column;align-items:stretch}
+  .pl-sumable .ghost{width:100%}
+}

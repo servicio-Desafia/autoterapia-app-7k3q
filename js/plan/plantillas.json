@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "aviso": "Son puntos de partida. La persona y su psicólogo los ajustan en sesión.",
+  "plantillas": [
+    {
+      "id": "practica_semanal",
+      "origen_plan": "practica",
+      "titulo": "Práctica semanal",
+      "proposito": "Sostener una práctica corta entre sesiones, con el ritmo que acuerden los dos.",
+      "focos": [],
+      "fases": [
+        {
+          "titulo": "Acordar el ritmo",
+          "acuerdo_de_paso": "Acuerdan cuántos días a la semana y qué prácticas entran, y quién define los umbrales.",
+          "tareas": [
+            {
+              "titulo": "Escribir en el diario",
+              "detalle": "Un registro corto los días que acordaron. Con tus palabras, sin forzarlo.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "practica",
+              "evidencia_esperada": "Registros del diario de la semana",
+              "referencia": ""
+            },
+            {
+              "titulo": "Hacer una sesión corta",
+              "detalle": "Con los temas que acordaron. Si aparece algo más pesado, se anota y se lleva a la sesión con tu psicólogo.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "sesion_corta",
+              "evidencia_esperada": "Registro de la sesión corta",
+              "referencia": ""
+            },
+            {
+              "titulo": "Hacer una sesión profunda",
+              "detalle": "Solo si no hay una pausa activa y según lo que acordaron. Si hay pausa, queda para después de hablarlo.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "sesion_profunda",
+              "evidencia_esperada": "Registro de la sesión profunda",
+              "referencia": ""
+            },
+            {
+              "titulo": "Definir los umbrales de la aplicación",
+              "detalle": "El psicólogo indica los valores del umbral de pico y de la regla de pausa. La persona los aplica.",
+              "origen": "psicologo",
+              "responsable": "psicologo",
+              "tipo": "validacion",
+              "evidencia_esperada": "Valores acordados",
+              "referencia": ""
+            }
+          ]
+        },
+        {
+          "titulo": "Revisar y ajustar",
+          "acuerdo_de_paso": "Miran juntos la revisión semanal y deciden si el ritmo sigue igual o cambia.",
+          "tareas": [
+            {
+              "titulo": "Armar la revisión semanal",
+              "detalle": "Mira tus tareas y entregas de la semana y decide qué compartir.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "otra",
+              "evidencia_esperada": "",
+              "referencia": ""
+            },
+            {
+              "titulo": "Anotar qué quieres llevar a la sesión",
+              "detalle": "Una lista corta de temas y dudas para conversar con tu psicólogo.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "llevar_a_sesion",
+              "evidencia_esperada": "",
+              "referencia": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "curso_fundamentos",
+      "origen_plan": "curso_fundamentos",
+      "titulo": "Curso de fundamentos",
+      "proposito": "Recorrer el curso de fundamentos a un paso que se pueda sostener, con una pregunta para la sesión en cada lección.",
+      "focos": [],
+      "fases": [
+        {
+          "titulo": "Ruta de estudio",
+          "acuerdo_de_paso": "Acuerdan el temario, el orden y cuáles lecciones se ven junto con el psicólogo.",
+          "tareas": [
+            {
+              "titulo": "Estudiar una lección por semana",
+              "detalle": "Lee o escucha la lección y escribe una nota corta con tus palabras.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "estudio",
+              "evidencia_esperada": "Nota de la lección",
+              "referencia": ""
+            },
+            {
+              "titulo": "Escribir una pregunta para la sesión",
+              "detalle": "Una pregunta que te dejó la lección, para conversarla con tu psicólogo.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "llevar_a_sesion",
+              "evidencia_esperada": "",
+              "referencia": ""
+            },
+            {
+              "titulo": "Definir el temario y el orden",
+              "detalle": "El psicólogo confirma qué lecciones van y en qué orden.",
+              "origen": "psicologo",
+              "responsable": "psicologo",
+              "tipo": "validacion",
+              "evidencia_esperada": "Temario acordado",
+              "referencia": ""
+            },
+            {
+              "titulo": "Marcar las lecciones que se ven en sesión",
+              "detalle": "El psicólogo indica cuáles lecciones se estudian con su acompañamiento.",
+              "origen": "psicologo",
+              "responsable": "psicologo",
+              "tipo": "validacion",
+              "evidencia_esperada": "Lista de lecciones acompañadas",
+              "referencia": ""
+            }
+          ]
+        },
+        {
+          "titulo": "Conversar lo estudiado",
+          "acuerdo_de_paso": "Revisan juntos las notas y las preguntas, y deciden si siguen con el mismo ritmo.",
+          "tareas": [
+            {
+              "titulo": "Compartir las notas de estudio",
+              "detalle": "Decide qué notas de estudio quieres que vea tu psicólogo.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "conversacion",
+              "evidencia_esperada": "",
+              "referencia": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simulador",
+      "origen_plan": "simulador",
+      "titulo": "Ensayos con el simulador",
+      "proposito": "Ensayar con casos inventados cómo se recorre una sesión, sin que quede nada en el registro real.",
+      "focos": [],
+      "fases": [
+        {
+          "titulo": "Ensayo guiado",
+          "acuerdo_de_paso": "El psicólogo revisó los casos y los textos y dijo si el interlocutor se habilita.",
+          "tareas": [
+            {
+              "titulo": "Ensayar un caso del banco",
+              "detalle": "Los casos son inventados. Nada del ensayo se guarda en tu registro. Después anotas, con tus palabras, qué notaste.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "ensayo_simulador",
+              "evidencia_esperada": "Nota propia sobre el ensayo",
+              "referencia": ""
+            },
+            {
+              "titulo": "Revisar los casos y sus textos",
+              "detalle": "El psicólogo lee los casos del banco y dice si los textos están bien.",
+              "origen": "psicologo",
+              "responsable": "psicologo",
+              "tipo": "validacion",
+              "evidencia_esperada": "Casos revisados",
+              "referencia": ""
+            },
+            {
+              "titulo": "Decidir si se habilita el interlocutor",
+              "detalle": "El psicólogo decide si el interlocutor simulado se activa y con qué límites.",
+              "origen": "psicologo",
+              "responsable": "psicologo",
+              "tipo": "validacion",
+              "evidencia_esperada": "Decisión escrita",
+              "referencia": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuentes_indice",
+      "origen_plan": "fuentes",
+      "titulo": "Fuentes e índice",
+      "proposito": "Decidir qué fuentes entran a la consulta y aprobar con el psicólogo las preguntas de seguridad.",
+      "focos": [],
+      "fases": [
+        {
+          "titulo": "Elegir fuentes",
+          "acuerdo_de_paso": "Tienen la lista de fuentes que entran y la muestra de preguntas aprobada.",
+          "tareas": [
+            {
+              "titulo": "Decidir qué fuentes entran",
+              "detalle": "Revisa la lista de fuentes y marca cuáles quieres incluir.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "conversacion",
+              "evidencia_esperada": "Lista de fuentes elegidas",
+              "referencia": ""
+            },
+            {
+              "titulo": "Aprobar la muestra de preguntas",
+              "detalle": "Lee la muestra de preguntas y di cuáles te sirven.",
+              "origen": "persona",
+              "responsable": "persona",
+              "tipo": "otra",
+              "evidencia_esperada": "Muestra aprobada",
+              "referencia": ""
+            },
+            {
+              "titulo": "Aprobar las preguntas de seguridad",
+              "detalle": "El psicólogo revisa y aprueba las preguntas de seguridad y sus respuestas.",
+              "origen": "psicologo",
+              "responsable": "psicologo",
+              "tipo": "validacion",
+              "evidencia_esperada": "Preguntas aprobadas",
+              "referencia": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan_libre",
+      "origen_plan": "libre",
+      "titulo": "Plan libre",
+      "proposito": "Un plan en blanco para armar a medida, con las fases y tareas que acuerden.",
+      "focos": [],
+      "fases": [
+        {
+          "titulo": "Primera fase",
+          "acuerdo_de_paso": "Lo que acuerden mirar para pasar a la siguiente.",
+          "tareas": []
+        }
+      ]
+    }
+  ]
+}

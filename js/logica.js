@@ -180,16 +180,28 @@ export function idZonaDe(nivel) {
   return i < 0 ? null : ZONAS[i].id;
 }
 
+// Tolera mayúsculas, tildes, espacios y caracteres invisibles: una carga pesada escrita distinta sigue siendo carga pesada.
+function claveNivel(v) {
+  if (typeof v !== "string") return "";
+  return v.normalize("NFD").replace(/[\u0300-\u036f\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
 export function esCargaPesada(nivel) {
-  return zonaDe(nivel) === 0;
+  if (zonaDe(nivel) === 0) return true;
+  const k = claveNivel(nivel);
+  return k !== "" && ZONAS[0].niveles.some((n) => claveNivel(n) === k);
 }
 
 export function textoGuia(nivel, modo, config) {
-  if (typeof nivel !== "string" || !tieneProp(GUIA, nivel)) return "";
+  if (typeof nivel !== "string" || (modo !== "diario" && modo !== "sesion")) return "";
   const nombre = normalizarConfig(config).psicologo;
+  // Carga pesada: no se ofrece «soltar» ni «constelar» a solas; se remite al psicólogo (decisión pendiente de validar con él).
+  if (esCargaPesada(nivel)) return conPsicologo(TEXTOS.carga_pesada_sin_practica, nombre);
+  if (!tieneProp(GUIA, nivel)) return "";
   const g = GUIA[nivel].map((t) => conPsicologo(t, nombre));
   if (modo === "diario") return "Según el mapa, lo que toca soltar es " + g[0] + ".";
-  if (modo === "sesion") return "Según el mapa, hoy toca soltar " + g[0] + (g[1] ? ". Constelar: " + g[1] : "") + ".";
+  // «Constelar» solo se propone en zona reactiva (la sesión profunda con acuerdo la pide con modo «sesion»).
+  if (modo === "sesion") return "Según el mapa, hoy toca soltar " + g[0] + (g[1] && idZonaDe(nivel) === "reactiva" ? ". Constelar: " + g[1] : "") + ".";
   return "";
 }
 
@@ -259,8 +271,19 @@ export const CONFIG_DEFECTO = Object.freeze({
   umbral_pico_lpm: 20,
   pausa_sesiones_consecutivas: 2,
   pausa_dias_bienestar: 3,
-  bienestar_umbral_bajo: 2
+  bienestar_umbral_bajo: 2,
+  vista_inicio: "hoy",
+  dia_sesion: -1,
+  titulo_calendario: "Cita",
+  ics_incluir_lugar: false,
+  recordatorio_citas_min: 60,
+  recordatorio_tareas: Object.freeze({ activo: false, hora: "09:00" }),
+  contacto_ayuda: "",
+  compartir_carga_pesada: true
 });
+
+const VISTAS_INICIO = ["hoy", "diario"];
+const RE_CONTACTO = /^[0-9 +]*$/;
 
 const entero = (v, min, max, defecto) =>
   typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : defecto;
@@ -274,6 +297,18 @@ function nombrePsicologo(v) {
   return limpio || PSICOLOGO_DEFECTO;
 }
 
+function tituloCalendario(v, defecto) {
+  if (typeof v !== "string") return defecto;
+  const limpio = Array.from(v.replace(RE_CONTROL, "")).slice(0, 40).join("").trim();
+  return limpio || defecto;
+}
+
+function contactoAyuda(v, defecto) {
+  if (typeof v !== "string") return defecto;
+  const limpio = v.trim();
+  return limpio.length <= 40 && RE_CONTACTO.test(limpio) ? limpio : defecto;
+}
+
 /** Parte de CONFIG_DEFECTO y toma solo claves conocidas con tipo y rango válidos. Nunca lanza. */
 export function normalizarConfig(parcial) {
   const p = esObjeto(parcial) ? parcial : {};
@@ -281,6 +316,8 @@ export function normalizarConfig(parcial) {
   const diario = leer(p, "recordatorio_diario");
   const semanal = leer(p, "recordatorio_semanal");
   const apertura = leer(p, "ultima_apertura");
+  const tareas = leer(p, "recordatorio_tareas");
+  const vista = leer(p, "vista_inicio");
   return {
     id: "config",
     psicologo: nombrePsicologo(leer(p, "psicologo")),
@@ -301,7 +338,18 @@ export function normalizarConfig(parcial) {
     umbral_pico_lpm: entero(leer(p, "umbral_pico_lpm"), 5, 60, d.umbral_pico_lpm),
     pausa_sesiones_consecutivas: entero(leer(p, "pausa_sesiones_consecutivas"), 2, 5, d.pausa_sesiones_consecutivas),
     pausa_dias_bienestar: entero(leer(p, "pausa_dias_bienestar"), 2, 7, d.pausa_dias_bienestar),
-    bienestar_umbral_bajo: entero(leer(p, "bienestar_umbral_bajo"), 1, 4, d.bienestar_umbral_bajo)
+    bienestar_umbral_bajo: entero(leer(p, "bienestar_umbral_bajo"), 1, 4, d.bienestar_umbral_bajo),
+    vista_inicio: VISTAS_INICIO.includes(vista) ? vista : d.vista_inicio,
+    dia_sesion: entero(leer(p, "dia_sesion"), -1, 6, d.dia_sesion),
+    titulo_calendario: tituloCalendario(leer(p, "titulo_calendario"), d.titulo_calendario),
+    ics_incluir_lugar: booleano(leer(p, "ics_incluir_lugar"), d.ics_incluir_lugar),
+    recordatorio_citas_min: entero(leer(p, "recordatorio_citas_min"), 0, 10080, d.recordatorio_citas_min),
+    recordatorio_tareas: {
+      activo: booleano(leer(tareas, "activo"), d.recordatorio_tareas.activo),
+      hora: hora(leer(tareas, "hora"), d.recordatorio_tareas.hora)
+    },
+    contacto_ayuda: contactoAyuda(leer(p, "contacto_ayuda"), d.contacto_ayuda),
+    compartir_carga_pesada: booleano(leer(p, "compartir_carga_pesada"), d.compartir_carga_pesada)
   };
 }
 
@@ -356,6 +404,11 @@ export function serieVFC(sesiones) {
   return filas.length < 2 ? [] : filas;
 }
 
+// Una celda que empieza con =, +, - o @ (o con tabulación o retorno) se abriría como fórmula en una hoja de cálculo.
+function celdaSegura(v) {
+  return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+}
+
 /** CSV de sesiones: encabezados sin comillas, valores entre comillas, filas de fecha ascendente. */
 export function csvSesiones(sesiones, opciones) {
   const incluirFinal = esObjeto(opciones) && opciones.incluirNivelFinal === true;
@@ -363,7 +416,7 @@ export function csvSesiones(sesiones, opciones) {
   const filas = [columnas.join(",")];
   const orden = Array.isArray(sesiones) ? ordenAsc(sesiones.filter(esObjeto)) : [];
   for (const s of orden) {
-    filas.push(columnas.map((c) => '"' + cad(s[c]).replace(/"/g, '""') + '"').join(","));
+    filas.push(columnas.map((c) => '"' + celdaSegura(cad(s[c])).replace(/"/g, '""') + '"').join(","));
   }
   return filas.join("\n");
 }
@@ -443,6 +496,8 @@ export function textoRevision(datos, config, hoyISO) {
   const h = hoyValido(hoyISO);
   const P = cfg.psicologo;
   const di = ultimos(lista(datos, "diario"), 7, h);
+  // Los registros de carga pesada no cuentan en «Qué hice», creencias ni «Amor sin condición».
+  const diLeve = di.filter((d) => !esCargaPesada(d.nivel));
   const es = ultimos(lista(datos, "estudio"), 7, h);
   const se = ultimos(lista(datos, "sesiones"), 7, h);
   const co = ultimos(lista(datos, "sesion_corta"), 7, h);
@@ -459,20 +514,20 @@ export function textoRevision(datos, config, hoyISO) {
     "- Sesiones cortas: " + co.length,
     "- Sesiones profundas: " + se.length, "");
 
-  const acciones = conteo(di.map((d) => unaLinea(d.accion)));
+  const acciones = conteo(diLeve.map((d) => unaLinea(d.accion)));
   L.push("Qué hice con las emociones", ...bloque(acciones.length ? [acciones.join("; ")] : [], "Sin registros"), "");
 
   const emociones = conteo(di.map((d) => unaLinea(d.emocion))).slice(0, 6);
   L.push("Emociones más frecuentes", ...bloque(emociones.length ? [emociones.join("; ")] : [], "Sin registros"), "");
 
   const creencias = [
-    ...di.map((d) => unaLinea(d.creencia)),
+    ...diLeve.map((d) => unaLinea(d.creencia)),
     ...co.map((d) => unaLinea(d.creencia)),
     ...se.map((d) => unaLinea(d.g_creencia))
   ].filter(Boolean);
   L.push("Creencias condicionales que aparecieron", ...bloque(creencias, "Ninguna registrada"), "");
 
-  const elecciones = conteo(di.map((d) => unaLinea(d.eleccion)));
+  const elecciones = conteo(diLeve.map((d) => unaLinea(d.eleccion)));
   L.push("Amor sin condición", ...bloque(elecciones.length ? [elecciones.join("; ")] : [], "Sin registros"), "");
 
   L.push("Estudio", ...bloque(es.map((d) => {
@@ -608,9 +663,16 @@ const VALIDADORES = {
     validarComunes(r, ctx);
     ctx.texto("emocion", MAX_CORTO, true);
     ctx.opcion("nivel", NIVELES, { vacio: true });
-    ctx.opcion("accion", ACCIONES);
-    ctx.texto("creencia", MAX_LIBRE, false);
-    ctx.opcion("eleccion", ELECCIONES);
+    if (esCargaPesada(ctx.out.nivel)) {
+      // Carga pesada: no se pide ni se guarda qué se hizo, la creencia ni la elección (se llevan al psicólogo).
+      ctx.out.accion = "";
+      ctx.out.creencia = "";
+      ctx.out.eleccion = "";
+    } else {
+      ctx.opcion("accion", ACCIONES);
+      ctx.texto("creencia", MAX_LIBRE, false);
+      ctx.opcion("eleccion", ELECCIONES);
+    }
   },
   estudio(r, ctx) {
     validarComunes(r, ctx);
@@ -639,6 +701,7 @@ const VALIDADORES = {
     ctx.opcion("medicion_comparable", ["si", "no"], { vacio: true });
     ctx.opcion("origen_biometria", ["manual", "polar"], { vacio: true });
     ctx.opcion("pausada", ["si"], { vacio: true });
+    ctx.opcion("acuerdo_previo", ["si"], { vacio: true });
     validarMarcas(r, ctx);
     const v = r.video_id;
     if (v === undefined || v === null || v === "") ctx.out.video_id = "";

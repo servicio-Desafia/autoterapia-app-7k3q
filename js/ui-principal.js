@@ -19,10 +19,78 @@ import {
   soportaVideo, crearGrabadora, crearAlmacenVideos, crearRecordatorios, pendientesAlAbrir,
 } from "./dispositivo.js";
 import { montarSimulador } from "./ui-simulador.js";
-import { generarTraza } from "./sim/trazas.js";
+import { generarTrazaFisio } from "./sim/fisio.js";
+import { iniciarPracticaBanda, VELOCIDAD_SIMULADA } from "./ui-practica-banda.js";
+import {
+  lineaBase, comparar, lineasTendencia, TITULO_TENDENCIA, TEXTO_TENDENCIA, AVISO_NUMERO, NOMBRES_POSTURA,
+} from "./practica-banda.js";
+import { PRACTICAS_TALLER } from "./taller-datos.js";
+import { practicaPorId } from "./taller.js";
+import { iniciarGrabaciones } from "./ui-grabaciones.js";
+import { montarHoy, montarLineaTiempo, montarSeguimiento } from "./ui-hoy.js";
+import { montarAgenda, montarSesion as montarSesionPsicologo } from "./ui-agenda.js";
+import { montarUIPlan, VERSION_TEXTO_CONSENTIMIENTO } from "./ui-plan.js";
+import { iniciarTaller } from "./ui-taller.js";
+import { montarInstrumentos } from "./ui-instrumentos.js";
+import { montarCurso } from "./ui-curso.js";
+import { montarDocumentos } from "./ui-documentos.js";
+import { montarLector, COLECCIONES_LECTOR } from "./ui-lector.js";
+import { montarIntercambio } from "./ui-intercambio.js";
+import { crearAlmacenLector, NOMBRE_BD_LECTOR_APP } from "./lector-almacen.js";
+import { cargarRuta } from "./curso.js";
+import { COLECCIONES_TODAS, COLECCIONES_PROCESO, SOLO_AGREGAR, validarCualquiera } from "./esquema.js";
+import { migrar } from "./migracion.js";
+import { crearEscritor } from "./escritura.js";
+import { crearGuardiaCrisis, conectarBotonAyuda, revisarTextoLibre } from "./ui-crisis.js";
+import { crearAlmacenAdjuntos } from "./adjuntos.js";
+import { armar as armarPaquete, vistaPrevia as vistaPreviaPaquete, huellaVista, huellaSobre, sellar as sellarPaquete, lineasDeRegistro } from "./paquete.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const VISTAS = ["diario", "mapa", "estudio", "corta", "sesion", "revision", "simulador", "ajustes"];
+
+// Cinco entradas (especificación del proceso, 3.1). Las vistas de la versión 1 conservan su nombre como ruta;
+// las nuevas van como «entrada/vista». `clave` es lo que nombra el contenedor `view-<clave>`.
+export const ENTRADAS = Object.freeze([
+  { id: "hoy", nombre: "Hoy", vistas: [{ ruta: "hoy", clave: "hoy", nombre: "Hoy" }] },
+  {
+    id: "proceso", nombre: "Proceso", vistas: [
+      { ruta: "proceso/plan", clave: "plan", nombre: "Plan y tareas" },
+      { ruta: "proceso/recomendaciones", clave: "recomendaciones", nombre: "Recomendaciones" },
+      { ruta: "proceso/agenda", clave: "agenda", nombre: "Agenda" },
+      { ruta: "proceso/sesion", clave: "sesionps", nombre: "Sesión" },
+      { ruta: "proceso/linea", clave: "linea", nombre: "Línea de tiempo" },
+      { ruta: "proceso/seguimiento", clave: "seguimiento", nombre: "Seguimiento" },
+      { ruta: "proceso/tests", clave: "tests", nombre: "Tests" },
+      { ruta: "proceso/documentos", clave: "documentos", nombre: "Documentos" },
+      { ruta: "proceso/compartir", clave: "compartir", nombre: "Compartir" },
+      { ruta: "proceso/intercambio", clave: "intercambio", nombre: "Devolución y traslado" },
+    ],
+  },
+  {
+    id: "practica", nombre: "Práctica", vistas: [
+      { ruta: "diario", clave: "diario", nombre: "Diario" },
+      { ruta: "corta", clave: "corta", nombre: "Sesión corta" },
+      { ruta: "sesion", clave: "sesion", nombre: "Sesión profunda" },
+      { ruta: "mapa", clave: "mapa", nombre: "Mapa" },
+      { ruta: "revision", clave: "revision", nombre: "Revisión semanal" },
+      { ruta: "practica/taller", clave: "taller", nombre: "Taller" },
+    ],
+  },
+  {
+    id: "curso", nombre: "Curso", vistas: [
+      { ruta: "curso", clave: "curso", nombre: "Curso" },
+      { ruta: "estudio", clave: "estudio", nombre: "Estudio" },
+    ],
+  },
+  {
+    id: "mas", nombre: "Más", vistas: [
+      { ruta: "simulador", clave: "simulador", nombre: "Simulador" },
+      { ruta: "grabaciones", clave: "grabaciones", nombre: "Grabaciones" },
+      { ruta: "mas/bitacora", clave: "bitacora", nombre: "Bitácora" },
+      { ruta: "ajustes", clave: "ajustes", nombre: "Ajustes" },
+    ],
+  },
+]);
+const TODAS_LAS_VISTAS = ENTRADAS.flatMap((e) => e.vistas.map((v) => ({ ...v, entrada: e.id })));
 const MAX_RESPALDO_BYTES = 20 * 1024 * 1024;
 const TRES_MINUTOS_MS = 180000;
 const NIVELES_CARGA_PESADA = ["Vergüenza", "Culpa", "Apatía", "Sufrimiento"];
@@ -49,19 +117,39 @@ const CAMPOS_REGISTRO = {
 // Funciones sin DOM
 // ---------------------------------------------------------------------------
 
-/** "#mapa" → "mapa"; vacío o desconocido → "diario". */
-export function vistaInicial(hash) {
-  const limpio = typeof hash === "string" ? hash.replace(/^#/, "").trim().toLowerCase() : "";
-  return VISTAS.includes(limpio) ? limpio : "diario";
+function resolverRuta(texto) {
+  const limpio = typeof texto === "string" ? texto.replace(/^#/, "").trim().toLowerCase() : "";
+  if (!limpio) return null;
+  const exacta = TODAS_LAS_VISTAS.find((v) => v.ruta === limpio);
+  if (exacta) return exacta.ruta;
+  const entrada = ENTRADAS.find((e) => e.id === limpio);
+  if (entrada) return entrada.vistas[0].ruta;
+  const [a, b] = limpio.split("/");
+  const ent = ENTRADAS.find((e) => e.id === a);
+  const vista = ent && b ? ent.vistas.find((v) => v.clave === b) : null;
+  return vista ? vista.ruta : null;
+}
+
+/**
+ * "#mapa" → "mapa"; "#proceso/agenda" → "proceso/agenda"; "#proceso" → su primera vista.
+ * Una ruta vacía o desconocida abre `vistaInicio` (config.vista_inicio); sin ella, "diario".
+ */
+export function vistaInicial(hash, vistaInicio) {
+  return resolverRuta(hash) || resolverRuta(vistaInicio) || "diario";
 }
 
 /** Estado en memoria de la aplicación. Sin DOM. */
 export function crearEstado() {
   const suscriptores = new Set();
   const estado = {
+    envios: { secuencia: 0, huella_sobre: "0".repeat(64), retiros: [], bitacora_hasta: 0 },
     config: normalizarConfig(null),
     datos: { diario: [], estudio: [], sesiones: [], sesion_corta: [], bienestar: [] },
+    proceso: Object.fromEntries(COLECCIONES_PROCESO.map((c) => [c, []])),
     almacen: null,
+    escritor: null,
+    aparato: "",
+    rol: "persona",
     suscribirConfig(cb) {
       suscriptores.add(cb);
       return () => { suscriptores.delete(cb); };
@@ -239,6 +327,21 @@ function pedirPrefiereMenosMovimiento(win) {
 // ---------------------------------------------------------------------------
 
 /** Marcapasos de respiración lenta, sin banda. Devuelve { nodo, iniciar, detener }. */
+const DOC_HECHOS = "crisis_hechos";
+const TOPE_HECHOS = 50;
+
+/** Anota el hecho en «sistema/crisis_hechos»: fecha y pantalla, sin texto. «sistema» no entra al respaldo ni al paquete. */
+export function crearRegistroHechos(almacen, ahora = () => new Date()) {
+  return async function registrar({ pantalla }) {
+    if (!almacen || typeof almacen.collection !== "function") return;
+    const ref = almacen.collection("sistema").doc(DOC_HECHOS);
+    const previo = await ref.get();
+    const lista = previo && Array.isArray(previo.hechos) ? previo.hechos.filter((h) => h && typeof h.cuando === "string") : [];
+    lista.push({ cuando: ahora().toISOString(), pantalla: /^[a-z0-9_]{1,40}$/.test(pantalla) ? pantalla : "otra" });
+    await ref.set({ id: DOC_HECHOS, cuenta: (previo && Number.isInteger(previo.cuenta) ? previo.cuenta : 0) + 1, hechos: lista.slice(-TOPE_HECHOS) });
+  };
+}
+
 function crearMarcapasosUI(app, duracionMs) {
   const { doc, win, estado } = app;
   const reducido = pedirPrefiereMenosMovimiento(win);
@@ -395,26 +498,35 @@ function montarDiario(app) {
   guardarBtn.type = "submit";
   const rej = crear(doc, "div", "rejilla-2");
   agregar(rej, campo(doc, "Fecha", fecha), campo(doc, "Emoción que apareció", emocion));
-  agregar(form, rej,
-    campo(doc, "¿Dónde vivía esto en el mapa?", nivel), pista, carga,
+  const camposLeves = crear(doc, "div");
+  agregar(camposLeves,
     campo(doc, "¿Qué hice con ella?", accion),
     campo(doc, "Creencia condicional detrás (\"estaría bien si…\")", creencia),
-    campo(doc, "¿Pude elegir amor sin esa condición?", eleccion),
+    campo(doc, "¿Pude elegir amor sin esa condición?", eleccion));
+  agregar(form, rej,
+    campo(doc, "¿Dónde vivía esto en el mapa?", nivel), pista, carga,
+    camposLeves,
     guardarBtn, errores);
   panel.appendChild(form);
   const lista = crear(doc, "div");
+  panel.appendChild(app.grabaciones.botonNota());
   agregar(vista, panel, crearBloqueBienestar(app), crear(doc, "h2", "titulo-seccion", "Últimas prácticas"), lista);
 
   function repintarPista() {
     pista.textContent = textoGuia(nivel.value, "diario", estado.config);
     vaciar(carga);
-    if (esCargaPesada(nivel.value)) carga.appendChild(crearPanelCargaPesada(app));
+    const pesada = esCargaPesada(nivel.value);
+    if (pesada) carga.appendChild(crearPanelCargaPesada(app));
+    // Con carga pesada no se pide qué se hizo, la creencia ni la elección.
+    camposLeves.hidden = pesada;
+    accion.disabled = pesada; creencia.disabled = pesada; eleccion.disabled = pesada;
   }
   nivel.addEventListener("change", repintarPista);
   estado.suscribirConfig(repintarPista);
 
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    revisarTextoLibre(app, doc, "diario", emocion.value, creencia.value);
     const r = await app.guardar("diario", {
       fecha: fecha.value, emocion: emocion.value, nivel: nivel.value, accion: accion.value,
       creencia: creencia.value, eleccion: eleccion.value,
@@ -478,10 +590,12 @@ function montarMapa(app) {
           ? (temas.length === 1 ? "Un registro: " : temas.length + " registros: ") + conteo(temas).slice(0, 4).join(", ")
           : "Sin registros";
         cu.appendChild(crear(doc, "div", temas.length ? "" : "muted", txt));
-        if (GUIA[n]) {
+        if (z.id === "carga_pesada") {
+          // Carga pesada: el mapa solo ubica el tema y remite al psicólogo; no ofrece soltar ni constelar a solas.
+          cu.appendChild(crear(doc, "div", "nota", conPsicologo(TEXTOS.carga_pesada_sin_practica, nombre)));
+        } else if (GUIA[n]) {
           const g = GUIA[n];
-          cu.appendChild(crear(doc, "div", "nota",
-            "Soltar: " + conPsicologo(g[0], nombre) + (g[1] ? ". Constelar: " + conPsicologo(g[1], nombre) : "") + "."));
+          cu.appendChild(crear(doc, "div", "nota", "Soltar: " + conPsicologo(g[0], nombre) + "."));
         }
         fila.appendChild(cu);
         card.appendChild(fila);
@@ -525,11 +639,13 @@ function montarEstudio(app) {
     campo(doc, "Idea central, en mis palabras", idea),
     campo(doc, "Cómo la voy a aplicar esta semana", aplicar), guardarBtn, errores);
   panel.appendChild(form);
+  panel.appendChild(app.grabaciones.botonNota());
   const lista = crear(doc, "div");
   agregar(vista, panel, crear(doc, "h2", "titulo-seccion", "Lo estudiado"), lista);
 
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    revisarTextoLibre(app, doc, "estudio", modulo.value, idea.value, aplicar.value);
     const r = await app.guardar("estudio", {
       fecha: fecha.value, fuente: fuente.value, modulo: modulo.value, idea: idea.value, aplicar: aplicar.value,
     });
@@ -620,13 +736,29 @@ function montarCorta(app) {
   agregar(filaBotones, bResp, bPesado);
   agregar(form, rej, campo(doc, "Nivel (dónde vivía el tema)", nivel), pista, guia, grupoPasos,
     filaBotones, respirar, bloqueAparecio, cargaPesada, guardarBtn, errores);
+  // La grabación de audio recibe el id de la sesión antes de guardarla, para quedar vinculada.
+  let idPlanCorta = "";
+  panel.appendChild(app.grabaciones.botonSesion("sesion_corta", () => {
+    if (!idPlanCorta) idPlanCorta = nuevoId(PREFIJOS.sesion_corta);
+    return idPlanCorta;
+  }));
+  // Con la regla de pausa activa la sesión corta no se abre: se lleva el tema al psicólogo.
+  const avisoPausa = crear(doc, "div");
+  panel.appendChild(avisoPausa);
   panel.appendChild(form);
   const lista = crear(doc, "div");
   agregar(vista, panel, crear(doc, "h2", "titulo-seccion", "Últimas sesiones cortas"), lista);
+  function repintarPausaCorta() {
+    vaciar(avisoPausa);
+    const r = reglaPausa(estado.datos, estado.config);
+    if (r.pausa) for (const t of r.textos) avisoPausa.appendChild(crear(doc, "div", "aviso-neutro", t));
+    form.classList.toggle("oculto", r.pausa);
+    return r;
+  }
 
-  nivel.addEventListener("change", () => { pista.textContent = textoGuia(nivel.value, "sesion", estado.config); });
+  nivel.addEventListener("change", () => { pista.textContent = textoGuia(nivel.value, "diario", estado.config); });
   estado.suscribirConfig(() => {
-    pista.textContent = textoGuia(nivel.value, "sesion", estado.config);
+    pista.textContent = textoGuia(nivel.value, "diario", estado.config);
     if (detenida) { vaciar(cargaPesada); cargaPesada.appendChild(crearPanelCargaPesada(app)); }
   });
 
@@ -641,12 +773,16 @@ function montarCorta(app) {
 
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    const pausa = repintarPausaCorta();
+    if (pausa.pausa) { errores.textContent = pausa.textos.join(" "); return; }
+    revisarTextoLibre(app, doc, "sesion_corta", tema.value, sensacion.value, palabra.value, creencia.value, soltado.value, accion.value);
     const r = await app.guardar("sesion_corta", {
       fecha: fecha.value, tema: tema.value, nivel: nivel.value, sensacion: sensacion.value,
       palabra: palabra.value, creencia: creencia.value, soltado: soltado.value, accion: accion.value,
       detenida: detenida ? "si" : "", nivel_aparecio: detenida ? selAparecio.value : "",
-    });
+    }, idPlanCorta ? () => idPlanCorta : undefined);
     if (!r.ok) { errores.textContent = r.errores.join(" "); return; }
+    idPlanCorta = "";
     errores.textContent = "Guardado.";
     form.reset();
     fecha.value = hoy();
@@ -655,6 +791,7 @@ function montarCorta(app) {
   });
 
   function repintar() {
+    repintarPausaCorta();
     vaciar(lista);
     if (!estado.datos.sesion_corta.length) { lista.appendChild(crear(doc, "div", "vacio", "Aún no hay sesiones cortas registradas.")); return; }
     for (const d of estado.datos.sesion_corta.slice(0, 30)) {
@@ -681,7 +818,7 @@ function montarSesion(app) {
   const p = {
     fuente: null, monitor: null, simulada: false, conectada: false, terminando: false,
     ultimoT: 0, marcasVistas: 0, lecturaPolar: false, marcas: [], desuscribir: [],
-    grabadora: null, grabando: false, videoPendiente: null,
+    grabadora: null, grabando: false, videoPendiente: null, sidPlan: "",
     marcapasos: null,
   };
 
@@ -745,12 +882,20 @@ function montarSesion(app) {
   agregar(bloqueVideo, crear(doc, "h3", null, "Video"), filaVideo, vistaPrevia, estadoVideo,
     crear(doc, "p", "nota", "El video se queda solo en este dispositivo."));
 
+  // audio: grabación solo de sonido, vinculada a esta sesión por un id que se fija antes de guardarla
+  const bloqueAudio = crear(doc, "div");
+  agregar(bloqueAudio, crear(doc, "h3", null, "Audio"), app.grabaciones.botonSesion("sesion_profunda", () => {
+    if (!p.sidPlan) p.sidPlan = nuevoId("s_");
+    return p.sidPlan;
+  }), crear(doc, "p", "nota", "El audio se queda solo en este dispositivo."));
+  panelBanda.insertBefore(bloqueAudio, panelBanda.lastChild);
+
   // 4. formulario
   const panelForm = crear(doc, "section", "panel");
   panelForm.appendChild(crear(doc, "h2", null, "Nueva sesión profunda"));
   const form = doc.createElement("form");
   const fecha = entrada(doc, "date"); fecha.required = true; fecha.value = hoy();
-  const tema = entrada(doc, "text", 200); tema.placeholder = "Ej: figura paterna";
+  const tema = entrada(doc, "text", 200); tema.placeholder = "Ej: una discusión reciente";
   const rejTema = crear(doc, "div", "rejilla-2");
   agregar(rejTema, campo(doc, "Fecha", fecha), campo(doc, "Tema trabajado", tema));
   const bio = {};
@@ -769,11 +914,17 @@ function montarSesion(app) {
   selComparable.options[2].value = "no";
   const guionWrap = crear(doc, "div");
   const guion = {};
+  const guionCampo = {};
   for (const g of GUION) {
     const ta = areaTexto(doc, 1);
     guion[g.key] = ta;
-    guionWrap.appendChild(campo(doc, conPsicologo(g.label, estado.config.psicologo), ta));
+    guionCampo[g.key] = campo(doc, conPsicologo(g.label, estado.config.psicologo), ta);
+    guionWrap.appendChild(guionCampo[g.key]);
   }
+  const notaGuion = crear(doc, "p", "nota", "Elige primero dónde vivía el tema. El guion aparece después.");
+  // Las anclas y el diálogo (autoconstelación) solo se abren en la zona reactiva y con acuerdo previo.
+  const chkAcuerdo = casilla(doc, conPsicologo("Esta práctica la acordé antes con {psicologo}", estado.config.psicologo));
+  const GUION_CONSTELACION = ["g_anclas", "g_dialogo"];
   const antes = entrada(doc, "number"); antes.min = "1"; antes.max = "10";
   const despues = entrada(doc, "number"); despues.min = "1"; despues.max = "10";
   const rejEstado = crear(doc, "div", "rejilla-2");
@@ -789,12 +940,15 @@ function montarSesion(app) {
   const errores = crear(doc, "div", "nota", "");
   const guardarBtn = crear(doc, "button", "btn", "Guardar sesión");
   guardarBtn.type = "submit";
+  const avisoPausaForm = crear(doc, "div");
   agregar(form, rejTema,
+    crear(doc, "h3", null, "Dónde vivía el tema"), crear(doc, "p", "nota", TEXTOS.nivel_percibido_nota),
+    rejNivel, pista, cargaPesada, chkAcuerdo.etiqueta,
     crear(doc, "h3", null, "Datos biométricos (del reloj o la banda)"), rejBio,
     campo(doc, "¿Basal y cierre se midieron sentado, con respiración normal y la misma duración?", selComparable),
-    crear(doc, "h3", null, "Guion de la sesión"), guionWrap, rejEstado,
-    crear(doc, "h3", null, "Dónde vivía el tema"), crear(doc, "p", "nota", TEXTOS.nivel_percibido_nota),
-    rejNivel, pista, cargaPesada, chkPausada.etiqueta, guardarBtn, errores);
+    crear(doc, "h3", null, "Guion de la sesión"), notaGuion, guionWrap, rejEstado,
+    chkPausada.etiqueta, guardarBtn, errores);
+  panelForm.appendChild(avisoPausaForm);
   panelForm.appendChild(form);
 
   // 5. historial, 6. gráfica, 7. exportar
@@ -820,6 +974,7 @@ function montarSesion(app) {
     const todas = p.monitor.marcas();
     for (let i = p.marcasVistas; i < todas.length; i++) {
       if (todas[i].tipo === "pico" && p.grabadora && p.grabando) p.grabadora.marcar(todas[i]);
+      if (todas[i].tipo === "pico") app.grabaciones.marcarPico(todas[i]);
     }
     p.marcasVistas = todas.length;
   }
@@ -898,7 +1053,7 @@ function montarSesion(app) {
   prueba.input.addEventListener("change", () => {
     if (prueba.input.checked) {
       if (p.fuente && !p.simulada) { prueba.input.checked = false; return; }
-      const traza = generarTraza({ escenario: "activacion_cede", semilla: 7 });
+      const traza = generarTrazaFisio({ escenario: "activacion_cede", semilla: 7 });
       rotulo.classList.remove("oculto");
       guardarBtn.disabled = true;
       iniciarLectura(crearFuenteSimulada(traza.paquetes, { tiempoReal: true }), true);
@@ -998,14 +1153,26 @@ function montarSesion(app) {
     else nivelFinal.value = "";
   }
 
+  function estadoGuion() {
+    const nv = nivelInicial.value;
+    const pesado = esCargaPesada(nv);
+    const reactiva = idZonaDe(nv) === "reactiva";
+    return { nv, pesado, reactiva, acuerdo: reactiva && chkAcuerdo.input.checked };
+  }
+
   function repintarPistaSesion() {
-    const pesado = esCargaPesada(nivelInicial.value);
-    pista.textContent = pesado ? "" : textoGuia(nivelInicial.value, "sesion", estado.config);
+    if (idZonaDe(nivelInicial.value) !== "reactiva") chkAcuerdo.input.checked = false;
+    const e = estadoGuion();
+    pista.textContent = e.pesado ? "" : textoGuia(e.nv, e.acuerdo ? "sesion" : "diario", estado.config);
     vaciar(cargaPesada);
-    if (pesado) cargaPesada.appendChild(crearPanelCargaPesada(app));
-    guionWrap.classList.toggle("oculto", pesado);
+    if (e.pesado) cargaPesada.appendChild(crearPanelCargaPesada(app));
+    chkAcuerdo.etiqueta.classList.toggle("oculto", !e.reactiva);
+    notaGuion.classList.toggle("oculto", e.nv !== "");
+    guionWrap.classList.toggle("oculto", e.pesado || e.nv === "");
+    for (const k of GUION_CONSTELACION) guionCampo[k].classList.toggle("oculto", !e.acuerdo);
   }
   nivelInicial.addEventListener("change", repintarPistaSesion);
+  chkAcuerdo.input.addEventListener("change", repintarPistaSesion);
 
   function origenBiometria() {
     if (p.lecturaPolar) return "polar";
@@ -1015,10 +1182,12 @@ function montarSesion(app) {
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (p.simulada || prueba.input.checked) { errores.textContent = "Con la señal de prueba activa no se guarda la sesión."; return; }
+    const pausaAhora = reglaPausa(estado.datos, estado.config);
+    if (pausaAhora.pausa) { errores.textContent = pausaAhora.textos.join(" "); return; }
     guardarBtn.disabled = true;
     try {
       if (p.grabando) await detenerGrabacion();
-      const sid = nuevoId("s_");
+      const sid = p.sidPlan || nuevoId("s_");
       const vid = p.videoPendiente ? nuevoId("v_") : "";
       const valores = {
         fecha: fecha.value, tema: tema.value, medicion_comparable: selComparable.value,
@@ -1028,7 +1197,13 @@ function montarSesion(app) {
         marcas: p.lecturaPolar ? p.marcas.slice(0, 200) : [], video_id: vid,
       };
       for (const k of Object.keys(bio)) valores[k] = bio[k].value;
-      for (const g of GUION) valores[g.key] = guion[g.key].value;
+      const eg = estadoGuion();
+      for (const g of GUION) {
+        const abierto = !eg.pesado && eg.nv !== "" && (eg.acuerdo || !GUION_CONSTELACION.includes(g.key));
+        valores[g.key] = abierto ? guion[g.key].value : "";
+      }
+      valores.acuerdo_previo = eg.acuerdo ? "si" : "";
+      revisarTextoLibre(app, doc, "sesion_profunda", valores.tema, GUION.map((g) => valores[g.key]));
       const prep = app.preparar("sesiones", valores, () => sid);
       if (!prep.ok) { errores.textContent = prep.errores.join(" "); return; }
       let videoGuardado = false;
@@ -1055,6 +1230,7 @@ function montarSesion(app) {
         return;
       }
       errores.textContent = "Guardado.";
+      p.sidPlan = "";
       form.reset();
       fecha.value = hoy();
       p.lecturaPolar = false; p.marcas = []; p.videoPendiente = null;
@@ -1200,10 +1376,14 @@ function montarSesion(app) {
 
   function repintarPausa() {
     vaciar(bloquePausa);
+    vaciar(avisoPausaForm);
     const r = reglaPausa(estado.datos, estado.config);
     if (r.pausa) {
       for (const t of r.textos) bloquePausa.appendChild(crear(doc, "div", "aviso-neutro", t));
+      avisoPausaForm.appendChild(crear(doc, "div", "aviso-neutro", "La sesión profunda queda cerrada mientras la regla de pausa esté activa."));
     }
+    // Con la regla de pausa activa la sesión profunda no se abre (el Taller hace lo mismo con toda práctica activadora).
+    form.classList.toggle("oculto", r.pausa);
   }
 
   function repintar() {
@@ -1215,6 +1395,7 @@ function montarSesion(app) {
     for (const x of app.bloquesBienestar) x.repintar();
   }
   estado.suscribirConfig(() => { repintarPistaSesion(); repintar(); });
+  repintarPistaSesion();
   repintarNivelFinal();
   repintarVideo();
   bConectar.classList.toggle("oculto", !soportaBluetooth());
@@ -1286,6 +1467,29 @@ function montarAjustes(app) {
 
   const ritmo = entrada(doc, "number"); ritmo.min = "4"; ritmo.max = "10";
 
+  // Proceso: calendario, ayuda y arranque (especificación del proceso, 3.12)
+  const diaSesion = doc.createElement("select");
+  diaSesion.appendChild(opcion(doc, "-1", "Sin día fijo"));
+  DIAS_SEMANA.forEach((d, i) => diaSesion.appendChild(opcion(doc, String(i), d)));
+  const tituloCal = entrada(doc, "text", 40);
+  const lugarIcs = casilla(doc, "Incluir lugar y enlace en el archivo de calendario");
+  const recCitas = entrada(doc, "number"); recCitas.min = "0"; recCitas.max = "10080";
+  const contacto = entrada(doc, "text", 40);
+  contacto.placeholder = "Número acordado";
+  const inicio = doc.createElement("select");
+  inicio.appendChild(opcion(doc, "hoy", "Hoy"));
+  inicio.appendChild(opcion(doc, "diario", "Diario"));
+  const copiaMsg = crear(doc, "div", "nota", "");
+  const bCopia = boton(doc, "Descargar copia previa a la actualización", "ghost", async () => {
+    try {
+      const c = await estado.almacen.collection("sistema").doc("respaldo_premigracion").get();
+      if (!c || !c.respaldo) { copiaMsg.textContent = "No hay una copia previa en este aparato."; return; }
+      descargarTexto(app, "autoterapia_copia_previa_" + hoy() + ".json", JSON.stringify(c.respaldo), "application/json");
+      copiaMsg.textContent = "Copia previa descargada.";
+    } catch { copiaMsg.textContent = "No se pudo leer la copia previa."; }
+  });
+  const invalidosMsg = crear(doc, "div", "nota", "");
+
   const umbrales = [
     ["umbral_pico_lpm", "Subida de pulso que marca un pico (latidos por minuto)", 5, 60],
     ["pausa_sesiones_consecutivas", "Sesiones seguidas para la regla de pausa", 2, 5],
@@ -1319,12 +1523,33 @@ function montarAjustes(app) {
     if (f.size > MAX_RESPALDO_BYTES) { respaldoMsg.textContent = "El archivo pesa más de 20 MB y no se importa."; return; }
     let obj;
     try { obj = JSON.parse(await f.text()); } catch { respaldoMsg.textContent = "El archivo no es un respaldo válido."; return; }
+    const opcionesImport = { modo: "fusionar", validar: (c, reg) => validarCualquiera(c, reg) };
     try {
-      const r = await estado.almacen.importar(obj, { modo: "fusionar", validar: (c, reg) => validarRegistro(c, reg) });
-      respaldoMsg.textContent = "Se importaron " + r.importados + ". Se omitieron " + r.omitidos + ".";
+      // Primero se cuenta lo que haría: si reemplaza registros que ya tienes, se pide confirmación antes de escribir.
+      const previa = await estado.almacen.importar(obj, { ...opcionesImport, simular: true });
+      if (previa.reemplazos > 0) {
+        importarPendiente = { obj, opcionesImport };
+        bConfirmarImport.classList.remove("oculto");
+        respaldoMsg.textContent = "Este respaldo reemplaza " + previa.reemplazos + " registro(s) que ya tienes. Lo que se reemplaza queda guardado en «conflicto». Toca «Confirmar la importación» para seguir.";
+        return;
+      }
+      await ejecutarImportacion(obj, opcionesImport);
     } catch { respaldoMsg.textContent = "El archivo no es un respaldo válido."; }
   });
-  const filaRespaldo = crear(doc, "div", "fila"); agregar(filaRespaldo, bDescargar, bImportar, archivo);
+  async function ejecutarImportacion(obj, opcionesImport) {
+    const r = await estado.almacen.importar(obj, opcionesImport);
+    respaldoMsg.textContent = "Se importaron " + r.importados + ". Se omitieron " + r.omitidos + "."
+      + (r.conflictos ? " " + r.conflictos + " quedaron en «conflicto» para revisar." : "");
+  }
+  let importarPendiente = null;
+  const bConfirmarImport = boton(doc, "Confirmar la importación", "ghost oculto", async () => {
+    const p = importarPendiente;
+    importarPendiente = null;
+    bConfirmarImport.classList.add("oculto");
+    if (!p) return;
+    try { await ejecutarImportacion(p.obj, p.opcionesImport); } catch { respaldoMsg.textContent = "No se pudo importar el respaldo."; }
+  });
+  const filaRespaldo = crear(doc, "div", "fila"); agregar(filaRespaldo, bDescargar, bImportar, bConfirmarImport, archivo);
 
   agregar(panel,
     campo(doc, "¿Cómo llamas a tu psicólogo?", psicologo),
@@ -1335,11 +1560,33 @@ function montarAjustes(app) {
     bPermiso, estadoPermiso,
     crear(doc, "p", "nota", "Los avisos solo suenan con la aplicación abierta o en segundo plano."),
     crear(doc, "h3", null, "Respiración"), campo(doc, "Respiraciones por minuto", ritmo),
+    crear(doc, "h3", null, "Proceso"),
+    campo(doc, "Día de la sesión", diaSesion),
+    campo(doc, "Título que lleva el archivo de calendario", tituloCal), lugarIcs.etiqueta,
+    campo(doc, "Aviso antes de una cita (minutos)", recCitas),
+    campo(doc, "Contacto de ayuda acordado", contacto),
+    campo(doc, "Pantalla con la que abre", inicio),
     crear(doc, "h3", null, "Respaldo"), filaRespaldo, respaldoMsg,
-    crear(doc, "p", "nota", "El respaldo no incluye los videos."),
+    bCopia, copiaMsg, invalidosMsg,
+    crear(doc, "p", "nota", "El respaldo no incluye los videos ni el audio. Se descargan por separado en la pestaña Grabaciones."),
     crear(doc, "h3", null, "Umbrales"));
   for (const u of umbrales) agregar(panel, campo(doc, u.rot, u.input), u.nota);
   agregar(panel, crear(doc, "h3", null, "Almacenamiento"), estadoAlm);
+  // Rol del aparato (especificación del proceso, 3.13): el psicólogo elige «Soy el psicólogo» una vez.
+  const rolMsg = crear(doc, "div", "nota", "");
+  let rolArmado = false;
+  const bRol = boton(doc, "Soy el psicólogo", "ghost", async () => {
+    if (!rolArmado) {
+      rolArmado = true;
+      rolMsg.textContent = "Este aparato pasará al modo del psicólogo. Lo que guardaste como persona sigue aquí, pero no se ve en ese modo. Toca otra vez para confirmar.";
+      bRol.textContent = "Confirmar: soy el psicólogo";
+      return;
+    }
+    try { await app.fijarRol("psicologo"); } catch { rolMsg.textContent = "No se pudo cambiar el rol."; }
+  });
+  agregar(panel, crear(doc, "h3", null, "Rol de este aparato"),
+    crear(doc, "p", "nota", "Este aparato es de la persona. Si lo vas a usar como psicólogo para leer paquetes y armar la devolución, elige esta opción."),
+    bRol, rolMsg);
   vista.appendChild(panel);
 
   function enfocado(n) { return doc.activeElement === n; }
@@ -1355,6 +1602,14 @@ function montarAjustes(app) {
     semDia.value = String(c.recordatorio_semanal.dia);
     if (!enfocado(semHora)) semHora.value = c.recordatorio_semanal.hora;
     if (!enfocado(ritmo)) ritmo.value = String(c.respiraciones_por_minuto);
+    diaSesion.value = String(c.dia_sesion);
+    if (!enfocado(tituloCal)) tituloCal.value = c.titulo_calendario;
+    lugarIcs.input.checked = !!c.ics_incluir_lugar;
+    if (!enfocado(recCitas)) recCitas.value = String(c.recordatorio_citas_min);
+    if (!enfocado(contacto)) contacto.value = c.contacto_ayuda;
+    inicio.value = c.vista_inicio;
+    const nInv = Array.isArray(estado.invalidos) ? estado.invalidos.length : 0;
+    invalidosMsg.textContent = nInv ? "Hay " + nInv + " registros de antes que no pasan la validación. Se conservaron sin cambios." : "";
     for (const u of umbrales) {
       if (!enfocado(u.input)) u.input.value = String(c[u.clave]);
       u.nota.textContent = "Por validar con " + c.psicologo;
@@ -1378,6 +1633,12 @@ function montarAjustes(app) {
   semDia.addEventListener("change", guardarSemanal);
   semHora.addEventListener("change", guardarSemanal);
   ritmo.addEventListener("change", () => app.guardarConfig({ respiraciones_por_minuto: Number(ritmo.value) }));
+  diaSesion.addEventListener("change", () => app.guardarConfig({ dia_sesion: Number(diaSesion.value) }));
+  tituloCal.addEventListener("change", () => app.guardarConfig({ titulo_calendario: tituloCal.value }));
+  lugarIcs.input.addEventListener("change", () => app.guardarConfig({ ics_incluir_lugar: lugarIcs.input.checked }));
+  recCitas.addEventListener("change", () => app.guardarConfig({ recordatorio_citas_min: Number(recCitas.value) }));
+  contacto.addEventListener("change", () => app.guardarConfig({ contacto_ayuda: contacto.value }));
+  inicio.addEventListener("change", () => app.guardarConfig({ vista_inicio: inicio.value }));
   for (const u of umbrales) u.input.addEventListener("change", () => app.guardarConfig({ [u.clave]: Number(u.input.value) }));
   return { repintar };
 }
@@ -1386,16 +1647,428 @@ function montarAjustes(app) {
 // Arranque
 // ---------------------------------------------------------------------------
 
+/** Texto de ayuda inmediata con el contacto acordado, para Hoy y las demás pantallas del proceso. */
+function crearAyudaInmediataUI(app) {
+  const { doc, estado } = app;
+  const caja = crear(doc, "div", "nota");
+  caja.appendChild(crear(doc, "p", null, TEXTOS.ayuda_inmediata));
+  const contacto = estado.config.contacto_ayuda;
+  if (contacto) caja.appendChild(crear(doc, "p", null, "Contacto acordado: " + contacto));
+  return caja;
+}
+
+function descargarBlob(app, nombre, blob) {
+  const { doc, win } = app;
+  const url = win.URL.createObjectURL(blob);
+  const a = doc.createElement("a");
+  a.href = url;
+  a.download = nombre;
+  a.className = "oculto";
+  doc.body.appendChild(a);
+  a.click();
+  doc.body.removeChild(a);
+  win.setTimeout(() => win.URL.revokeObjectURL(url), 1500);
+}
+
+const FRASE_LARGO = 6;
+const FRASE_VISIBLE_MS = 5 * 60 * 1000;
+const FRASE_SILABAS = ["ba", "be", "bi", "bo", "bu", "ca", "co", "cu", "da", "de", "di", "do", "fa", "fe", "fo", "ga", "go", "la", "le", "li", "lo", "ma", "me", "mi", "mo", "na", "ne", "ni", "no", "pa", "pe", "pi", "po", "ra", "re", "ri", "ro", "sa", "se", "si", "so", "ta", "te", "ti", "to", "va", "ve", "vi", "vo"];
+
+/** Frase al azar para el sobre: seis grupos de tres sílabas. Con 48 sílabas por posición da unos 150 bits. */
+function fraseAlAzar(win) {
+  const bytes = new Uint8Array(FRASE_LARGO * 3);
+  win.crypto.getRandomValues(bytes);
+  const grupos = [];
+  for (let g = 0; g < FRASE_LARGO; g++) {
+    let palabra = "";
+    for (let k = 0; k < 3; k++) palabra += FRASE_SILABAS[bytes[g * 3 + k] % FRASE_SILABAS.length];
+    grupos.push(palabra);
+  }
+  return grupos.join("-");
+}
+
+// Secciones de la vista previa que se pueden quitar entera → lista del contenido y colección de sus ids.
+const SECCIONES_QUITABLES = {
+  "Plan": ["plan", "plan"], "Fases": ["fases", "fase"], "Tareas": ["tareas", "tarea"],
+  "Entregas marcadas": ["entregas", "entrega"], "Recomendaciones y respuesta a cada una": ["recomendaciones", "recomendacion"],
+  "Citas": ["citas", "cita"], "Sesiones con el psicólogo": ["sesiones_psicologo", "sesion_psicologo"],
+  "Conclusiones": ["conclusiones", "conclusion"], "Seguimientos": ["seguimientos", "seguimiento"],
+  "Aplicaciones de cuestionarios": ["aplicaciones_test", "aplicacion_test"],
+  "Curso: notas y preguntas marcadas": ["avance_curso", "avance_curso"], "Documentos": ["documentos", "documento"],
+  "Diario": ["registros:diario", "diario"], "Estudio": ["registros:estudio", "estudio"],
+  "Sesiones profundas": ["registros:sesiones", "sesiones"], "Sesiones cortas": ["registros:sesion_corta", "sesion_corta"],
+  "Sueño y ánimo": ["registros:bienestar", "bienestar"],
+};
+
+// Secciones de texto que también se pueden quitar entera. Retiros y bitácora no se quitan.
+const TEXTOS_QUITABLES = {
+  "Revisión semanal": (c) => { c.revision_texto = ""; },
+  "Temas para llevar": (c) => { c.para_psicologo = []; delete c.para_llevar_texto; c.aviso_tema_retirado = true; },
+  "Aviso de pausa y parámetros vigentes": (c) => { delete c.pausa; delete c.parametros; },
+};
+
+function idsDeSeccion(paquete, clave) {
+  const c = paquete.contenido || {};
+  const lista = clave.startsWith("registros:") ? (c.registros_compartidos || {})[clave.slice(10)] : c[clave];
+  return Array.isArray(lista) ? lista.map((r) => r && r.id).filter((x) => typeof x === "string") : [];
+}
+
+/** Paquete semanal para el contexto de Compartir: arma, muestra la vista previa y sella con una frase. */
+const MAX_BYTES_ADJUNTO_PAQUETE = 5 * 1024 * 1024;
+const MAX_BYTES_ADJUNTOS_PAQUETE = 15 * 1024 * 1024;
+
+/** Base64 de un Blob sin pasar de un trozo a la vez por String.fromCharCode. */
+async function blobABase64(win, blob) {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return win.btoa(bin);
+}
+
+
+export function crearServicioPaquete(app, adjuntos) {
+  const { estado, win } = app;
+  const envios = estado.envios;
+  // Archivos de los documentos con permiso vigente. Se leen aparte porque armar() es síncrono; al llegar se repinta Compartir.
+  const archivos = new Map();
+  let leyendo = false;
+  function permisoDeDocumentos() {
+    return (estado.proceso.permiso || []).some((p) => p && p.coleccion === "documento" && !p.revocado);
+  }
+  async function leerArchivos() {
+    if (leyendo || !adjuntos || !permisoDeDocumentos()) return;
+    leyendo = true;
+    try {
+      let nuevos = 0;
+      for (const d of estado.proceso.documento || []) {
+        if (!d || typeof d.adjunto_id !== "string" || archivos.has(d.adjunto_id)) continue;
+        const blob = await adjuntos.obtener(d.adjunto_id);
+        if (!blob || blob.size > MAX_BYTES_ADJUNTO_PAQUETE) continue;
+        archivos.set(d.adjunto_id, { adjunto_id: d.adjunto_id, mime: d.mime, base64: await blobABase64(win, blob), bytes: blob.size });
+        nuevos++;
+      }
+      if (nuevos && app.avisarDatos) app.avisarDatos();
+    } catch { /* sin archivos: el paquete lleva el documento sin su archivo */ } finally { leyendo = false; }
+  }
+  function archivosParaPaquete() {
+    let total = 0;
+    const salida = [];
+    for (const a of archivos.values()) {
+      if (total + a.bytes > MAX_BYTES_ADJUNTOS_PAQUETE) continue;
+      total += a.bytes;
+      salida.push({ adjunto_id: a.adjunto_id, mime: a.mime, base64: a.base64 });
+    }
+    return salida;
+  }
+  function opciones(o, extra) {
+    const base = o && typeof o === "object" ? o : {};
+    const quitar = base.quitar && typeof base.quitar === "object" ? base.quitar : {};
+    const lineasTemas = (Array.isArray(quitar.lineas) ? quitar.lineas : [])
+      .filter((q) => q && q.seccion === "Temas para llevar").map((q) => String(q.linea));
+    const cadena = (estado.proceso.bitacora || []).filter((e) => e.aparato === estado.aparato)
+      .sort((a, b) => a.secuencia - b.secuencia);
+    const config = base.retirar_carga_pesada ? { ...(base.config || estado.config), compartir_carga_pesada: false } : (base.config || estado.config);
+    return {
+      tipo: "semanal",
+      emisor: { rol: "persona", aparato: estado.aparato, huella_clave: "" },
+      consentimiento: { version_texto: VERSION_TEXTO_CONSENTIMIENTO },
+      config, hoyISO: base.hoyISO, quitar_temas: lineasTemas, bitacora: cadena, adjuntos: archivosParaPaquete(),
+      // Cadena de envíos: secuencia y huella del sobre anterior, retiros ya pedidos y tramo de bitácora aún no enviado.
+      secuencia: envios.secuencia + 1, previo: envios.huella_sobre, retiros_ya_enviados: envios.retiros,
+      desde_secuencia: envios.bitacora_hasta + 1, ...extra,
+    };
+  }
+  return {
+    /** Lo que se puede quitar de la vista previa: secciones de registros y de texto; por línea, también los registros y la revisión semanal. */
+    quitable(seccion, esLinea) {
+      if (esLinea) return Boolean(SECCIONES_QUITABLES[seccion]) || seccion === "Temas para llevar" || seccion === "Revisión semanal";
+      return Boolean(SECCIONES_QUITABLES[seccion]) || Boolean(TEXTOS_QUITABLES[seccion]);
+    },
+    armar(datos, permisos, periodo, o) {
+      leerArchivos();
+      const quitar = o && o.quitar && Array.isArray(o.quitar.secciones) ? o.quitar.secciones : [];
+      const lineasQuitar = o && o.quitar && Array.isArray(o.quitar.lineas) ? o.quitar.lineas.filter((q) => q && typeof q === "object") : [];
+      let paq = armarPaquete(datos, permisos, periodo, opciones(o, {}));
+      const excluir = {};
+      for (const nombre of quitar) {
+        const q = SECCIONES_QUITABLES[nombre];
+        if (!q) continue;
+        const ids = idsDeSeccion(paq, q[0]);
+        if (ids.length) excluir[q[1]] = (excluir[q[1]] || []).concat(ids);
+      }
+      // Quitar una línea saca del paquete el registro al que pertenece esa línea.
+      const c0 = paq.contenido || {};
+      for (const q of lineasQuitar) {
+        const def = SECCIONES_QUITABLES[q.seccion];
+        if (!def) continue;
+        const items = def[0].startsWith("registros:") ? (c0.registros_compartidos || {})[def[0].slice(10)] : c0[def[0]];
+        for (const r of Array.isArray(items) ? items : []) {
+          if (r && typeof r.id === "string" && lineasDeRegistro(r).includes(String(q.linea))) excluir[def[1]] = (excluir[def[1]] || []).concat(r.id);
+        }
+      }
+      if (Object.keys(excluir).length) paq = armarPaquete(datos, permisos, periodo, opciones(o, { excluir, id: paq.id, ahora: new Date(paq.creado) }));
+      for (const nombre of quitar) if (TEXTOS_QUITABLES[nombre]) TEXTOS_QUITABLES[nombre](paq.contenido);
+      for (const q of lineasQuitar) {
+        if (q.seccion === "Revisión semanal" && typeof paq.contenido.revision_texto === "string") {
+          paq.contenido.revision_texto = paq.contenido.revision_texto.split(/\r?\n/)
+            .filter((l) => l.replace(/\s+$/, "") !== String(q.linea)).join("\n");
+        }
+      }
+      return paq;
+    },
+    vistaPrevia: (paq) => vistaPreviaPaquete(paq),
+    async sellar(paq) {
+      const frase = fraseAlAzar(win);
+      const sobre = await sellarPaquete(paq, { frase }, win.crypto.subtle, undefined, { vista_confirmada: huellaVista(paq) });
+      // Cadena de envíos: el siguiente paquete sigue a este.
+      envios.secuencia = paq.secuencia;
+      envios.huella_sobre = huellaSobre(sobre);
+      envios.retiros = Array.from(new Set(envios.retiros.concat((paq.contenido.retiros || []).map((r) => r.permiso_id))));
+      const tramo = paq.contenido.bitacora_tramo || [];
+      if (tramo.length) envios.bitacora_hasta = Math.max(envios.bitacora_hasta, ...tramo.map((e) => e.secuencia));
+      try { await estado.almacen.collection("sistema").doc("envios").set({ ...envios }); } catch { app.aviso("error", "No se pudo anotar el envío."); }
+      app.aviso("frase", "Frase de este paquete. Entrégasela a tu psicólogo por otro medio. La aplicación no la guarda: " + frase);
+      win.setTimeout(() => app.aviso("frase", ""), FRASE_VISIBLE_MS);
+      return { texto: JSON.stringify(sobre), nombre: "autoterapia-paquete-" + paq.creado.slice(0, 10) + ".atp" };
+    },
+  };
+}
+
+function registrarServiceWorker(win) {
+  try {
+    const nav = win.navigator;
+    const loc = win.location;
+    const seguro = loc && (loc.protocol === "https:" || loc.hostname === "localhost");
+    if (nav && "serviceWorker" in nav && seguro) {
+      nav.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  } catch { /* sigue sin service worker */ }
+}
+
+/**
+ * Modo del psicólogo: la misma aplicación con otra navegación (las siete vistas de ui-lector.js) y la base «autoterapia_lector».
+ * No tiene Diario, Mapa ni Simulador. Volver al modo de la persona borra la base del lector, con doble confirmación.
+ */
+async function iniciarModoPsicologo(app) {
+  const { doc, win, estado } = app;
+  doc.body.classList.add("modo-psicologo");
+  for (const id of ["tabs", "subtabs"]) { const n = doc.getElementById(id); if (n) n.hidden = true; }
+  for (const nodo of doc.querySelectorAll(".view")) nodo.classList.toggle("on", nodo.id === "view-lector");
+  const sitio = doc.getElementById("view-lector");
+
+  const base = await abrirAlmacen({
+    nombre: NOMBRE_BD_LECTOR_APP,
+    colecciones: [...COLECCIONES_LECTOR],
+    alVersionNueva: (m) => app.aviso("version", m),
+    alBloqueo: () => app.aviso("bloqueo", "Hay otra ventana de la aplicación abierta. Ciérrala para terminar de actualizar."),
+  });
+  if (!base.persistente) app.aviso("persistencia", "Este navegador no deja guardar en el dispositivo. Lo que abras se pierde al cerrar.");
+  const almacenLector = crearAlmacenLector(base, COLECCIONES_LECTOR);
+
+  let modulosCurso = [];
+  try {
+    const ruta = (await import("./curso/ruta.json", { with: { type: "json" } })).default;
+    modulosCurso = cargarRuta(ruta).modulos;
+  } catch { modulosCurso = []; }
+
+  // Barra de rol, con la salida protegida: dos confirmaciones y se borra la base del lector.
+  const barra = crear(doc, "div", "nota");
+  const aviso = crear(doc, "span", null, "Este aparato está en modo psicólogo. ");
+  const msg = crear(doc, "p", "nota", "");
+  let paso = 0;
+  const bSalir = boton(doc, "Volver al modo de la persona", "ghost", async () => {
+    paso += 1;
+    if (paso === 1) { msg.textContent = "Se borrarán los paquetes recibidos y los borradores de este aparato. Toca otra vez para continuar."; return; }
+    if (paso === 2) { msg.textContent = "Última confirmación: no se puede deshacer. Toca otra vez para borrar y volver."; return; }
+    try { await almacenLector.vaciar(); await app.fijarRol("persona"); } catch { paso = 0; msg.textContent = "No se pudo cambiar el rol."; }
+  });
+  barra.appendChild(aviso);
+  barra.appendChild(bSalir);
+  barra.appendChild(msg);
+  sitio.appendChild(barra);
+
+  const contenedor = crear(doc, "div");
+  sitio.appendChild(contenedor);
+  const vista = montarLector(contenedor, {
+    obtenerConfig: () => estado.config,
+    subtle: win.crypto && win.crypto.subtle,
+    azar: win.crypto,
+    almacenLector,
+    aparato: estado.aparato,
+    ahora: () => new Date(),
+    descargar: (nombre, blob) => descargarBlob(app, nombre, blob),
+    modulosCurso: () => modulosCurso,
+    crearAyudaInmediata: () => crearAyudaInmediataUI(app),
+  });
+  app.lector = vista;
+  const tit = doc.querySelector("header.cabecera p");
+  if (tit) tit.textContent = "Modo del psicólogo: lees lo que la persona decidió compartir";
+}
+
+// ---------------------------------------------------------------------------
+// Práctica con banda desde el Taller y tendencia del cuerpo en Seguimiento
+// ---------------------------------------------------------------------------
+
+export const TEXTO_BOTON_BANDA = "Hacer con banda de pulso";
+export const TEXTO_NOTA_BANDA = "Con la banda se miden dos momentos quietos, antes y después de la práctica. Es la tendencia del cuerpo: no es un dato médico.";
+export const TEXTO_SIN_GUARDAR_MEDICION = "Esta versión todavía no guarda mediciones. La lectura se vio, pero no quedó anotada.";
+export const TEXTO_SIN_MEDICIONES = "Todavía no hay mediciones guardadas con la banda.";
+
+/** Fuente de pulso de la práctica con banda: la banda real o, para probar, una señal de prueba del modelo fisio-1. */
+export function crearFuenteBanda({ simulada, practica_id }) {
+  if (!simulada) return crearFuentePolar();
+  const escenario = practica_id === "respiracion_lenta" || practica_id === "arbol" ? "respiracion_lenta" : "reposo_estable";
+  const traza = generarTrazaFisio({ escenario, semilla: 7 });
+  return crearFuenteSimulada(traza.paquetes, { tiempoReal: true, velocidad: VELOCIDAD_SIMULADA });
+}
+
+/**
+ * Resumen de la tendencia del cuerpo por práctica y postura: la última medición frente a
+ * la línea base móvil de las anteriores. Devuelve frases, nunca un valor único.
+ * @param {object[]} mediciones registros de la colección «medicion»
+ */
+export function resumenTendenciaCuerpo(mediciones) {
+  const lista = Array.isArray(mediciones) ? mediciones.filter((m) => m && typeof m === "object" && m.fuente === "banda" && typeof m.creado === "string") : [];
+  const grupos = new Map();
+  for (const m of lista) {
+    const clave = m.practica_id + "|" + m.postura;
+    if (!grupos.has(clave)) grupos.set(clave, []);
+    grupos.get(clave).push(m);
+  }
+  const salida = [];
+  for (const [, g] of grupos) {
+    g.sort((a, b) => (a.creado < b.creado ? 1 : a.creado > b.creado ? -1 : 0));
+    const ultima = g[0];
+    const p = practicaPorId(ultima.practica_id);
+    const base = lineaBase(lista, { practica_id: ultima.practica_id, postura: ultima.postura, antes_de: ultima.creado, excluir_id: ultima.id });
+    const cmp = comparar({ fiable: ultima.fiable === "si", motivos: [], inicio: ultima.inicio, cierre: ultima.cierre }, base);
+    salida.push({
+      practica_id: ultima.practica_id,
+      practica: p ? p.nombre : ultima.practica_id,
+      postura: ultima.postura,
+      postura_nombre: NOMBRES_POSTURA[ultima.postura] || ultima.postura,
+      n: g.length,
+      ultima_fecha: typeof ultima.fecha === "string" ? ultima.fecha : "",
+      lineas: lineasTendencia(cmp),
+    });
+  }
+  salida.sort((a, b) => (a.ultima_fecha < b.ultima_fecha ? 1 : a.ultima_fecha > b.ultima_fecha ? -1 : 0));
+  return salida;
+}
+
+/** Panel «Tendencia del cuerpo» para Seguimiento. Solo lee; no escribe nada. */
+export function montarTendenciaCuerpo(contenedor, contexto) {
+  const doc = contenedor.ownerDocument;
+  const panel = crear(doc, "section", "panel tendencia-cuerpo");
+  const cuerpo = crear(doc, "div");
+  agregar(panel, crear(doc, "h2", null, TITULO_TENDENCIA), crear(doc, "p", "nota", TEXTO_TENDENCIA), cuerpo, crear(doc, "p", "nota", AVISO_NUMERO));
+  contenedor.appendChild(panel);
+  function repintar() {
+    vaciar(cuerpo);
+    const proceso = contexto.proceso();
+    const filas = resumenTendenciaCuerpo(proceso && proceso.medicion);
+    if (filas.length === 0) { cuerpo.appendChild(crear(doc, "p", "muted", TEXTO_SIN_MEDICIONES)); return; }
+    for (const f of filas) {
+      const caja = crear(doc, "div", "fila-texto");
+      caja.appendChild(crear(doc, "div", "destacado", f.practica + " · " + f.postura_nombre));
+      caja.appendChild(crear(doc, "div", "muted", f.n + (f.n === 1 ? " medición" : " mediciones") + (f.ultima_fecha ? ". Última: " + f.ultima_fecha + "." : ".")));
+      const ul = crear(doc, "ul", "pb-lista");
+      for (const linea of f.lineas) ul.appendChild(crear(doc, "li", null, linea));
+      caja.appendChild(ul);
+      cuerpo.appendChild(caja);
+    }
+  }
+  repintar();
+  if (typeof contexto.suscribirDatos === "function") contexto.suscribirDatos(repintar);
+  return { repintar };
+}
+
+/**
+ * Pone en cada práctica del Taller un botón «Hacer con banda de pulso». El Taller no se toca: el botón se agrega
+ * cuando su pantalla de detalle trae «Empezar». La práctica con banda ocupa su propio contenedor y devuelve al Taller.
+ */
+export function montarBandaEnTaller(app, { contenedorTaller, contenedorBanda, escritor, leerMediciones }) {
+  const { doc, win } = app;
+  let extra = {};
+  let activa = false;
+
+  const banda = iniciarPracticaBanda(app, {
+    contenedor: contenedorBanda,
+    crearFuente: crearFuenteBanda,
+    escritor,
+    leerMediciones,
+    alVolver: () => {
+      activa = false;
+      contenedorBanda.hidden = true;
+      contenedorTaller.hidden = false;
+    },
+  });
+
+  function practicaDelDetalle() {
+    const h1 = contenedorTaller.querySelector("h1");
+    const nombre = h1 ? h1.textContent : "";
+    return PRACTICAS_TALLER.find((p) => p.nombre === nombre) || null;
+  }
+
+  function sincronizar() {
+    if (activa) return;
+    const h1 = contenedorTaller.querySelector("h1");
+    if (h1 && h1.textContent === "Taller de prácticas") extra = {};
+    if (contenedorTaller.querySelector(".tl-btn-banda")) return;
+    const empezar = Array.from(contenedorTaller.querySelectorAll("button")).find((b) => b.textContent === "Empezar");
+    if (!empezar) return;
+    const p = practicaDelDetalle();
+    if (!p) return;
+    const nota = crear(doc, "p", "tl-nota", TEXTO_NOTA_BANDA);
+    const b = boton(doc, TEXTO_BOTON_BANDA, "tl-btn-sec tl-btn-banda", () => abrir(p.id));
+    contenedorTaller.appendChild(b);
+    contenedorTaller.appendChild(nota);
+  }
+
+  function abrir(id) {
+    activa = true;
+    contenedorTaller.hidden = true;
+    contenedorBanda.hidden = false;
+    banda.abrir(id, extra);
+  }
+
+  function salir() {
+    if (!activa) return;
+    banda.cerrar();
+    activa = false;
+    contenedorBanda.hidden = true;
+    contenedorTaller.hidden = false;
+  }
+
+  const Observador = win.MutationObserver;
+  if (typeof Observador === "function") {
+    new Observador(sincronizar).observe(contenedorTaller, { childList: true });
+  }
+  sincronizar();
+
+  return {
+    recordarContexto(e) { extra = e && typeof e === "object" ? { ...e } : {}; },
+    sincronizar,
+    abrir,
+    salir,
+    activa: () => activa,
+  };
+}
+
 export async function iniciar(doc = globalThis.document) {
   const win = doc.defaultView || globalThis;
   const estado = crearEstado();
   const avisos = new Map();
   const banner = doc.getElementById("statusBanner");
-  const botones = Array.from(doc.querySelectorAll("#tabs button"));
+  const botonesEntrada = Array.from(doc.querySelectorAll("#tabs button[data-view]"));
+  const subnav = doc.getElementById("subtabs");
   const vistas = {};
+  const suscriptoresDatos = new Set();
+  const ultimaPorEntrada = new Map();
 
   const app = {
     doc, win, estado, vistas, bloquesBienestar: [], recordatorios: null,
+    guardiaCrisis: null,
     aviso(clave, texto) {
       if (texto) avisos.set(clave, texto); else avisos.delete(clave);
       vaciar(banner);
@@ -1409,6 +2082,11 @@ export async function iniciar(doc = globalThis.document) {
       return v.ok ? { ok: true, registro: v.registro, errores: [] } : { ok: false, registro: null, errores: v.errores };
     },
     async persistir(coleccion, registro) {
+      if (estado.escritor) {
+        const r = await estado.escritor.guardar(coleccion, registro, "guardar_registro");
+        if (!r || r.ok !== true) throw new Error("NO_GUARDADO");
+        return;
+      }
       if (!estado.almacen) throw new Error("SIN_ALMACEN");
       await estado.almacen.collection(coleccion).doc(registro.id).set(registro);
     },
@@ -1420,7 +2098,16 @@ export async function iniciar(doc = globalThis.document) {
     },
     async eliminar(coleccion, id) {
       if (!estado.almacen || !id) return;
+      if (estado.escritor) { await estado.escritor.eliminar(coleccion, id); return; }
       await estado.almacen.collection(coleccion).doc(id).delete();
+    },
+    async fijarRol(rol) {
+      if (!estado.almacen) throw new Error("SIN_ALMACEN");
+      const ref = estado.almacen.collection("sistema").doc("aparato");
+      const previo = await ref.get();
+      if (!previo || typeof previo.aparato_id !== "string") throw new Error("SIN_APARATO");
+      await ref.set({ ...previo, rol: rol === "psicologo" ? "psicologo" : "persona" });
+      if (win.location && typeof win.location.reload === "function") win.location.reload();
     },
     async guardarConfig(parcial) {
       const nueva = normalizarConfig({ ...estado.config, ...parcial });
@@ -1430,29 +2117,65 @@ export async function iniciar(doc = globalThis.document) {
     },
   };
 
-  function abrirVista(nombre) {
-    const v = VISTAS.includes(nombre) ? nombre : "diario";
-    for (const b of botones) {
-      const on = b.dataset.view === v;
+  // Guardia de crisis: toda pantalla con texto libre la consulta antes de guardar; el botón fijo abre el mismo protocolo.
+  app.guardiaCrisis = crearGuardiaCrisis({
+    doc,
+    contacto: () => (estado.config && typeof estado.config.contacto_ayuda === "string" ? estado.config.contacto_ayuda : ""),
+    registrar: (hecho) => (estado.almacen ? crearRegistroHechos(estado.almacen)(hecho) : Promise.resolve()),
+    marcapasos: () => crearMarcapasosParaContexto(app),
+  });
+  conectarBotonAyuda(doc, app.guardiaCrisis);
+
+  // ----- navegación: cinco entradas y las vistas de cada una -----
+  function pintarSubnav(vistaActual) {
+    vaciar(subnav);
+    const entrada = ENTRADAS.find((e) => e.id === vistaActual.entrada);
+    subnav.hidden = !entrada || entrada.vistas.length < 2;
+    if (subnav.hidden) return;
+    for (const v of entrada.vistas) {
+      const b = boton(doc, v.nombre, v.ruta === vistaActual.ruta ? "on" : "", () => irA(v.ruta));
+      if (v.ruta === vistaActual.ruta) b.setAttribute("aria-current", "page");
+      subnav.appendChild(b);
+    }
+  }
+  function abrirVista(texto) {
+    const ruta = resolverRuta(texto) || "diario";
+    const v = TODAS_LAS_VISTAS.find((x) => x.ruta === ruta);
+    ultimaPorEntrada.set(v.entrada, ruta);
+    for (const b of botonesEntrada) {
+      const on = b.dataset.view === v.entrada;
       b.classList.toggle("on", on);
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     }
-    for (const nodo of doc.querySelectorAll(".view")) nodo.classList.toggle("on", nodo.id === "view-" + v);
-    if (vistas[v] && vistas[v].repintar) vistas[v].repintar();
+    pintarSubnav(v);
+    if (v.clave !== "taller" && vistas.taller && typeof vistas.taller.salirBanda === "function") vistas.taller.salirBanda();
+    for (const nodo of doc.querySelectorAll(".view")) nodo.classList.toggle("on", nodo.id === "view-" + v.clave);
+    if (vistas[v.clave] && vistas[v.clave].repintar) vistas[v.clave].repintar();
   }
-  function irA(nombre) {
-    const v = VISTAS.includes(nombre) ? nombre : "diario";
-    if (win.location && win.location.hash !== "#" + v) win.location.hash = "#" + v;
-    abrirVista(v);
+  function irA(texto) {
+    const ruta = resolverRuta(texto) || "diario";
+    if (win.location && win.location.hash !== "#" + ruta) win.location.hash = "#" + ruta;
+    abrirVista(ruta);
   }
-  for (const b of botones) b.addEventListener("click", () => irA(b.dataset.view));
-  win.addEventListener("hashchange", () => abrirVista(vistaInicial(win.location.hash)));
+  app.irA = irA;
+  for (const b of botonesEntrada) {
+    b.addEventListener("click", () => {
+      const e = ENTRADAS.find((x) => x.id === b.dataset.view);
+      irA(ultimaPorEntrada.get(e.id) || e.vistas[0].ruta);
+    });
+  }
+  const rutaDeArranque = () => vistaInicial(win.location ? win.location.hash : "", estado.config.vista_inicio);
+  win.addEventListener("hashchange", () => abrirVista(rutaDeArranque()));
 
   app.recordatorios = crearRecordatorios({
     textos: { diario: TEXTOS.recordatorio_diario, semanal: TEXTOS.recordatorio_semanal },
   });
 
-  // Vistas
+  // Grabaciones de audio: el servicio se crea antes que las vistas que traen botones de grabar.
+  app.grabaciones = iniciarGrabaciones(app);
+  vistas.grabaciones = app.grabaciones.vista;
+
+  // Vistas de la versión 1
   vistas.diario = montarDiario(app);
   vistas.mapa = montarMapa(app);
   vistas.estudio = montarEstudio(app);
@@ -1461,10 +2184,45 @@ export async function iniciar(doc = globalThis.document) {
   vistas.revision = montarRevision(app);
   vistas.ajustes = montarAjustes(app);
 
-  // 1. Almacén
-  estado.almacen = await abrirAlmacen();
+  // 1. Almacén con todas las colecciones
+  estado.almacen = await abrirAlmacen({
+    colecciones: [...COLECCIONES_TODAS],
+    soloAgregar: [...SOLO_AGREGAR],
+    alVersionNueva: (m) => app.aviso("version", m),
+    alBloqueo: () => app.aviso("bloqueo", "Hay otra ventana de la aplicación abierta. Ciérrala para terminar de actualizar."),
+  });
   if (!estado.almacen.persistente) {
     app.aviso("persistencia", "Este navegador no deja guardar en el dispositivo. Lo que escribas se pierde al cerrar.");
+  }
+
+  // 1b. Migración de la versión 1 a la 2, aparato y puerta única de escritura
+  const subtle = win.crypto && win.crypto.subtle;
+  try {
+    const m = await migrar(estado.almacen, { subtle, nuevoId });
+    estado.invalidos = m.invalidos;
+    if (m.hecho) {
+      const esq = await estado.almacen.collection("sistema").doc("esquema").get();
+      const ultima = esq && Array.isArray(esq.migraciones) ? esq.migraciones[esq.migraciones.length - 1] : null;
+      const total = ultima && ultima.conteos ? Object.values(ultima.conteos).reduce((a, n) => a + n, 0) : 0;
+      if (total > 0) app.aviso("actualizacion", "La aplicación se actualizó. Se guardó una copia previa de lo que tenías. Descárgala en Ajustes.");
+    }
+    const ap = await estado.almacen.collection("sistema").doc("aparato").get();
+    if (ap && typeof ap.aparato_id === "string") {
+      estado.aparato = ap.aparato_id;
+      estado.rol = ap.rol === "psicologo" ? "psicologo" : "persona";
+      estado.escritor = crearEscritor({ almacen: estado.almacen, subtle, aparato: ap.aparato_id, rol: estado.rol });
+      estado.escritor.conciliarPendientes().catch(() => {});
+      const env = await estado.almacen.collection("sistema").doc("envios").get();
+      if (env && Number.isInteger(env.secuencia) && /^[0-9a-f]{64}$/.test(env.huella_sobre || "")) {
+        estado.envios = {
+          secuencia: env.secuencia, huella_sobre: env.huella_sobre,
+          retiros: Array.isArray(env.retiros) ? env.retiros.filter((x) => typeof x === "string") : [],
+          bitacora_hasta: Number.isInteger(env.bitacora_hasta) ? env.bitacora_hasta : 0,
+        };
+      }
+    }
+  } catch {
+    app.aviso("migracion", "No se pudo actualizar los datos. Lo que tenías sigue guardado. Cierra y abre la aplicación de nuevo.");
   }
 
   // 2. Configuración
@@ -1478,29 +2236,134 @@ export async function iniciar(doc = globalThis.document) {
   }, () => {});
   estado.suscribirConfig((c) => { app.recordatorios.programar(c); });
 
-  // 3. Colecciones
+  // 2b. Modo del psicólogo (especificación del proceso, 3.13): otra navegación y otra base; no monta nada de la persona.
+  if (estado.rol === "psicologo") {
+    registrarServiceWorker(win);
+    await iniciarModoPsicologo(app);
+    return;
+  }
+
+  // 3. Colecciones de práctica y del proceso
+  function avisarDatos() {
+    for (const cb of Array.from(suscriptoresDatos)) {
+      try { cb(); } catch { /* una vista rota no detiene a las demás */ }
+    }
+  }
+  app.avisarDatos = avisarDatos;
   function repintarActiva() {
     const activa = doc.querySelector(".view.on");
-    const nombre = activa ? activa.id.replace("view-", "") : "diario";
-    if (vistas[nombre] && vistas[nombre].repintar) vistas[nombre].repintar();
+    const clave = activa ? activa.id.replace("view-", "") : "diario";
+    if (vistas[clave] && vistas[clave].repintar) vistas[clave].repintar();
     for (const b of app.bloquesBienestar) b.repintar();
   }
   for (const c of ["diario", "estudio", "sesiones", "sesion_corta", "bienestar"]) {
     estado.almacen.collection(c).onSnapshot((snap) => {
       estado.datos[c] = normalizar(snap);
       repintarActiva();
+      avisarDatos();
+    }, () => app.aviso("error", "No se pudo leer lo guardado."));
+  }
+  for (const c of COLECCIONES_PROCESO) {
+    estado.almacen.collection(c).onSnapshot((snap) => {
+      estado.proceso[c] = normalizar(snap);
+      avisarDatos();
     }, () => app.aviso("error", "No se pudo leer lo guardado."));
   }
 
+  // 3b. Contexto del proceso y vistas nuevas (especificación del proceso, 5.3)
+  let adjuntosPromesa = null;
+  const adjuntos = {
+    guardar: (x) => (adjuntosPromesa = adjuntosPromesa || crearAlmacenAdjuntos()).then((a) => a.guardar(x)),
+    obtener: (id) => (adjuntosPromesa = adjuntosPromesa || crearAlmacenAdjuntos()).then((a) => a.obtener(id)),
+    eliminar: (id) => (adjuntosPromesa = adjuntosPromesa || crearAlmacenAdjuntos()).then((a) => a.eliminar(id)),
+    listar: () => (adjuntosPromesa = adjuntosPromesa || crearAlmacenAdjuntos()).then((a) => a.listar()),
+  };
+  const contexto = {
+    obtenerConfig: () => estado.config,
+    guardiaCrisis: app.guardiaCrisis,
+    suscribirConfig: (cb) => estado.suscribirConfig(cb),
+    datos: () => estado.datos,
+    proceso: () => estado.proceso,
+    suscribirDatos: (cb) => { suscriptoresDatos.add(cb); return () => { suscriptoresDatos.delete(cb); }; },
+    escritor: estado.escritor,
+    adjuntos,
+    rol: () => estado.rol,
+    ahora: () => new Date(),
+    nuevoId,
+    irA,
+    descargar: (nombre, blob) => descargarBlob(app, nombre, blob),
+    copiar: async (texto) => { await win.navigator.clipboard.writeText(texto); },
+    crearAyudaInmediata: () => crearAyudaInmediataUI(app),
+    crearMarcapasos: () => crearMarcapasosParaContexto(app),
+    aplicarParametro: (clave, valor) => app.guardarConfig({ [clave]: valor }),
+    cargarPlantillas: async () => (await import("./plan/plantillas.json", { with: { type: "json" } })).default,
+    paquete: estado.aparato ? crearServicioPaquete(app, adjuntos) : undefined,
+    almacen: estado.almacen,
+    subtle,
+    abrirTaller: (id, extra) => { irA("practica/taller"); if (vistas.taller && vistas.taller.abrir) vistas.taller.abrir(id, extra); },
+  };
+  const sitio = (clave) => doc.getElementById("view-" + clave);
+  vistas.hoy = montarHoy(sitio("hoy"), contexto);
+  vistas.plan = montarUIPlan("plan", sitio("plan"), contexto);
+  vistas.recomendaciones = montarUIPlan("recomendaciones", sitio("recomendaciones"), contexto);
+  vistas.compartir = montarUIPlan("compartir", sitio("compartir"), contexto);
+  vistas.bitacora = montarUIPlan("bitacora", sitio("bitacora"), contexto);
+  vistas.agenda = montarAgenda(sitio("agenda"), contexto);
+  vistas.sesionps = montarSesionPsicologo(sitio("sesionps"), contexto);
+  vistas.linea = montarLineaTiempo(sitio("linea"), contexto);
+  vistas.seguimiento = montarSeguimiento(sitio("seguimiento"), contexto);
+  vistas.tests = montarInstrumentos(sitio("tests"), contexto);
+  vistas.documentos = montarDocumentos(sitio("documentos"), contexto);
+  vistas.curso = montarCurso(sitio("curso"), contexto);
+  vistas.intercambio = montarIntercambio(sitio("intercambio"), contexto);
+  const listaTaller = doc.getElementById("taller-lista") || sitio("taller");
+  const taller = iniciarTaller(app, {
+    contenedor: listaTaller,
+    // El retorno de una práctica ligada a una tarea llega al plan, que lo anota como entrega.
+    // Devuelve true solo si el retorno queda guardado: con tarea, lo anota el plan; una práctica libre detenida con un tema
+    // de carga pesada se guarda como sesión corta detenida, para que entre en «Para llevar». Lo demás no se guarda.
+    alVolver: (info) => {
+      if (info && info.tarea_id && vistas.plan && typeof vistas.plan.recibirRetornoTaller === "function") {
+        vistas.plan.recibirRetornoTaller(info);
+        return true;
+      }
+      const r = info && info.retorno;
+      if (r && r.llevar_a_sesion && r.nivel_aparecio) {
+        const p = practicaPorId(info.practica_id);
+        app.guardar("sesion_corta", {
+          fecha: hoy(), tema: p ? p.nombre : "Práctica del Taller", nivel: "", detenida: "si", nivel_aparecio: r.nivel_aparecio,
+        }).catch(() => app.aviso("error", "No se pudo anotar el tema para llevar."));
+        return true;
+      }
+      return false;
+    },
+  });
+  vistas.taller = { repintar: taller.repintar, abrir: taller.abrir };
+  const cajaBanda = doc.getElementById("view-practica-banda");
+  if (cajaBanda && listaTaller !== sitio("taller")) {
+    const enTaller = montarBandaEnTaller(app, {
+      contenedorTaller: listaTaller,
+      contenedorBanda: cajaBanda,
+      // Una medición solo se guarda si la colección «medicion» existe en el esquema; si no, lo dice sin fingir.
+      escritor: {
+        guardar: async (coleccion, registro, accion) => {
+          if (!COLECCIONES_TODAS.includes(coleccion)) return { ok: false, errores: [TEXTO_SIN_GUARDAR_MEDICION], registro: null };
+          return estado.escritor.guardar(coleccion, registro, accion);
+        },
+      },
+      leerMediciones: () => (estado.proceso && Array.isArray(estado.proceso.medicion) ? estado.proceso.medicion : []),
+    });
+    vistas.taller = {
+      repintar: taller.repintar,
+      abrir: (id, extra) => { enTaller.recordarContexto(extra); return taller.abrir(id, extra); },
+      salirBanda: enTaller.salir,
+    };
+  }
+  // Tendencia del cuerpo en Seguimiento: debajo de lo que ya trae esa pantalla.
+  montarTendenciaCuerpo(sitio("seguimiento"), contexto);
+
   // 4. Service worker
-  try {
-    const nav = win.navigator;
-    const loc = win.location;
-    const seguro = loc && (loc.protocol === "https:" || loc.hostname === "localhost");
-    if (nav && "serviceWorker" in nav && seguro) {
-      nav.serviceWorker.register("./sw.js").catch(() => {});
-    }
-  } catch { /* sigue sin service worker */ }
+  registrarServiceWorker(win);
 
   // 5. Pendientes al abrir
   const ahora = new Date();
@@ -1515,6 +2378,9 @@ export async function iniciar(doc = globalThis.document) {
   await app.guardarConfig({ ultima_apertura: ahora.toISOString() });
   app.recordatorios.programar(estado.config);
 
+  // 5b. Grabaciones que quedaron a medias en una sesión anterior
+  app.grabaciones.revisarIncompletas().catch(() => {});
+
   // 6. Simulador
   montarSimulador(doc.getElementById("view-simulador"), {
     obtenerConfig: () => estado.config,
@@ -1525,7 +2391,8 @@ export async function iniciar(doc = globalThis.document) {
   });
 
   // 7. Vista inicial
-  abrirVista(vistaInicial(win.location ? win.location.hash : ""));
+  abrirVista(rutaDeArranque());
+  avisarDatos();
 }
 
 if (typeof document !== "undefined") {

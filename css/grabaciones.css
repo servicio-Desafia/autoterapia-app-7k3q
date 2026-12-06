@@ -1,0 +1,17 @@
+/* Grabaciones de audio: barra fija «Grabando», aviso de consentimiento y pantalla de lista. */
+body.grabando{padding-bottom:190px}
+.barra-grabando{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--panel);border-top:3px solid var(--danger);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+.barra-grabando[hidden]{display:none}
+.barra-grabando .barra-fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:760px;margin:0 auto}
+.barra-grabando input{max-width:760px;margin:8px auto 0;display:block}
+.barra-grabando .barra-mensaje{max-width:760px;margin:6px auto 0}
+.punto-grabando{width:14px;height:14px;border-radius:50%;background:var(--danger);animation:latido 1.2s ease-in-out infinite}
+.barra-crono{font-size:1.2rem;font-weight:600;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.btn-detener{background:var(--danger);color:#fff;border:none;padding:10px 18px;border-radius:9px;font-size:.9rem;cursor:pointer;margin-left:auto}
+.btn-detener:disabled{opacity:.5;cursor:not-allowed}
+@keyframes latido{0%,100%{opacity:1}50%{opacity:.35}}
+.dialogo-fondo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:18px}
+.dialogo{background:var(--panel);color:var(--ink);border-radius:var(--radius);padding:20px;max-width:420px;width:100%;border:1px solid var(--border)}
+.bloque-grabar{margin-top:10px}
+.reproductor audio,.reproductor video{width:100%;margin-top:8px}
+.reproductor video{max-height:260px;border-radius:8px}

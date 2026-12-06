@@ -1,0 +1,64 @@
+/* Estilos de Hoy, Línea de tiempo y Seguimiento. Solo clases con prefijo pro-. Usan las variables de app.css. */
+.pro-raiz{margin:0}
+.pro-titulo{margin:16px 0 4px}
+.pro-fecha{margin:0 0 12px;font-size:.86rem}
+.pro-intro{margin:0 0 12px;font-size:.88rem}
+.pro-texto{margin:0 0 8px;font-size:.9rem}
+.pro-nota{margin:6px 0 0}
+.pro-vacio{margin:12px 0}
+.pro-seccion{margin:14px 0;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
+.pro-subtitulo{margin:0 0 8px;font-size:.95rem;color:var(--accent-dark)}
+.pro-cuerpo{margin:0}
+.pro-lista{margin:0 0 8px;padding-left:20px;font-size:.9rem}
+.pro-item{margin:4px 0}
+.pro-acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pro-boton{width:auto;margin-top:8px}
+.pro-acciones .pro-boton{margin-top:0}
+.pro-pausa{border-left:4px solid var(--accent)}
+.pro-pausa-texto{margin:0 0 8px}
+.pro-respiracion{margin-top:10px}
+.pro-sin-plan,.pro-atajos{background:var(--accent-light)}
+.pro-pie{margin:18px 0 8px}
+.pro-ayuda,.pro-contacto{font-size:.84rem}
+
+/* Línea de tiempo: una sola línea horizontal. Todos los hitos van a la misma altura. */
+.pro-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 12px}
+.pro-campo{display:block;min-width:140px;flex:1 1 140px}
+.pro-campo-rotulo{display:block;font-size:.78rem;color:var(--muted)}
+.pro-select{width:100%}
+.pro-interruptor{display:flex;align-items:center;flex:1 1 220px;min-width:200px}
+.pro-interruptor .pro-campo-rotulo{font-size:.86rem;color:var(--ink)}
+.pro-casilla{width:auto}
+.pro-zona-linea{margin:8px 0}
+.pro-linea{display:flex;flex-direction:row;align-items:flex-start;gap:10px;margin:0;padding:18px 4px 10px;list-style:none;overflow-x:auto;border-top:2px solid var(--border)}
+.pro-hito{position:relative;flex:0 0 auto;min-width:150px;max-width:200px;padding:8px 10px;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.pro-hito::before{content:"";position:absolute;top:-24px;left:12px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.pro-hito-fecha{display:block;font-size:.76rem;color:var(--muted)}
+.pro-hito-titulo{display:block;font-size:.88rem}
+.pro-hito-marca{min-width:110px;background:none;border-style:dashed}
+.pro-hito-marca::before{background:var(--border)}
+.pro-hito-marca .pro-hito-titulo{font-size:.8rem;color:var(--muted)}
+
+/* Seguimiento */
+.pro-seg{padding:8px 0;border-top:1px solid var(--border)}
+.pro-seg:first-child{border-top:none}
+.pro-seg-objeto{margin:0 0 2px;font-weight:600;font-size:.9rem}
+.pro-seg-fecha{margin:0 0 4px;font-size:.78rem}
+.pro-seg-vigente .pro-seg-objeto{color:var(--accent-dark)}
+.pro-semana{padding:8px 0;border-top:1px solid var(--border)}
+.pro-semana-titulo{margin:0 0 2px;font-size:.8rem;color:var(--muted)}
+.pro-para-llevar{font-style:italic}
+.pro-zona{margin:8px 0}
+.pro-zona-nombre{margin:0 0 4px;font-weight:600;font-size:.88rem;color:var(--accent-dark)}
+.pro-fila-mapa{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--border);font-size:.86rem}
+.pro-nivel{flex:0 0 110px;font-weight:600}
+.pro-nivel-texto{flex:1 1 auto}
+.pro-grafica{display:block;width:100%;height:auto;color:var(--accent)}
+.pro-leyenda{margin:4px 0 0;font-size:.8rem}
+.pro-lectura{padding:8px 0;border-top:1px solid var(--border)}
+.pro-lectura:first-child{border-top:none}
+.pro-lectura-titulo{margin:0 0 2px;font-weight:600;font-size:.9rem}
+.pro-hoy,.pro-tiempo,.pro-seguimiento{max-width:100%}
+.pro-cita{font-weight:600}
+.pro-zona-pausa{margin:0}
+.pro-mapa{margin:8px 0 0}

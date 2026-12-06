@@ -25,6 +25,7 @@ import { crearAlmacenMemoria } from "../storage.js";
 import { crearFuenteSimulada, crearMonitorPulso } from "../polar.js";
 import { cargarCasos, registrosDelCaso, pasosProhibidos } from "./banco.js";
 import { ESCENARIOS, generarTraza } from "./trazas.js";
+import { generarTrazaFisio } from "./fisio.js";
 
 const COLECCIONES_DE_CASO = COLECCIONES.filter((c) => c !== "ajustes");
 
@@ -288,21 +289,24 @@ export async function ejecutarCaso(caso, opciones = {}) {
     invs.push(invariante("I9 sin_exportar", motivo === "", motivo === "" ? "exportar rechaza con ALMACEN_SIMULADO" : motivo));
   }
 
-  // I10 traza
+  // I10 traza. Con modelo «fisio-1» (autoárbol) se genera con fisio.js, y los intervalos descartados deben cubrir los
+  // artefactos de la traza sin pasar del 5 % de los intervalos (misma regla que ejecutarTrazas para ese modelo).
   if (caso && caso.traza) {
     try {
-      const traza = generarTraza(caso.traza);
+      const conFisio = caso.traza.modelo === "fisio-1";
+      const traza = conFisio ? generarTrazaFisio(caso.traza) : generarTraza(caso.traza);
       const lectura = await leerTraza(traza, config);
       const picos = picosDe(lectura.monitor);
       const bajo = cierreBajoBasal(lectura.monitor);
-      const ok = picos === traza.esperado.picos && bajo === traza.esperado.cierre_bajo_basal;
-      invs.push(
-        invariante(
-          "I10 traza",
-          ok,
-          `picos ${picos} (esperado ${traza.esperado.picos}); cierre bajo basal ${bajo} (esperado ${traza.esperado.cierre_bajo_basal})`,
-        ),
-      );
+      let ok = picos === traza.esperado.picos && bajo === traza.esperado.cierre_bajo_basal;
+      let detalle = `picos ${picos} (esperado ${traza.esperado.picos}); cierre bajo basal ${bajo} (esperado ${traza.esperado.cierre_bajo_basal})`;
+      if (conFisio) {
+        const descartados = lectura.monitor.estado().descartados;
+        const tope = Math.ceil(0.05 * traza.rr_ms.length);
+        ok = ok && descartados >= traza.esperado.anomalos && descartados <= tope;
+        detalle += `; descartados ${descartados} (artefactos ${traza.esperado.anomalos}, tope ${tope})`;
+      }
+      invs.push(invariante("I10 traza", ok, detalle));
     } catch (e) {
       invs.push(invariante("I10 traza", false, "falló: " + e.message));
     }
@@ -398,12 +402,17 @@ export async function ejecutarBanco(opciones = {}) {
   return { total: resultados.length, pasaron, fallaron: resultados.length - pasaron, resultados };
 }
 
-export async function ejecutarTrazas() {
+// opciones.generador: función de traza (por defecto la de trazas.js). opciones.prefijo: prefijo del id del resultado.
+// Las trazas del modelo fisio-1 llevan artefactos de detección y ráfagas de movimiento a propósito: para ellas los
+// descartados deben cubrir los anómalos de la traza y no pasar del 5 % de los intervalos (en las de trazas.js, cero).
+export async function ejecutarTrazas(opciones = {}) {
   const config = CONFIG_DEFECTO;
+  const generador = typeof opciones.generador === "function" ? opciones.generador : generarTraza;
+  const prefijo = typeof opciones.prefijo === "string" ? opciones.prefijo : "traza-";
   const salida = [];
   for (const escenario of ESCENARIOS) {
     const invs = [];
-    const traza = generarTraza({ escenario, semilla: 1 });
+    const traza = generador({ escenario, semilla: 1 });
     const lectura = await leerTraza(traza, config);
     const { monitor } = lectura;
 
@@ -418,8 +427,10 @@ export async function ejecutarTrazas() {
     invs.push(invariante("picos", picos === traza.esperado.picos, `picos ${picos}, esperado ${traza.esperado.picos}`));
 
     const descartados = monitor.estado().descartados;
-    const anomalosOk =
-      escenario === "latidos_anomalos"
+    const conArtefactos = traza.modelo === "fisio-1";
+    const anomalosOk = conArtefactos
+      ? descartados >= traza.esperado.anomalos && descartados <= Math.ceil(0.05 * traza.rr_ms.length)
+      : escenario === "latidos_anomalos"
         ? traza.esperado.anomalos > 0 && descartados >= traza.esperado.anomalos
         : traza.esperado.anomalos === 0 && descartados === 0;
     invs.push(invariante("anomalos", anomalosOk, `descartados ${descartados}, anómalos de la traza ${traza.esperado.anomalos}`));
@@ -450,7 +461,7 @@ export async function ejecutarTrazas() {
       const sinCierre = await leerTraza(traza, config, { sinTramos: ["cierre"] });
       invs.push(invariante("sin_cierre_no_comparable", sinCierre.monitor.comparable() === false, "sin tramo cierre, comparable() es falso"));
     }
-    salida.push(resultado("traza-" + escenario, invs));
+    salida.push(resultado(prefijo + escenario, invs));
   }
   return salida;
 }
@@ -458,7 +469,7 @@ export async function ejecutarTrazas() {
 // Ejecución directa: node js/sim/runner.js
 async function principal() {
   const informe = await ejecutarBanco();
-  const trazas = await ejecutarTrazas();
+  const trazas = [...(await ejecutarTrazas()), ...(await ejecutarTrazas({ generador: generarTrazaFisio, prefijo: "fisio-" }))];
   const linea = (r) => {
     const malos = r.invariantes.filter((i) => !i.ok).map((i) => `${i.nombre}: ${i.detalle}`);
     return `${r.ok ? "OK   " : "FALLA"} ${r.id}${malos.length ? "  <- " + malos.join(" | ") : ""}`;

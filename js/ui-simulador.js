@@ -4,12 +4,50 @@
 
 import { TEXTOS, ZONAS, conPsicologo } from "./datos.js";
 import { cargarCasos, casosDeEnsayo } from "./sim/banco.js";
+import { detectarSenalCrisis, protocoloCrisis, TEXTO_PROTOCOLO } from "./crisis.js";
+import {
+  crearMaquina, cargarPersonajes, MAX_CARACTERES_ENTRADA, TIPOS
+} from "./sim/interlocutor.js";
 
 const TXT_ERROR_CASOS = "No se pudieron cargar los casos de ensayo.";
 const TXT_TIEMPOS = "Los tiempos son orientativos.";
 const TXT_AVISO_ENSAYO = "Es un ensayo para conocer los pasos. No es terapia y no reemplaza la sesión con {psicologo}.";
 const TXT_REAL_DETENIDO = "El ensayo se detuvo. Primero regular el cuerpo, después registrar.";
 const ZONAS_DE_ENSAYO = ["reactiva", "construccion", "cultivo"];
+
+// Técnicas de los casos nuevos. El caso no trae un campo de técnica: se reconoce por el título.
+export const TECNICAS = Object.freeze([
+  ["autoconstelacion", "Autoconstelación"],
+  ["autocoaching", "Autocoaching"],
+  ["autoarbol", "Autoárbol"]
+]);
+
+function planoTecnica(texto) {
+  return String(texto === undefined || texto === null ? "" : texto).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+/** Técnica de un caso («autoconstelacion», «autocoaching», «autoarbol») o cadena vacía si es de otro tipo. */
+export function tecnicaDeCaso(caso) {
+  const t = planoTecnica(caso && caso.titulo);
+  for (const par of TECNICAS) {
+    if (t.includes(par[0])) return par[0];
+  }
+  return "";
+}
+
+/** Casos de una técnica; con filtro vacío devuelve todos. No cambia el orden. */
+export function filtrarPorTecnica(casos, tecnica) {
+  const lista = Array.isArray(casos) ? casos : [];
+  if (!tecnica) return lista.slice();
+  return lista.filter((c) => tecnicaDeCaso(c) === tecnica);
+}
+
+const TXT_CONVERSACION_INTRO =
+  "Ensaya un pedido, una oferta o una promesa con un personaje inventado. Responde con frases de plantilla, sin modelo de lenguaje, y no guarda nada.";
+const TXT_SIN_PERSONAJES = "No se pudieron cargar los personajes de ensayo.";
+const TXT_AVISO_CRISIS_BORRADOR = "Este texto es un borrador y todavía lo valida tu psicólogo. El texto de arriba es fijo: no lo genera ningún modelo.";
+const NOMBRES_TIPO = { pedido: "Pedido", oferta: "Oferta", promesa: "Promesa" };
+const TXT_SIN_CASOS_TECNICA = "No hay casos de esa técnica.";
 
 const FORMATOS = {
   sesion_profunda: "Sesión profunda",
@@ -209,6 +247,12 @@ export function montarSimulador(contenedor, contexto) {
   let ensayo = null;
   let notaRespuesta = "";
   let enfocar = false;
+  let filtroTecnica = "";
+  let personajes = null;
+  let errorPersonajes = false;
+  let conv = null;
+  let tipoElegido = "pedido";
+  let personajeElegido = "";
 
   function nombrePsicologo() {
     const cfg = contexto.obtenerConfig();
@@ -244,6 +288,245 @@ export function montarSimulador(contenedor, contexto) {
     return b;
   }
 
+  // ----- protocolo de crisis (texto fijo de crisis.js) -----
+
+  function contactoAyuda() {
+    const cfg = contexto.obtenerConfig();
+    return cfg && typeof cfg.contacto_ayuda === "string" ? cfg.contacto_ayuda : "";
+  }
+
+  function bloqueCrisis(proto, conMarcapasos) {
+    const T = TEXTO_PROTOCOLO;
+    const b = el(doc, "section", "sim-crisis");
+    if (typeof b.setAttribute === "function") b.setAttribute("role", "alert");
+    const titulo = el(doc, "h3", "titulo-seccion sim-titulo-foco", proto.titulo);
+    titulo.tabIndex = -1;
+    b.appendChild(titulo);
+    b.appendChild(el(doc, "p", "sim-texto", T.aviso_ensayo));
+    const ol = el(doc, "ol", "sim-lista sim-crisis-pasos");
+    for (const paso of proto.pasos) {
+      const li = el(doc, "li", "");
+      li.appendChild(el(doc, "strong", "", paso.titulo + ". "));
+      li.appendChild(el(doc, "span", "", paso.texto));
+      ol.appendChild(li);
+    }
+    b.appendChild(ol);
+    if (conMarcapasos && typeof contexto.crearMarcapasos === "function") b.appendChild(contexto.crearMarcapasos());
+    for (const linea of proto.extra) b.appendChild(el(doc, "p", "sim-texto", linea));
+    b.appendChild(el(doc, "p", "sim-texto sim-crisis-peligro", T.peligro_ahora));
+    b.appendChild(el(doc, "p", "nota", T.no_urgencias));
+    b.appendChild(el(doc, "p", "nota", T.vuelta));
+    b.appendChild(el(doc, "p", "nota sim-crisis-borrador", TXT_AVISO_CRISIS_BORRADOR));
+    return b;
+  }
+
+  // ----- ensayo de conversación (interlocutor de plantillas) -----
+
+  function entrarEnCrisis(categorias) {
+    if (conv && conv.maquina) {
+      try { conv.maquina.esReal(); } catch (e) { /* la máquina ya estaba detenida */ }
+    }
+    if (conv) {
+      conv.mensajes = [];
+      conv.resumen = null;
+      conv.borrador = "";
+      conv.crisis = protocoloCrisis({ categorias: Array.isArray(categorias) ? categorias : [], contacto_ayuda: contactoAyuda() });
+    }
+    enfocar = true;
+    pintar();
+  }
+
+  function recibir(res, texto) {
+    if (!res || typeof res !== "object") return;
+    if (res.estado === "crisis") {
+      entrarEnCrisis(detectarSenalCrisis(texto || "").categorias);
+      return;
+    }
+    const nuevos = Array.isArray(res.mensajes) ? res.mensajes : [];
+    if (res.detenido) {
+      conv.mensajes = nuevos.slice();
+      conv.borrador = "";
+    } else {
+      if (texto && !res.desviado && !res.error) conv.mensajes.push({ rol: "persona", texto });
+      for (const m of nuevos) conv.mensajes.push(m);
+      conv.borrador = res.desviado || res.error ? (texto || "") : "";
+    }
+    if (conv.maquina.estado() === "fin") conv.resumen = conv.maquina.resumen();
+    enfocar = true;
+    pintar();
+  }
+
+  function enviarTexto(texto) {
+    if (!conv || !conv.maquina) return;
+    const t = typeof texto === "string" ? texto : "";
+    if (t.trim() === "") return;
+    // La detección corre primero, antes de que el texto llegue al personaje.
+    const det = detectarSenalCrisis(t);
+    if (det.crisis) { entrarEnCrisis(det.categorias); return; }
+    const est = conv.maquina.estado();
+    if (est === "nivel") recibir(conv.maquina.responderNivel(t), t);
+    else if (est === "turno") recibir(conv.maquina.decir(t), t);
+  }
+
+  function empezarConversacion() {
+    const datos = personajes;
+    if (!datos || !Array.isArray(datos.personajes) || datos.personajes.length === 0) return;
+    const ficha = datos.personajes.find((p) => p.id === personajeElegido) || datos.personajes[0];
+    const tipo = TIPOS.indexOf(tipoElegido) !== -1 ? tipoElegido : TIPOS[0];
+    let maquina;
+    try {
+      maquina = crearMaquina(ficha, { tipo, semilla: Math.floor(Math.random() * 1000000) + 1, contacto: contactoAyuda() });
+    } catch (e) {
+      return;
+    }
+    conv = { maquina, ficha, tipo, mensajes: [], crisis: null, resumen: null, borrador: "" };
+    const res = maquina.comenzar();
+    conv.mensajes = Array.isArray(res.mensajes) ? res.mensajes.slice() : [];
+    enfocar = true;
+    pintar();
+  }
+
+  function cerrarConversacion() {
+    conv = null;
+    enfocar = true;
+    pintar();
+  }
+
+  function campoConversacion(rotulo, control) {
+    const l = el(doc, "label", "sim-campo-conv", rotulo);
+    l.appendChild(control);
+    return l;
+  }
+
+  function entradaTexto(valor, maximo) {
+    const i = el(doc, "input", "sim-entrada");
+    i.type = "text";
+    i.maxLength = maximo;
+    i.value = valor || "";
+    return i;
+  }
+
+  function lineaMensaje(m) {
+    const clase = m.rol === "persona" ? "sim-msg sim-msg-persona" : m.rol === "personaje" ? "sim-msg sim-msg-personaje" : "sim-msg sim-msg-sistema";
+    const fila = el(doc, "p", clase);
+    if (m.rol === "persona") fila.appendChild(el(doc, "strong", "sim-msg-quien", "Tú: "));
+    else if (m.rol === "personaje") fila.appendChild(el(doc, "strong", "sim-msg-quien", (conv && conv.ficha ? conv.ficha.nombre : "Personaje") + ": "));
+    fila.appendChild(el(doc, "span", "sim-msg-texto", m.texto));
+    return fila;
+  }
+
+  function formularioEleccion(sec) {
+    if (errorPersonajes) {
+      sec.appendChild(el(doc, "p", "aviso-neutro sim-error", TXT_SIN_PERSONAJES));
+      return;
+    }
+    if (!personajes) {
+      sec.appendChild(el(doc, "p", "muted", "Cargando los personajes de ensayo."));
+      return;
+    }
+    const lista = personajes.personajes;
+    if (!personajeElegido) personajeElegido = lista[0].id;
+    const tipo = el(doc, "select", "sim-selector");
+    for (const id of TIPOS) {
+      const o = el(doc, "option", "", NOMBRES_TIPO[id] || id);
+      o.value = id;
+      tipo.appendChild(o);
+    }
+    tipo.value = tipoElegido;
+    tipo.addEventListener("change", () => { tipoElegido = tipo.value; });
+    const quien = el(doc, "select", "sim-selector");
+    for (const p of lista) {
+      const o = el(doc, "option", "", p.nombre);
+      o.value = p.id;
+      quien.appendChild(o);
+    }
+    quien.value = personajeElegido;
+    quien.addEventListener("change", () => { personajeElegido = quien.value; });
+    const fila = el(doc, "div", "fila sim-filtros");
+    fila.appendChild(campoConversacion("Qué vas a ensayar", tipo));
+    fila.appendChild(campoConversacion("Con quién", quien));
+    sec.appendChild(fila);
+    sec.appendChild(boton(doc, "Empezar la conversación", "btn", empezarConversacion));
+  }
+
+  function formularioCierre(sec) {
+    const quien = entradaTexto("", 120);
+    const que = entradaTexto("", 200);
+    const cuando = entradaTexto("", 120);
+    const acepto = el(doc, "input", "");
+    acepto.type = "checkbox";
+    const etiquetaAcepto = el(doc, "label", "casilla");
+    etiquetaAcepto.appendChild(acepto);
+    etiquetaAcepto.appendChild(el(doc, "span", "", "Acepto que puede decir que no"));
+    sec.appendChild(campoConversacion("Con quién", quien));
+    sec.appendChild(campoConversacion("Qué", que));
+    sec.appendChild(campoConversacion("Cuándo", cuando));
+    sec.appendChild(etiquetaAcepto);
+    const fila = el(doc, "div", "fila sim-acciones");
+    fila.appendChild(boton(doc, "Cerrar el ensayo", "btn", () => {
+      const texto = [quien.value, que.value, cuando.value].join(". ");
+      const det = detectarSenalCrisis(texto);
+      if (det.crisis) { entrarEnCrisis(det.categorias); return; }
+      recibir(conv.maquina.cerrar({ con_quien: quien.value, que: que.value, cuando: cuando.value, acepto_no: acepto.checked === true }), "");
+    }));
+    fila.appendChild(boton(doc, "Ninguna por ahora", "btn ghost", () => recibir(conv.maquina.cerrar({ ninguna_por_ahora: true }), "")));
+    sec.appendChild(fila);
+  }
+
+  function conversacionActiva(sec) {
+    const est = conv.maquina.estado();
+    const info = conv.maquina.info();
+    if (conv.crisis) {
+      sec.appendChild(bloqueCrisis(conv.crisis, true));
+      sec.appendChild(boton(doc, "Salir del ensayo", "btn ghost", cerrarConversacion));
+      return;
+    }
+    const hilo = el(doc, "div", "sim-hilo");
+    for (const m of conv.mensajes) hilo.appendChild(lineaMensaje(m));
+    sec.appendChild(hilo);
+
+    if (est === "nivel" || est === "turno") {
+      const area = el(doc, "textarea", "sim-entrada");
+      area.rows = 3;
+      area.maxLength = MAX_CARACTERES_ENTRADA;
+      area.value = conv.borrador || "";
+      sec.appendChild(campoConversacion(est === "nivel" ? "Nivel del mapa" : "Tu " + conv.tipo, area));
+      if (est === "turno") sec.appendChild(el(doc, "p", "muted sim-turnos", "Turnos que quedan: " + info.restantes + "."));
+      const fila = el(doc, "div", "fila sim-acciones");
+      fila.appendChild(boton(doc, "Enviar", "btn", () => enviarTexto(area.value)));
+      if (est === "turno") fila.appendChild(boton(doc, "Terminar el ensayo", "btn ghost", () => recibir(conv.maquina.terminar(), "")));
+      sec.appendChild(fila);
+    } else if (est === "cierre") {
+      formularioCierre(sec);
+    } else if (est === "fin") {
+      if (conv.resumen && Array.isArray(conv.resumen.lineas)) {
+        const caja = el(doc, "div", "sim-bloque sim-resumen");
+        caja.appendChild(el(doc, "h4", "sim-subtitulo", conv.resumen.titulo));
+        const ul = el(doc, "ul", "sim-lista");
+        for (const linea of conv.resumen.lineas) ul.appendChild(el(doc, "li", "", linea));
+        caja.appendChild(ul);
+        sec.appendChild(caja);
+      }
+      sec.appendChild(boton(doc, "Nueva conversación", "btn", cerrarConversacion));
+    }
+    if (est !== "fin") {
+      const real = el(doc, "div", "sim-real-acceso");
+      real.appendChild(boton(doc, "Esto se volvió real", "btn ghost sim-boton-real", () => entrarEnCrisis([])));
+      sec.appendChild(real);
+    }
+  }
+
+  function seccionConversacion() {
+    const sec = el(doc, "section", "sim-conversacion");
+    const titulo = el(doc, "h3", "titulo-seccion" + (conv && !conv.crisis ? " sim-titulo-foco" : ""), "Ensayar una conversación");
+    if (conv && !conv.crisis) titulo.tabIndex = -1;
+    sec.appendChild(titulo);
+    sec.appendChild(el(doc, "p", "nota", TXT_CONVERSACION_INTRO));
+    if (!conv) formularioEleccion(sec);
+    else conversacionActiva(sec);
+    return sec;
+  }
+
   // ----- lista de casos -----
 
   function tarjetaCaso(caso) {
@@ -256,6 +539,28 @@ export function montarSimulador(contenedor, contexto) {
     return tarjeta;
   }
 
+  function filtroDeTecnica() {
+    const sel = el(doc, "select", "sim-selector");
+    const todas = el(doc, "option", "", "Todas las técnicas");
+    todas.value = "";
+    sel.appendChild(todas);
+    for (const par of TECNICAS) {
+      const o = el(doc, "option", "", par[1]);
+      o.value = par[0];
+      sel.appendChild(o);
+    }
+    sel.value = filtroTecnica;
+    sel.addEventListener("change", () => {
+      filtroTecnica = sel.value;
+      pintar();
+    });
+    const etiqueta = el(doc, "label", "sim-campo-conv", "Técnica");
+    etiqueta.appendChild(sel);
+    const fila = el(doc, "div", "fila sim-filtros");
+    fila.appendChild(etiqueta);
+    return fila;
+  }
+
   function vistaLista(raiz) {
     raiz.appendChild(el(doc, "p", "nota sim-aviso", t(TXT_AVISO_ENSAYO)));
     if (cargando) {
@@ -263,8 +568,11 @@ export function montarSimulador(contenedor, contexto) {
     } else if (errorCarga) {
       raiz.appendChild(el(doc, "p", "aviso-neutro sim-error", TXT_ERROR_CASOS));
     } else {
+      raiz.appendChild(filtroDeTecnica());
+      const visibles = filtrarPorTecnica(casos, filtroTecnica);
+      if (visibles.length === 0) raiz.appendChild(el(doc, "p", "muted sim-vacio", TXT_SIN_CASOS_TECNICA));
       for (const zid of ZONAS_DE_ENSAYO) {
-        const delaZona = casos.filter((c) => c.zona === zid);
+        const delaZona = visibles.filter((c) => c.zona === zid);
         if (delaZona.length === 0) continue;
         const grupo = el(doc, "section", "sim-zona");
         grupo.appendChild(el(doc, "h3", "titulo-seccion", nombreZona(zid)));
@@ -272,6 +580,7 @@ export function montarSimulador(contenedor, contexto) {
         raiz.appendChild(grupo);
       }
     }
+    raiz.appendChild(seccionConversacion());
     raiz.appendChild(bloqueCargaPesada());
   }
 
@@ -423,6 +732,7 @@ export function montarSimulador(contenedor, contexto) {
     titulo.tabIndex = -1;
     sec.appendChild(titulo);
     sec.appendChild(el(doc, "p", "sim-texto", TXT_REAL_DETENIDO));
+    sec.appendChild(bloqueCrisis(protocoloCrisis({ categorias: [], contacto_ayuda: contactoAyuda() }), false));
     sec.appendChild(contexto.crearMarcapasos());
     sec.appendChild(boton(doc, "Ir al diario", "btn", () => contexto.irA("diario")));
     sec.appendChild(contexto.crearPanelCargaPesada());
@@ -521,6 +831,19 @@ export function montarSimulador(contenedor, contexto) {
   const quitarSuscripcion = typeof contexto.suscribirConfig === "function"
     ? contexto.suscribirConfig(() => pintar())
     : null;
+
+  Promise.resolve()
+    .then(() => cargarPersonajes())
+    .then((datos) => {
+      if (destruido) return;
+      personajes = datos;
+      pintar();
+    })
+    .catch(() => {
+      if (destruido) return;
+      errorPersonajes = true;
+      pintar();
+    });
 
   Promise.resolve()
     .then(() => cargarCasos())
