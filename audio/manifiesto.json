@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "rotulo": "contenido sintético",
+  "estado": "borrador sin validar por el psicólogo",
+  "voz": "generada por computador",
+  "modelo": "Qwen3-TTS",
+  "licencia_modelo": "Apache-2.0",
+  "audios": [
+    {
+      "id_practica": "respiracion_lenta",
+      "archivo": "respiracion_lenta.ogg",
+      "duracion_s": 198.5,
+      "bytes": 320148,
+      "sha256": "4e94e0817bdc6859ec91097a99e28417cb063e92928be5cbdca9c1fd1b0ea985",
+      "rotulo": "contenido sintético",
+      "estado": "borrador sin validar por el psicólogo"
+    },
+    {
+      "id_practica": "arbol",
+      "archivo": "arbol.ogg",
+      "duracion_s": 318.5,
+      "bytes": 421932,
+      "sha256": "a6840a0f774f932f84005b0628660f28eaddc071167f29bae5c53cc8bddb22ce",
+      "rotulo": "contenido sintético",
+      "estado": "borrador sin validar por el psicólogo"
+    },
+    {
+      "id_practica": "momento_dificil",
+      "archivo": "momento_dificil.ogg",
+      "duracion_s": 198.5,
+      "bytes": 319887,
+      "sha256": "d8febf28c8a558ac781d54ae2a483825e9fef013df1b238b189ee357697e51ad",
+      "rotulo": "contenido sintético",
+      "estado": "borrador sin validar por el psicólogo"
+    },
+    {
+      "id_practica": "registro_un_minuto",
+      "archivo": "registro_un_minuto.ogg",
+      "duracion_s": 78.5,
+      "bytes": 153608,
+      "sha256": "72bfe6129c453c9596cb090acaf11defc871382f25a983a093a309951fcd0a17",
+      "rotulo": "contenido sintético",
+      "estado": "borrador sin validar por el psicólogo"
+    },
+    {
+      "id_practica": "gratitud_del_dia",
+      "archivo": "gratitud_del_dia.ogg",
+      "duracion_s": 198.5,
+      "bytes": 280772,
+      "sha256": "317ed87fdecde25227d327df59b42cb9f51fb3132579c86c1cd22421fa1dbca9",
+      "rotulo": "contenido sintético",
+      "estado": "borrador sin validar por el psicólogo"
+    },
+    {
+      "id_practica": "silencio_cinco",
+      "archivo": "silencio_cinco.ogg",
+      "duracion_s": 318.5,
+      "bytes": 424580,
+      "sha256": "a81dc554a37a2f1351c0a62ac56e4321767de69207269f447633ed48b3814d03",
+      "rotulo": "contenido sintético",
+      "estado": "borrador sin validar por el psicólogo"
+    }
+  ]
+}

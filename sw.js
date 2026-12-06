@@ -1,6 +1,6 @@
 // Service worker de la aplicación. Guarda solo archivos propios y nunca habla con otros orígenes.
 // Se sube VERSION en cada cambio de archivos.
-const VERSION = "autoterapia-v5";
+const VERSION = "autoterapia-v6";
 const PRECARGA = [
   "./",
   "./index.html",
@@ -44,6 +44,8 @@ const PRECARGA = [
   "./js/ui-agenda.js",
   "./js/ui-hoy.js",
   "./js/ui-taller.js",
+  "./js/ui-audio-guia.js",
+  "./audio/manifiesto.json",
   "./js/ui-plan.js",
   "./js/paquete.js",
   "./js/crisis.js",
@@ -69,10 +71,43 @@ const PRECARGA = [
   "./css/practica-banda.css",
 ];
 
+// Audios de las guías: pesan más y no son indispensables. Si uno falla al guardarse, la instalación sigue y se guardan los demás.
+const PRECARGA_AUDIO = [
+  "./audio/respiracion_lenta.ogg",
+  "./audio/arbol.ogg",
+  "./audio/momento_dificil.ogg",
+  "./audio/registro_un_minuto.ogg",
+  "./audio/gratitud_del_dia.ogg",
+  "./audio/silencio_cinco.ogg",
+];
+
+// El elemento audio pide por rangos (avance y salto). Con un archivo guardado se responde el rango pedido.
+function conRango(guardada, rango) {
+  return guardada.arrayBuffer().then((buf) => {
+    const m = /^bytes=(\d*)-(\d*)$/.exec(rango || "");
+    if (!m || (m[1] === "" && m[2] === "")) return guardada;
+    const total = buf.byteLength;
+    let ini;
+    let fin;
+    if (m[1] === "") { ini = Math.max(0, total - Number(m[2])); fin = total - 1; }
+    else { ini = Number(m[1]); fin = m[2] === "" ? total - 1 : Math.min(Number(m[2]), total - 1); }
+    if (ini >= total || ini > fin) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + total } });
+    return new Response(buf.slice(ini, fin + 1), {
+      status: 206,
+      headers: {
+        "Content-Type": guardada.headers.get("Content-Type") || "audio/ogg",
+        "Content-Range": "bytes " + ini + "-" + fin + "/" + total,
+        "Content-Length": String(fin - ini + 1),
+      },
+    });
+  });
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(VERSION)
-      .then((cache) => cache.addAll(PRECARGA))
+      .then((cache) => cache.addAll(PRECARGA)
+        .then(() => Promise.all(PRECARGA_AUDIO.map((ruta) => cache.add(ruta).catch(() => null)))))
       .then(() => self.skipWaiting())
   );
 });
@@ -95,7 +130,10 @@ self.addEventListener("fetch", (event) => {
   }
   event.respondWith(
     caches.match(peticion).then((guardada) => {
-      if (guardada) return guardada;
+      if (guardada) {
+        const rango = peticion.headers && typeof peticion.headers.get === "function" ? peticion.headers.get("range") : null;
+        return rango ? conRango(guardada, rango).catch(() => guardada) : guardada;
+      }
       return fetch(peticion).catch(() => {
         if (peticion.mode === "navigate") {
           return caches.match("./index.html").then((inicio) => inicio || Response.error());

@@ -14,6 +14,7 @@ import { crearMarcapasos } from "./polar.js";
 import { reglaPausa } from "./logica.js";
 import { PSICOLOGO_DEFECTO } from "./datos.js";
 import { revisarTextoLibre } from "./ui-crisis.js";
+import { cargarManifiesto, audioDe, audioPermitido, montarAudioGuia } from "./ui-audio-guia.js";
 
 export const NOMBRES_ZONA = Object.freeze({
   carga_pesada: "Carga pesada",
@@ -185,7 +186,8 @@ export function iniciarTaller(app, deps = {}) {
     agregar(t, crear(doc, "h2", null, p.nombre), crear(doc, "p", null, p.objetivo));
     t.appendChild(crear(doc, "p", "tl-datos", p.duracion_min + " min · " + (NOMBRES_MARCO[p.marco] || p.marco) + " · " + NOMBRES_SUPERVISION[p.supervision]));
     if (p.estado_contenido === "por_verificar") t.appendChild(crear(doc, "p", "tl-nota", "Contenido por verificar."));
-    t.appendChild(boton(doc, "Ver práctica", "tl-btn", () => abrir(p.id)));
+    // Con el filtro de carga pesada, la práctica se abre ya como carga pesada: sin audio y sin los pasos omitidos.
+    t.appendChild(boton(doc, "Ver práctica", "tl-btn", () => abrir(p.id, filtros.zona === "carga_pesada" ? { zona: "carga_pesada" } : undefined)));
     return t;
   }
 
@@ -243,6 +245,30 @@ export function iniciarTaller(app, deps = {}) {
         return;
       }
       raiz.appendChild(boton(doc, "Empezar", "tl-btn", () => empezar(p, ctx)));
+      // Guía en audio: solo si la práctica la tiene y el contexto la permite (nunca en carga pesada).
+      if (audioPermitido(p, ctx).ok) {
+        const cajaAudio = crear(doc, "div", "tl-audio");
+        raiz.appendChild(cajaAudio);
+        const manifiesto = deps.manifiestoAudio !== undefined ? Promise.resolve(deps.manifiestoAudio) : cargarManifiesto(win);
+        manifiesto.then((m) => {
+          const entrada = audioDe(m, p.id);
+          if (entrada && pantalla.nombre === "detalle" && pantalla.practica === p) {
+            cajaAudio.appendChild(boton(doc, "Escuchar la guía", "tl-btn-sec", () => pintarAudio(p, ctx, entrada)));
+          }
+        }).catch(() => {});
+      }
+    });
+  }
+
+  // ----- guía en audio -----
+  function pintarAudio(p, ctx, entrada) {
+    pantalla.nombre = "audio";
+    mostrar(() => {
+      agregar(raiz, crear(doc, "h1", null, p.nombre));
+      const r = montarAudioGuia(raiz, { doc, win, app, practica: p, ctx, entrada, catalogo });
+      if (!r.ok) raiz.appendChild(crear(doc, "p", "tl-nota", "El audio no está disponible. Lee el texto de la práctica."));
+      limpiar = () => r.destruir();
+      raiz.appendChild(boton(doc, "Volver a la práctica", "tl-btn-sec", () => pintarDetalle(p, ctx)));
     });
   }
 

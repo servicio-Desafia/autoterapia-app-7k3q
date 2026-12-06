@@ -25,3 +25,18 @@
 .tl-opciones label.casilla{font-size:1rem}
 .tl-errores{color:var(--danger);min-height:1.2em}
 @media (prefers-reduced-motion: reduce){.tl-circulo{transition:none}}
+
+/* Guía en audio (prefijo ag-) */
+.tl-audio{margin:8px 0}
+.tl-ag-reproductor{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:12px 0}
+.tl-ag-aviso{font-size:.9rem;margin:6px 0;color:var(--accent-dark)}
+.tl-ag-malestar{font-weight:600}
+.tl-ag-acciones{display:flex;gap:12px;margin:14px 0}
+.tl-ag-btn{font:inherit;font-size:1.15rem;font-weight:600;border-radius:12px;padding:14px 22px;min-height:60px;min-width:140px;cursor:pointer;flex:1}
+.tl-ag-iniciar{background:var(--accent);color:#fff;border:none}
+.tl-ag-detener,.tl-ag-mal{background:transparent;color:var(--danger);border:3px solid var(--danger)}
+.tl-ag-mal{width:100%;margin-top:12px;font-size:1rem;min-height:48px}
+.tl-ag-iniciar:disabled{opacity:.5}
+.tl-ag-barra{width:100%;margin:6px 0}
+.tl-ag-tiempo{font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--accent-dark);margin:4px 0}
+.tl-ag-mensaje{font-size:.9rem;color:var(--muted);min-height:1.2em}
