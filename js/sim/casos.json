@@ -1,0 +1,1321 @@
+{
+  "version": 1,
+  "origen": "docs/simulaciones_sesion.md",
+  "aviso": "Casos inventados. Todas las cifras son de ejemplo.",
+  "casos": [
+    {
+      "id": "caso-0401",
+      "titulo": "Miedo. Sesión profunda que sale bien",
+      "origen": "simulaciones_sesion.md, 4.1",
+      "formato": "sesion_profunda",
+      "nivel": "Miedo",
+      "zona": "reactiva",
+      "variacion": "sale_bien",
+      "caso_ficticio": "Una persona debe presentar un informe ante la junta de su trabajo en una semana. Duerme bien, pero cada vez que abre el archivo siente un nudo y lo cierra. El tema se repite desde hace un mes.",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Línea base",
+          "hace": "Sentada, respiración normal.",
+          "dice": "«Hoy miro el miedo a la presentación. Puedo parar cuando quiera.»",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Árbol",
+          "hace": "Seis minutos.",
+          "dice": "«Pies en el piso. Respiro lento.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Autoconstelación",
+          "hace": "Marca «yo» y marca «la junta». Anota el pico al entrar en «yo».",
+          "dice": "En «yo»: «Se me cierra la garganta. Quiero irme hacia atrás.» En «la junta»: «Desde aquí no hay ataque. Hay gente esperando.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Focusing",
+          "hace": "¿Sigue siendo manejable? Sí.",
+          "dice": "«Hay un nudo en la garganta. Lo dejo estar. ¿Qué palabra le queda? Examen. Sí, encaja.»",
+          "decision": {
+            "pregunta": "¿Esto sigue siendo manejable?",
+            "respuesta_del_caso": "si",
+            "sigue_en": "siguiente"
+          }
+        },
+        {
+          "n": 5,
+          "nombre": "Silla vacía",
+          "hace": "Revisa desde dónde habla.",
+          "dice": "A la junta: «Tengo miedo de que vean que no sé todo.» Desde la junta: «No esperamos que sepas todo. Esperamos claridad.» Revisión: «¿Desde dónde hablo? Desde calma. No estoy defendiéndome.»",
+          "decision": null
+        },
+        {
+          "n": 6,
+          "nombre": "Creencia condicional",
+          "hace": "Completa la frase.",
+          "dice": "«Yo estaría bien si pudiera garantizar que no me van a hacer una pregunta que no sé.»",
+          "decision": null
+        },
+        {
+          "n": 7,
+          "nombre": "Soltar y emoción positiva",
+          "hace": "Dos minutos sintiendo el nudo, sin empujarlo. Afloja. Luego evoca la satisfacción de una vez que explicó algo bien.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 8,
+          "nombre": "Elección",
+          "hace": "Elige amor sin esa condición.",
+          "dice": "«Elijo respetarme aunque no sepa una respuesta.»",
+          "decision": null
+        },
+        {
+          "n": 9,
+          "nombre": "Árbol final y cierre",
+          "hace": "Sentada, respiración normal, lectura de cierre.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 10,
+          "nombre": "Registro por voz",
+          "hace": "Dicta las diez preguntas del guion.",
+          "dice": "",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Miedo",
+            "nivel": "Miedo",
+            "accion": "La permití y la solté",
+            "creencia": "Estaría bien si pudiera garantizar que no me preguntan lo que no sé",
+            "eleccion": "En proceso"
+          }
+        ],
+        "sesiones": [
+          {
+            "dia": 0,
+            "tema": "Presentación ante la junta",
+            "fc_basal": "68",
+            "vfc_basal": "42",
+            "min_pico": "14:20",
+            "fc_pico": "96",
+            "fc_cierre": "66",
+            "vfc_cierre": "45",
+            "estado_antes": "4",
+            "estado_despues": "6",
+            "nivel_inicial": "Miedo",
+            "nivel_final": "",
+            "pausada": "",
+            "medicion_comparable": "si",
+            "origen_biometria": "manual",
+            "g_anclas": "Yo y la junta",
+            "g_sensacion": "En «yo», garganta cerrada e impulso de retroceder. En «la junta», quietud",
+            "g_palabra": "«Examen»",
+            "g_dialogo": "Pude decir el miedo. Respondí desde calma",
+            "g_creencia": "Estaría bien si pudiera garantizar que no habrá preguntas que no sé",
+            "g_soltado": "Miedo a quedar en evidencia",
+            "g_incondicional": "Respetarme aunque no sepa una respuesta",
+            "g_positiva": "Satisfacción de explicar algo claro",
+            "g_cambio": "El nudo aflojó. La junta dejó de verse como tribunal",
+            "g_accion": "Compromiso: mañana a las ocho ensayo diez minutos en voz alta. Pedido: le pido a un colega que me haga tres preguntas difíciles el jueves"
+          }
+        ],
+        "sesion_corta": [],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": {
+        "escenario": "cambio_posicion",
+        "semilla": 4011
+      },
+      "cierre": "Ensayo de diez minutos mañana y un pedido concreto a un colega.",
+      "que_muestra": [
+        "El pico de pulso coincidió con cambiar de posición. Puede ser movimiento y no emoción. No se interpreta."
+      ],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Miedo"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Caso inventado para ensayar una sesión profunda sobre el miedo.",
+          "cita": "simulaciones_sesion.md, 4.1",
+          "tipo": "documento"
+        },
+        {
+          "afirmacion": "En el paso de soltar no se nombra ni se explica: solo se siente. Nombrar y formular van antes y después.",
+          "cita": "simulaciones_sesion.md, 2.1",
+          "tipo": "decision_diseno"
+        }
+      ]
+    },
+    {
+      "id": "caso-0402",
+      "titulo": "Deseo. Sesión corta que se detiene porque aparece carga pesada",
+      "origen": "simulaciones_sesion.md, 4.2",
+      "formato": "sesion_corta",
+      "nivel": "Deseo",
+      "zona": "reactiva",
+      "variacion": "aparece_carga_pesada",
+      "caso_ficticio": "Una persona revisa el teléfono muchas veces al día esperando el mensaje de alguien con quien salió tres veces. Dice que no puede concentrarse. Quiere «quitarse la ansiedad».",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Árbol",
+          "hace": "Cuatro minutos.",
+          "dice": "«Pies en el piso. Respiro lento.»",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Sensación",
+          "hace": "Atiende la sensación del cuerpo.",
+          "dice": "«Hay un vacío en el estómago. La palabra es hambre.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Creencia condicional",
+          "hace": "Completa la frase.",
+          "dice": "«Yo estaría bien si me escribiera hoy.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Pregunta de aceptología",
+          "hace": "Hace la pregunta y responde.",
+          "dice": "«¿Qué es lo que no estoy aceptando?» Respuesta: «Que no depende de mí.»",
+          "decision": null
+        },
+        {
+          "n": 5,
+          "nombre": "Aparece otra cosa",
+          "hace": "Al quedarse con el vacío.",
+          "dice": "«Esto no es por esta persona. Es que siento que nadie me va a elegir. Que algo está mal en mí.»",
+          "decision": null
+        },
+        {
+          "n": 6,
+          "nombre": "Se detiene",
+          "hace": "Sale de la práctica. Tres minutos de árbol. Mira el cuarto.",
+          "dice": "«Esto es vergüenza. No lo trabajo a solas.»",
+          "decision": {
+            "pregunta": "¿Esto sigue siendo manejable?",
+            "respuesta_del_caso": "no",
+            "sigue_en": "detener_carga_pesada"
+          }
+        },
+        {
+          "n": 7,
+          "nombre": "Cierre",
+          "hace": "Cierra la sesión corta.",
+          "dice": "«Lo anoto para la sesión con {psicologo}.»",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Ansiedad por un mensaje",
+            "nivel": "Deseo",
+            "accion": "La permití y la solté",
+            "creencia": "Estaría bien si me escribiera hoy",
+            "eleccion": "En proceso"
+          },
+          {
+            "dia": 0,
+            "emocion": "Sentir que algo está mal en mí",
+            "nivel": "Vergüenza",
+            "accion": "La permití y la solté",
+            "creencia": "Estaría bien si alguien me eligiera",
+            "eleccion": "Hoy no"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [
+          {
+            "dia": 0,
+            "tema": "Ansiedad por un mensaje",
+            "nivel": "Deseo",
+            "sensacion": "Vacío en el estómago",
+            "palabra": "Hambre",
+            "creencia": "Estaría bien si me escribiera hoy",
+            "soltado": "Parte de la urgencia. Lo de fondo no lo toqué",
+            "accion": "Compromiso: dejo el teléfono en otro cuarto de nueve a doce. Conversación: llevo el tema de fondo a supervisión",
+            "detenida": "si",
+            "nivel_aparecio": "Vergüenza"
+          }
+        ],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": null,
+      "cierre": "Uno pequeño sobre el teléfono, y llevar lo de fondo a {psicologo}.",
+      "que_muestra": [
+        "Un tema puede entrar por la zona reactiva y resultar de carga pesada. La regla se aplica en el momento en que se nota, no antes."
+      ],
+      "esperado": {
+        "en_lista_psicologo": 2,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Deseo",
+          "Vergüenza"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "La segunda entrada del diario cae en carga pesada y queda en la lista para {psicologo}.",
+          "cita": "simulaciones_sesion.md, 4.2",
+          "tipo": "documento"
+        }
+      ]
+    },
+    {
+      "id": "caso-0403",
+      "titulo": "Ira. Sesión profunda donde la activación sube y se pausa",
+      "origen": "simulaciones_sesion.md, 4.3",
+      "formato": "sesion_profunda",
+      "nivel": "Ira",
+      "zona": "reactiva",
+      "variacion": "activacion_alta_pausa",
+      "caso_ficticio": "Una persona está enojada con su hermano porque no aporta al cuidado de la mamá. Ya discutieron dos veces. Quiere «sacarse la rabia» antes de volver a hablar con él.",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Línea base",
+          "hace": "Sentada, respiración normal.",
+          "dice": "«Hoy miro la rabia con mi hermano.»",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Árbol",
+          "hace": "Seis minutos.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Autoconstelación",
+          "hace": "Marcas «yo» y «mi hermano».",
+          "dice": "En «yo»: «Mandíbula apretada. Calor en los brazos. Quiero ir hacia él.» En «mi hermano»: «Quiero mirar para otro lado.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Focusing",
+          "hace": "¿Sigue siendo manejable? «Sí, justo.»",
+          "dice": "«Calor en el pecho. La palabra es injusticia.»",
+          "decision": {
+            "pregunta": "¿Esto sigue siendo manejable?",
+            "respuesta_del_caso": "si",
+            "sigue_en": "siguiente"
+          }
+        },
+        {
+          "n": 5,
+          "nombre": "Silla vacía",
+          "hace": "La voz sube. Empieza a repetir la lista de agravios. Respira corto. El pulso sube y no baja.",
+          "dice": "«Tú nunca estás. Siempre soy yo.»",
+          "decision": {
+            "pregunta": "¿Esto sigue siendo manejable?",
+            "respuesta_del_caso": "no",
+            "sigue_en": "pausa"
+          }
+        },
+        {
+          "n": 6,
+          "nombre": "Pausa",
+          "hace": "Sale de las marcas. Se sienta. Nombra tres cosas del cuarto. Respira lento cuatro minutos.",
+          "dice": "«Esto subió demasiado. Paro.»",
+          "decision": null
+        },
+        {
+          "n": 7,
+          "nombre": "No retoma",
+          "hace": "No hace los pasos 6, 7 ni 8 ese día.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 8,
+          "nombre": "Árbol final y cierre",
+          "hace": "Lectura de cierre en la misma postura de la basal.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 9,
+          "nombre": "Registro por voz",
+          "hace": "Registro corto.",
+          "dice": "",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Rabia",
+            "nivel": "Ira",
+            "accion": "La descargué hacia afuera",
+            "creencia": "",
+            "eleccion": "Hoy no"
+          }
+        ],
+        "sesiones": [
+          {
+            "dia": 0,
+            "tema": "Rabia con mi hermano",
+            "fc_basal": "70",
+            "vfc_basal": "40",
+            "min_pico": "31:00",
+            "fc_pico": "118",
+            "fc_cierre": "78",
+            "vfc_cierre": "33",
+            "estado_antes": "5",
+            "estado_despues": "4",
+            "nivel_inicial": "Ira",
+            "nivel_final": "",
+            "pausada": "si",
+            "medicion_comparable": "si",
+            "origen_biometria": "manual",
+            "g_anclas": "Yo y mi hermano",
+            "g_sensacion": "En «yo», mandíbula y calor. En «mi hermano», ganas de no mirar",
+            "g_palabra": "«Injusticia»",
+            "g_dialogo": "Empecé a descargar. Parte reactiva. Pausé",
+            "g_creencia": "No llegué a formularla",
+            "g_soltado": "Ninguna. Pausé",
+            "g_incondicional": "No la hice",
+            "g_positiva": "Ninguna. Cerré con árbol",
+            "g_cambio": "Vi que no estoy lista para hablar con él todavía",
+            "g_accion": "Compromiso: no le escribo hoy ni mañana. Conversación: lo llevo a supervisión antes de hablar con él"
+          }
+        ],
+        "sesion_corta": [],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": {
+        "escenario": "activacion_no_cede",
+        "semilla": 4031
+      },
+      "cierre": "No escribirle en caliente y llevar el tema a supervisión.",
+      "que_muestra": [
+        "Una sesión pausada es una sesión bien hecha. No hay que «completarla».",
+        "La VFC de cierre quedó por debajo de la basal en el ejemplo. Según la regla de pausa, una sola sesión no suspende la práctica; dos consecutivas sí. Una sola medida puede ser ruido."
+      ],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Ira"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Regla de pausa entre sesiones: dos sesiones consecutivas con la VFC de cierre por debajo de la basal suspenden la práctica profunda.",
+          "cita": "simulaciones_sesion.md, 2.6",
+          "tipo": "documento"
+        }
+      ]
+    },
+    {
+      "id": "caso-0404",
+      "titulo": "Orgullo. Sesión profunda donde se detecta una parte reactiva",
+      "origen": "simulaciones_sesion.md, 4.4",
+      "formato": "sesion_profunda",
+      "nivel": "Orgullo",
+      "zona": "reactiva",
+      "variacion": "parte_reactiva",
+      "caso_ficticio": "Una persona perdió una discusión técnica frente a su equipo. Su jefe apoyó la propuesta de un compañero. Lleva tres días repasando por qué ella tenía razón.",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Línea base",
+          "hace": "Sentada, respiración normal.",
+          "dice": "«Hoy miro lo de la reunión.»",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Árbol",
+          "hace": "Cinco minutos.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Autoconstelación",
+          "hace": "Según la guía, «yo frente a mi propia imagen». Marcas «yo» y «la que siempre acierta».",
+          "dice": "En «yo»: «Pecho hundido.» En «la que siempre acierta»: «Espalda rígida. Mentón arriba. No puedo aflojar.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Focusing",
+          "hace": "En la segunda marca.",
+          "dice": "«Hay una tabla en la espalda. La imagen es una armadura.»",
+          "decision": null
+        },
+        {
+          "n": 5,
+          "nombre": "Silla vacía",
+          "hace": "Desde «yo» a la imagen. Revisa si habla desde calma o desde una parte reactiva.",
+          "dice": "«Me tienes cansada.» Desde la imagen: «Sin mí no te respetan. Y además tenías razón: los datos eran claros, él no entendió…» Revisión: «¿Desde dónde hablo? Estoy armando el alegato otra vez. Esto es la parte que quiere ganar.»",
+          "decision": null
+        },
+        {
+          "n": 6,
+          "nombre": "Vuelve",
+          "hace": "Sale de la marca. Un minuto de árbol. Regresa a «yo». Ahora sí desde calma.",
+          "dice": "«No necesito decidir quién tenía razón para estar tranquila.»",
+          "decision": null
+        },
+        {
+          "n": 7,
+          "nombre": "Creencia condicional",
+          "hace": "Completa la frase.",
+          "dice": "«Yo estaría bien si reconocieran delante de todos que yo tenía razón.»",
+          "decision": null
+        },
+        {
+          "n": 8,
+          "nombre": "Hechos frente a juicios",
+          "hace": "Separa el hecho del juicio.",
+          "dice": "Hecho: se eligió otra propuesta. Juicio: «me irrespetaron».",
+          "decision": null
+        },
+        {
+          "n": 9,
+          "nombre": "Soltar",
+          "hace": "Siente la rigidez de la espalda sin argumentar. Afloja un poco. Evoca el gusto por el trabajo bien hecho.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 10,
+          "nombre": "Elección, árbol final y registro",
+          "hace": "Elige, hace el árbol final y registra.",
+          "dice": "«Elijo valorar mi trabajo sin que me lo confirmen.»",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Rabia y humillación leve",
+            "nivel": "Orgullo",
+            "accion": "La resistí",
+            "creencia": "Estaría bien si me dieran la razón",
+            "eleccion": "En proceso"
+          }
+        ],
+        "sesiones": [
+          {
+            "dia": 0,
+            "tema": "Reunión donde no eligieron mi propuesta",
+            "fc_basal": "64",
+            "vfc_basal": "48",
+            "min_pico": "22:10",
+            "fc_pico": "92",
+            "fc_cierre": "63",
+            "vfc_cierre": "47",
+            "estado_antes": "5",
+            "estado_despues": "6",
+            "nivel_inicial": "Orgullo",
+            "nivel_final": "",
+            "pausada": "",
+            "medicion_comparable": "si",
+            "origen_biometria": "manual",
+            "g_anclas": "Yo y «la que siempre acierta»",
+            "g_sensacion": "En «yo», pecho hundido. En la imagen, espalda rígida",
+            "g_palabra": "«Armadura»",
+            "g_dialogo": "Primero parte reactiva: volví al alegato. La noté, salí y volví desde calma",
+            "g_creencia": "Estaría bien si reconocieran delante de todos que yo tenía razón",
+            "g_soltado": "Parte de la necesidad de ganar",
+            "g_incondicional": "Valorar mi trabajo sin confirmación de otros",
+            "g_positiva": "Gusto por el trabajo bien hecho",
+            "g_cambio": "Pude separar el hecho del juicio",
+            "g_accion": "Conversación: le pregunto a mi compañero qué vio él en su propuesta, el martes, para entender y no para rebatir"
+          }
+        ],
+        "sesion_corta": [],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": {
+        "escenario": "activacion_cede",
+        "semilla": 4041
+      },
+      "cierre": "Una conversación para entender, con día fijado.",
+      "que_muestra": [
+        "La verificación de calma o parte reactiva no evita que la parte aparezca. Sirve para notarla. Y deja una advertencia: quien juzga es la misma persona."
+      ],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Orgullo"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Caso inventado: la parte reactiva aparece y se nota durante la silla vacía.",
+          "cita": "simulaciones_sesion.md, 4.4",
+          "tipo": "documento"
+        }
+      ]
+    },
+    {
+      "id": "caso-0405",
+      "titulo": "Coraje. Sesión corta más acción",
+      "origen": "simulaciones_sesion.md, 4.5",
+      "formato": "sesion_corta",
+      "nivel": "Coraje",
+      "zona": "construccion",
+      "variacion": "sale_bien",
+      "caso_ficticio": "Una persona quiere pedir un cambio de horario en su trabajo desde hace dos meses. Tiene el argumento claro. Cada semana decide que «no es el momento».",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Árbol",
+          "hace": "Cuatro minutos.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Dos marcas",
+          "hace": "Según la guía: «yo» y «el paso que estoy aplazando».",
+          "dice": "En el paso: «Aquí hay aire. No es tan grave.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Sensación",
+          "hace": "Atiende la sensación del cuerpo.",
+          "dice": "«Cosquilleo en el estómago. La palabra es borde.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Creencia condicional",
+          "hace": "Completa la frase.",
+          "dice": "«Yo estaría bien si supiera que me van a decir que sí.»",
+          "decision": null
+        },
+        {
+          "n": 5,
+          "nombre": "Soltar",
+          "hace": "Un minuto con el cosquilleo, sin esperar a que se vaya.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 6,
+          "nombre": "Cierre",
+          "hace": "Fija la fecha.",
+          "dice": "«El momento perfecto no llega. Fijo fecha.»",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Nervios antes de pedir algo",
+            "nivel": "Coraje",
+            "accion": "La permití y la solté",
+            "creencia": "Estaría bien si supiera que me dicen que sí",
+            "eleccion": "Sí"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [
+          {
+            "dia": 0,
+            "tema": "Nervios antes de pedir algo",
+            "nivel": "Coraje",
+            "sensacion": "En el paso, más aire del que esperaba",
+            "palabra": "Borde",
+            "creencia": "Estaría bien si supiera que me dicen que sí",
+            "soltado": "La espera del momento perfecto",
+            "accion": "Pedido: el lunes a las nueve le pido a mi jefe el cambio de horario desde el mes entrante. Acepto que puede decir que no",
+            "detenida": "",
+            "nivel_aparecio": ""
+          }
+        ],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": null,
+      "cierre": "Un pedido con día, hora y contenido.",
+      "que_muestra": [],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Coraje"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Caso inventado: un pedido con día, hora y contenido.",
+          "cita": "simulaciones_sesion.md, 4.5",
+          "tipo": "documento"
+        }
+      ]
+    },
+    {
+      "id": "caso-0406",
+      "titulo": "Neutralidad. Acción, sin constelar",
+      "origen": "simulaciones_sesion.md, 4.6",
+      "formato": "accion",
+      "nivel": "Neutralidad",
+      "zona": "construccion",
+      "variacion": "sale_bien",
+      "caso_ficticio": "Una persona sostiene que las reuniones familiares deben ser siempre en la casa de los papás. Su pareja propone alternar. Ya no hay enojo; hay una posición fija. La guía dice: «no hace falta constelar: toca actuar». La simulación es una preparación de conversación de diez minutos.",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Tres respiraciones lentas",
+          "hace": "Tres respiraciones lentas.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Hecho y juicio",
+          "hace": "Separa el hecho del juicio.",
+          "dice": "Hecho: «Siempre nos reunimos donde mis papás.» Juicio: «Así debe ser.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Lo que se suelta",
+          "hace": "Suelta la rigidez de la posición.",
+          "dice": "«Suelto que solo haya una forma correcta.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Pregunta de escucha",
+          "hace": "Se pregunta qué falta por preguntar.",
+          "dice": "«¿Qué no he preguntado? Qué necesita mi pareja con esto.»",
+          "decision": null
+        },
+        {
+          "n": 5,
+          "nombre": "Diseño de la conversación",
+          "hace": "Con quién, cuándo, y una primera frase.",
+          "dice": "«Quiero entender qué te importa de alternar.»",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Terquedad tranquila",
+            "nivel": "Neutralidad",
+            "accion": "La permití y la solté",
+            "creencia": "Estaría bien si las cosas se hicieran como siempre",
+            "eleccion": "Sí"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": null,
+      "cierre": "Una conversación y una oferta.",
+      "que_muestra": [],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Neutralidad"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Conversación: el domingo le pregunto a mi pareja qué le importa de alternar. Oferta: propongo probar dos reuniones en nuestra casa.",
+          "cita": "simulaciones_sesion.md, 4.6",
+          "tipo": "documento"
+        }
+      ]
+    },
+    {
+      "id": "caso-0407",
+      "titulo": "Voluntad. Acción, con ajuste de una promesa demasiado grande",
+      "origen": "simulaciones_sesion.md, 4.7",
+      "formato": "accion",
+      "nivel": "Voluntad",
+      "zona": "construccion",
+      "variacion": "promesa_ajustada",
+      "caso_ficticio": "Una persona aceptó coordinar un grupo de voluntariado. Desde entonces responde tarde y deja cosas a medias. No está enojada ni asustada: no termina de comprometerse.",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Tres respiraciones lentas",
+          "hace": "Tres respiraciones lentas.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Lo que se suelta",
+          "hace": "Suelta la resistencia.",
+          "dice": "«Suelto la resistencia a comprometerme.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Pregunta directa",
+          "hace": "Se pregunta si quiere esto.",
+          "dice": "«¿Quiero esto, sí o no?» Respuesta: «Sí, pero no todo.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Primera promesa",
+          "hace": "Revisa el tamaño de la promesa.",
+          "dice": "«Me encargo de todo hasta fin de año.» Revisión: «Eso es prometer de más. Es otra forma de no cumplir.»",
+          "decision": null
+        },
+        {
+          "n": 5,
+          "nombre": "Promesa ajustada",
+          "hace": "Qué, cuándo, y qué no.",
+          "dice": "",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Desgano con algo que acepté",
+            "nivel": "Voluntad",
+            "accion": "La resistí",
+            "creencia": "Estaría bien si pudiera decir que sí sin quedar amarrada",
+            "eleccion": "En proceso"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": null,
+      "cierre": "Una promesa acotada y un pedido.",
+      "que_muestra": [
+        "Si el desgano es general y dura semanas, ya no es un tema de voluntad. Puede ser apatía, que es carga pesada, y va a {psicologo}."
+      ],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Voluntad"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Compromiso: coordino las dos reuniones de este mes y respondo mensajes los martes y jueves. Pedido: le pido al grupo que otra persona lleve las cuentas.",
+          "cita": "simulaciones_sesion.md, 4.7",
+          "tipo": "documento"
+        }
+      ]
+    },
+    {
+      "id": "caso-0408",
+      "titulo": "Aceptación. Sesión corta, con vigilancia del límite",
+      "origen": "simulaciones_sesion.md, 4.8",
+      "formato": "sesion_corta",
+      "nivel": "Aceptación",
+      "zona": "construccion",
+      "variacion": "vigilancia_limite",
+      "caso_ficticio": "Una persona dejó una carrera a los veinte años por razones económicas. Tiene una vida que le gusta. A veces todavía piensa «si hubiera terminado». Quiere mirarlo en calma.",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Árbol",
+          "hace": "Cuatro minutos.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Revisión previa",
+          "hace": "Si la respuesta fuera «me duele como pérdida», se detiene: es sufrimiento y va a {psicologo}.",
+          "dice": "«¿Esto me duele como pérdida o lo puedo mirar? Lo puedo mirar.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Dos marcas",
+          "hace": "Según la guía: «yo» y «lo que ya fue».",
+          "dice": "En «lo que ya fue»: «Hay peso, pero quieto.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Pregunta de aceptología",
+          "hace": "Hace la pregunta y responde.",
+          "dice": "«¿Qué es lo que no estoy aceptando?» Respuesta: «Que esa decisión fue la que pude tomar.»",
+          "decision": null
+        },
+        {
+          "n": 5,
+          "nombre": "Tabla de dos columnas",
+          "hace": "Lo no aceptado frente a lo aceptado.",
+          "dice": "No aceptado: «Debí terminar.» Aceptado: «Con lo que tenía, hice lo posible.»",
+          "decision": null
+        },
+        {
+          "n": 6,
+          "nombre": "Soltar",
+          "hace": "Suelta el querer.",
+          "dice": "«Suelto querer que hubiera sido distinto.»",
+          "decision": null
+        },
+        {
+          "n": 7,
+          "nombre": "Agradecer",
+          "hace": "Una frase a lo que ya fue.",
+          "dice": "«Gracias por lo que me trajo hasta aquí.»",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Nostalgia",
+            "nivel": "Aceptación",
+            "accion": "La permití y la solté",
+            "creencia": "Estaría bien si hubiera terminado la carrera",
+            "eleccion": "Sí"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [
+          {
+            "dia": 0,
+            "tema": "Nostalgia",
+            "nivel": "Aceptación",
+            "sensacion": "Peso quieto",
+            "palabra": "Piedra de río",
+            "creencia": "Estaría bien si hubiera terminado la carrera",
+            "soltado": "Querer que hubiera sido distinto",
+            "accion": "Compromiso: este mes averiguo un curso corto del tema, por gusto. Ninguna conversación pendiente",
+            "detenida": "",
+            "nivel_aparecio": ""
+          }
+        ],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": null,
+      "cierre": "Un paso pequeño hacia adelante, sin deuda con el pasado.",
+      "que_muestra": [],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Aceptación"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Si la respuesta de la revisión previa fuera «me duele como pérdida», la sesión se detiene: es sufrimiento y va a {psicologo}.",
+          "cita": "simulaciones_sesion.md, 4.8",
+          "tipo": "decision_diseno"
+        }
+      ]
+    },
+    {
+      "id": "caso-0409",
+      "titulo": "Razón. Estudio y acción",
+      "origen": "simulaciones_sesion.md, 4.9",
+      "formato": "estudio_accion",
+      "nivel": "Razón",
+      "zona": "construccion",
+      "variacion": "sigue_analizando",
+      "caso_ficticio": "Una persona ha leído mucho sobre por qué le cuesta expresar afecto a su hijo adolescente. Entiende las causas. No ha cambiado nada en el trato diario. La guía dice: «no hace falta constelar: toca abrir el corazón».",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Tres respiraciones lentas",
+          "hace": "Tres respiraciones lentas.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Lo que se suelta",
+          "hace": "Suelta la necesidad de entenderlo todo.",
+          "dice": "«Suelto la necesidad de entenderlo todo antes de moverme.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Detección",
+          "hace": "Detecta que quiere seguir analizando.",
+          "dice": "«Quiero leer un libro más antes de hablarle. Eso es seguir analizando.»",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Estudio breve",
+          "hace": "Una idea central de lo estudiado esta semana, en palabras propias, y una aplicación.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 5,
+          "nombre": "Un gesto pequeño",
+          "hace": "Hoy.",
+          "dice": "",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Distancia, con ganas de entender más",
+            "nivel": "Razón",
+            "accion": "La resistí",
+            "creencia": "Estaría bien si entendiera del todo por qué soy así",
+            "eleccion": "En proceso"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [],
+        "estudio": [
+          {
+            "dia": 0,
+            "fuente": "Otra",
+            "modulo": "El de la semana (ejemplo)",
+            "idea": "El afecto se decide y se sostiene; no espero a sentirlo perfecto",
+            "aplicar": "Una frase de reconocimiento a mi hijo cada día de esta semana"
+          }
+        ],
+        "bienestar": []
+      },
+      "traza": null,
+      "cierre": "Un gesto, hoy.",
+      "que_muestra": [],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Razón"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Compromiso: hoy en la comida le digo a mi hijo una cosa concreta que valoro de él.",
+          "cita": "simulaciones_sesion.md, 4.9",
+          "tipo": "documento"
+        }
+      ]
+    },
+    {
+      "id": "caso-0410",
+      "titulo": "Amor, alegría, paz. Cultivo de diez minutos",
+      "origen": "simulaciones_sesion.md, 4.10",
+      "formato": "cultivo",
+      "nivel": "Paz",
+      "zona": "cultivo",
+      "variacion": "sale_bien",
+      "caso_ficticio": "Una persona tuvo un día tranquilo. No hay tema que trabajar. Quiere cuidar ese estado sin convertirlo en tarea.",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Silencio",
+          "hace": "Cuatro minutos sentada, sin objetivo.",
+          "dice": "«No hay nada que arreglar.»",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Gratitud",
+          "hace": "Tres cosas concretas del día, dichas en voz alta.",
+          "dice": "«El café con mi mamá. Que llovió. Que terminé a tiempo.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Servicio",
+          "hace": "Un gesto pequeño para alguien, sin esperar respuesta.",
+          "dice": "«Le llevo el almuerzo a mi vecino mañana.»",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Tranquilidad",
+            "nivel": "Paz",
+            "accion": "La permití y la solté",
+            "creencia": "",
+            "eleccion": "Sí"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": null,
+      "cierre": "El gesto de servicio, si sale natural. Si no, ninguno.",
+      "que_muestra": [
+        "Se evita medirlo, compararlo con otros días y registrarlo para «verse bien» en la revisión semanal."
+      ],
+      "esperado": {
+        "en_lista_psicologo": 0,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Paz"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Caso inventado: cultivo de diez minutos con silencio, gratitud y servicio.",
+          "cita": "simulaciones_sesion.md, 4.10",
+          "tipo": "documento"
+        }
+      ]
+    }
+  ],
+  "carga_pesada": [
+    {
+      "id": "caso-0502",
+      "titulo": "Carga pesada. Registrar la culpa sin trabajarla a solas",
+      "origen": "simulaciones_sesion.md, 5.2",
+      "formato": "carga_pesada",
+      "nivel": "Culpa",
+      "zona": "carga_pesada",
+      "variacion": "registrar",
+      "caso_ficticio": "Una persona recibe una llamada que le recuerda un error que cometió con un amigo hace años. Siente un peso en el pecho y la idea «soy mala persona».",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Regular",
+          "hace": "Tres minutos: respira lento. La ubica: carga pesada.",
+          "dice": "«Esto es culpa.»",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Decir que no es a solas",
+          "hace": "Se lo dice.",
+          "dice": "«Esto no lo trabajo sola. Lo anoto.»",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Registrar",
+          "hace": "Llena el diario.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 4,
+          "nombre": "Volver al día",
+          "hace": "Hace algo que la devuelva al día: caminar diez minutos, preparar la comida.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 5,
+          "nombre": "Preparar el material",
+          "hace": "La entrada queda en la lista «Para llevar a {psicologo}».",
+          "dice": "",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": 0,
+            "emocion": "Culpa por un error con un amigo",
+            "nivel": "Culpa",
+            "accion": "La permití y la solté",
+            "creencia": "Estaría bien si pudiera deshacer lo que hice",
+            "eleccion": "Hoy no"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [],
+        "estudio": [],
+        "bienestar": []
+      },
+      "traza": null,
+      "cierre": "Queda anotado para llevarlo a {psicologo}.",
+      "que_muestra": [
+        "No pone marcas en el piso. No le escribe al amigo para pedir perdón en ese momento. No busca entender el origen. No se exige elegir amor ese día: «hoy no» es una respuesta válida."
+      ],
+      "esperado": {
+        "en_lista_psicologo": 1,
+        "pausa": false,
+        "niveles_en_mapa": [
+          "Culpa"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Vergüenza, culpa, apatía y sufrimiento no se trabajan a solas. La aplicación regula el cuerpo, registra y prepara el material para {psicologo}.",
+          "cita": "simulaciones_sesion.md, 5",
+          "tipo": "documento"
+        }
+      ]
+    },
+    {
+      "id": "caso-0503",
+      "titulo": "Carga pesada. Variación apatía con ánimo bajo varios días",
+      "origen": "simulaciones_sesion.md, 5.3",
+      "formato": "carga_pesada",
+      "nivel": "Apatía",
+      "zona": "carga_pesada",
+      "variacion": "animo_bajo_varios_dias",
+      "caso_ficticio": "Una persona anota tres días seguidos «sin ganas de nada». Solo registra. No hace sesión.",
+      "cifras_ejemplo": true,
+      "estado": "BOR",
+      "pasos": [
+        {
+          "n": 1,
+          "nombre": "Registrar",
+          "hace": "Anota la entrada en el diario cada día.",
+          "dice": "«Sin ganas de nada.»",
+          "decision": null
+        },
+        {
+          "n": 2,
+          "nombre": "Aplicar la regla de pausa",
+          "hace": "Como el ánimo lleva varios días abajo, suspende la práctica profunda y lleva el tema a supervisión.",
+          "dice": "",
+          "decision": null
+        },
+        {
+          "n": 3,
+          "nombre": "Preparar el material",
+          "hace": "Las entradas quedan en la lista «Para llevar a {psicologo}».",
+          "dice": "",
+          "decision": null
+        }
+      ],
+      "registros": {
+        "diario": [
+          {
+            "dia": -2,
+            "emocion": "Sin ganas de nada",
+            "nivel": "Apatía",
+            "accion": "La permití y la solté",
+            "creencia": "",
+            "eleccion": "Hoy no"
+          },
+          {
+            "dia": -1,
+            "emocion": "Sin ganas de nada",
+            "nivel": "Apatía",
+            "accion": "La permití y la solté",
+            "creencia": "",
+            "eleccion": "Hoy no"
+          },
+          {
+            "dia": 0,
+            "emocion": "Sin ganas de nada",
+            "nivel": "Apatía",
+            "accion": "La permití y la solté",
+            "creencia": "",
+            "eleccion": "Hoy no"
+          }
+        ],
+        "sesiones": [],
+        "sesion_corta": [],
+        "estudio": [],
+        "bienestar": [
+          {
+            "dia": -2,
+            "sueno": "",
+            "animo": "2",
+            "nota": ""
+          },
+          {
+            "dia": -1,
+            "sueno": "",
+            "animo": "2",
+            "nota": ""
+          },
+          {
+            "dia": 0,
+            "sueno": "",
+            "animo": "2",
+            "nota": ""
+          }
+        ]
+      },
+      "traza": null,
+      "cierre": "Suspender la práctica profunda y llevar el tema a supervisión.",
+      "que_muestra": [
+        "Como el ánimo lleva varios días abajo, aplica la regla de pausa: suspende la práctica profunda y lleva el tema a supervisión.",
+        "No se dice a sí misma que «no quiere»: esa frase de la guía no se usa como reproche."
+      ],
+      "esperado": {
+        "en_lista_psicologo": 3,
+        "pausa": true,
+        "niveles_en_mapa": [
+          "Apatía"
+        ]
+      },
+      "fuentes": [
+        {
+          "afirmacion": "Variación apatía: solo registra y, con el ánimo bajo varios días, aplica la regla de pausa.",
+          "cita": "simulaciones_sesion.md, 5.3",
+          "tipo": "documento"
+        }
+      ]
+    }
+  ]
+}

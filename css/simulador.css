@@ -1,0 +1,41 @@
+/* Estilos del simulador. Solo clases con prefijo sim-. Usan las variables de app.css. */
+.sim-raiz{margin:0}
+.sim-franja{border-left:4px solid var(--accent);font-weight:600;color:var(--accent-dark);position:sticky;top:0;z-index:2}
+.sim-aviso{margin:8px 0}
+.sim-zona{margin:18px 0}
+.sim-tarjeta{padding:14px}
+.sim-caso-titulo{margin:0 0 4px;font-size:.95rem;color:var(--accent-dark)}
+.sim-caso-detalle{font-size:.82rem;margin:0 0 8px}
+.sim-acciones{gap:8px}
+.sim-acciones .btn,.sim-respuestas .btn{width:auto;margin-top:0}
+.sim-respuestas{margin-top:12px}
+.sim-carga-pesada{margin-top:24px;padding-top:8px;border-top:1px solid var(--border)}
+.sim-bloque{margin:10px 0}
+.sim-subtitulo{font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+.sim-texto{margin:0 0 8px;font-size:.9rem}
+.sim-encabezado{margin-bottom:6px}
+.sim-caso{margin:0}
+.sim-cuerpo{margin-top:10px}
+.sim-paso-cabecera{margin-bottom:6px}
+.sim-paso-nombre{font-weight:600;color:var(--accent-dark);margin:0}
+.sim-titulo-foco{margin:0 0 6px;outline:none}
+.sim-paso{margin:8px 0}
+.sim-tiempos{margin-top:6px}
+.sim-pregunta{font-weight:600;margin:14px 0 4px}
+.sim-respuesta{margin:8px 0 0}
+.sim-pausa,.sim-detenido,.sim-ayuda,.sim-error{margin:12px 0}
+.sim-real-acceso{margin-top:16px;text-align:right}
+.sim-boton-real{width:auto}
+.sim-real{margin:12px 0}
+.sim-registros,.sim-fin{margin:12px 0}
+.sim-registro{margin-bottom:10px}
+.sim-registro-dia{font-size:.8rem;margin:0 0 6px}
+.sim-registro-grupo{margin:8px 0}
+.sim-campo-nombre{color:var(--muted);font-weight:600}
+.sim-campo-valor{color:var(--ink)}
+.sim-ejemplo{margin-left:6px;padding:1px 8px;border-radius:8px;border:1px dashed var(--accent);color:var(--accent-dark);font-size:.72rem}
+.sim-lista{margin:4px 0 0;padding-left:20px;font-size:.86rem}
+.sim-lista li{margin:4px 0}
+.sim-fuentes{list-style:disc}
+.sim-fuente-afirmacion{color:var(--ink)}
+.sim-fuente-cita{font-size:.8rem}

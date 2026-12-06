@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3a6b5e">
+<title>Registro de Autoterapia</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icono-192.png">
+<link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="./css/simulador.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <h1>Registro de Autoterapia</h1>
+  <p class="muted">Práctica diaria, estudio, sesiones cortas y profundas, con revisión semanal</p>
+</header>
+
+<nav id="tabs" aria-label="Secciones">
+  <button type="button" data-view="diario" class="on" aria-current="page">Diario</button>
+  <button type="button" data-view="mapa">Mapa</button>
+  <button type="button" data-view="estudio">Estudio</button>
+  <button type="button" data-view="corta">Sesión corta</button>
+  <button type="button" data-view="sesion">Sesión profunda</button>
+  <button type="button" data-view="revision">Revisión semanal</button>
+  <button type="button" data-view="simulador">Simulador</button>
+  <button type="button" data-view="ajustes">Ajustes</button>
+</nav>
+
+<main>
+  <section id="statusBanner" class="banner" hidden></section>
+  <noscript><p class="nota">Esta aplicación necesita JavaScript para funcionar.</p></noscript>
+
+  <div class="view on" id="view-diario"></div>
+  <div class="view" id="view-mapa"></div>
+  <div class="view" id="view-estudio"></div>
+  <div class="view" id="view-corta"></div>
+  <div class="view" id="view-sesion"></div>
+  <div class="view" id="view-revision"></div>
+  <div class="view" id="view-simulador"></div>
+  <div class="view" id="view-ajustes"></div>
+</main>
+
+<script type="module" src="./js/ui-principal.js"></script>
+</body>
+</html>
