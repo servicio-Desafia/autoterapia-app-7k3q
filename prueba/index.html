@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3a6b5e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121715" media="(prefers-color-scheme: dark)">
+<title>Registro de Autoterapia</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icono-192.png">
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="./css/proceso.css">
+<link rel="stylesheet" href="./css/plan.css">
+<link rel="stylesheet" href="./css/taller.css">
+<link rel="stylesheet" href="./css/practica-banda.css">
+<link rel="stylesheet" href="./css/lector.css">
+<link rel="stylesheet" href="./css/simulador.css">
+<link rel="stylesheet" href="./css/grabaciones.css">
+</head>
+<body>
+
+<div class="barra-superior" id="barra-superior">
+  <button type="button" id="abrir-indice" class="btn-indice" aria-controls="subtabs" aria-expanded="false" hidden></button>
+</div>
+
+<button type="button" id="ayuda-ahora" class="ayuda-ahora">Necesito ayuda ahora</button>
+
+<header class="cabecera">
+  <h1>Registro de Autoterapia</h1>
+  <p class="muted">Tu proceso, tu práctica y lo que llevas a la sesión</p>
+</header>
+
+<nav id="tabs" aria-label="Secciones">
+  <button type="button" data-view="hoy" class="on" aria-current="page">Hoy</button>
+  <button type="button" data-view="proceso">Proceso</button>
+  <button type="button" data-view="practica">Práctica</button>
+  <button type="button" data-view="curso">Curso</button>
+  <button type="button" data-view="mas">Más</button>
+</nav>
+<nav id="subtabs" aria-label="Vistas de la sección" hidden></nav>
+
+<main>
+  <section id="statusBanner" class="banner" hidden></section>
+  <noscript><p class="nota">Esta aplicación necesita JavaScript para funcionar.</p></noscript>
+
+  <div class="view on" id="view-hoy"></div>
+  <div class="view" id="view-plan"></div>
+  <div class="view" id="view-recomendaciones"></div>
+  <div class="view" id="view-agenda"></div>
+  <div class="view" id="view-sesionps"></div>
+  <div class="view" id="view-linea"></div>
+  <div class="view" id="view-seguimiento"></div>
+  <div class="view" id="view-tests"></div>
+  <div class="view" id="view-documentos"></div>
+  <div class="view" id="view-compartir"></div>
+  <div class="view" id="view-intercambio"></div>
+  <div class="view" id="view-diario"></div>
+  <div class="view" id="view-corta"></div>
+  <div class="view" id="view-sesion"></div>
+  <div class="view" id="view-mapa"></div>
+  <div class="view" id="view-revision"></div>
+  <div class="view" id="view-taller"><div id="taller-lista"></div><div id="view-practica-banda" hidden></div></div>
+  <div class="view" id="view-curso"></div>
+  <div class="view" id="view-estudio"></div>
+  <div class="view" id="view-simulador"></div>
+  <div class="view" id="view-grabaciones"></div>
+  <div class="view" id="view-bitacora"></div>
+  <div class="view" id="view-ajustes"></div>
+  <div class="view" id="view-lector"></div>
+</main>
+
+<script type="module" src="./js/ui-principal.js"></script>
+</body>
+</html>

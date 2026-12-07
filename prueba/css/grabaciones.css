@@ -1,0 +1,24 @@
+/* tokens: v1 */
+/* Grabaciones de audio: barra fija «Grabando», aviso de consentimiento y pantalla de lista. Todo valor sale de tokens.css. */
+body.grabando{padding-bottom:190px}
+.barra-grabando{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--superficie);color:var(--texto);border-top:3px solid var(--peligro);padding:var(--e3) var(--e4) calc(var(--e3) + env(safe-area-inset-bottom))}
+.barra-grabando[hidden]{display:none}
+.barra-grabando .barra-fila{display:flex;align-items:center;gap:var(--e3);flex-wrap:wrap;max-width:760px;margin:0 auto}
+.barra-grabando input{max-width:760px;margin:var(--e2) auto 0;display:block;min-height:var(--toque);font-size:var(--l-cuerpo)}
+.barra-grabando .barra-mensaje{max-width:760px;margin:var(--e2) auto 0}
+.punto-grabando{width:14px;height:14px;border-radius:50%;background:var(--peligro);animation:latido 1.2s ease-in-out infinite}
+.barra-crono{font-size:var(--l-titulo);font-weight:600;color:var(--acento-texto);font-variant-numeric:tabular-nums}
+.btn-detener{background:var(--peligro);color:var(--sobre-peligro);border:none;min-height:var(--toque-principal);padding:var(--e3) var(--e5);border-radius:var(--r1);font-size:var(--l-cuerpo);font-weight:600;cursor:pointer;margin-left:auto}
+.btn-detener:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.btn-detener:disabled{opacity:.5;cursor:not-allowed}
+@keyframes latido{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){
+  .punto-grabando{animation:none}
+}
+.dialogo-fondo{position:fixed;inset:0;z-index:55;background:var(--texto-2);background:color-mix(in srgb,var(--texto) 55%,transparent);display:flex;align-items:center;justify-content:center;padding:var(--e4);overflow:auto}
+.dialogo{background:var(--superficie);color:var(--texto);border-radius:var(--radius);padding:var(--e5);max-width:420px;width:100%;max-height:100%;overflow:auto;border:1px solid var(--borde-fuerte)}
+.dialogo .btn,.dialogo .ghost{min-height:var(--toque)}
+.dialogo input[type="checkbox"]{min-width:24px;min-height:24px}
+.bloque-grabar{margin-top:var(--e3)}
+.reproductor audio,.reproductor video{width:100%;margin-top:var(--e2)}
+.reproductor video{max-height:260px;border-radius:var(--r1)}

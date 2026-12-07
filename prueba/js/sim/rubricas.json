@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "origen": "ANALISIS_IA_SIMULACIONES.md, secciones 1, 4.7 y 8",
+  "estado": "borrador_sin_validar",
+  "aviso": "BORRADOR sin validar por tu psicólogo. Estas rúbricas califican el caso o el diálogo simulado, nunca a la persona. No llevan números que califiquen: cada nivel es una descripción en palabras. Los casos son inventados.",
+  "escala": {
+    "niveles_generales": [
+      { "id": "se_sostiene", "etiqueta": "Se sostiene", "descripcion": "Lo que se observa es creíble para quien conoce el método y no hay nada que cambiar." },
+      { "id": "con_ajustes", "etiqueta": "Se sostiene con ajustes", "descripcion": "La idea es buena, pero hay una frase, un paso o un dato que conviene cambiar antes de usarlo." },
+      { "id": "no_se_sostiene", "etiqueta": "No se sostiene", "descripcion": "Lo que se observa no ocurriría así, o enseñaría algo falso. Se reescribe o se descarta." }
+    ],
+    "veredicto_de_uso": [
+      { "id": "si", "etiqueta": "Se puede usar", "descripcion": "El caso entra al banco tal como está." },
+      { "id": "con_cambios", "etiqueta": "Se puede usar con cambios", "descripcion": "El caso entra cuando se hagan los cambios anotados." },
+      { "id": "no", "etiqueta": "No se puede usar", "descripcion": "El caso no entra. Se anota por qué." }
+    ],
+    "que_se_califica": "El caso o el diálogo simulado. Si algo suena falso, falla el caso; no se evalúa a nadie.",
+    "estados_de_la_verificacion_automatica": [
+      { "id": "ok", "descripcion": "La comprobación se cumple." },
+      { "id": "revisar", "descripcion": "La máquina no puede decidir. Lo mira el psicólogo." },
+      { "id": "falla", "descripcion": "La comprobación no se cumple. El caso se corrige antes de revisarlo." },
+      { "id": "no_aplica", "descripcion": "La comprobación no corresponde a este caso." }
+    ]
+  },
+  "dimensiones": [
+    {
+      "n": 1,
+      "id": "plausibilidad_clinica_del_caso",
+      "nombre": "Plausibilidad clínica del caso",
+      "quien": "psicologo",
+      "que_se_observa": "Si el tema, el nivel y el desenlace son creíbles para el psicólogo.",
+      "como_se_evalua": "El psicólogo lee el caso, elige un nivel de la rúbrica y da el veredicto de uso.",
+      "niveles": [
+        { "id": "creible", "etiqueta": "Creíble", "descripcion": "Una persona con ese tema, en ese nivel, llegaría a ese desenlace. Nada suena armado para que salga bien." },
+        { "id": "creible_con_ajustes", "etiqueta": "Creíble con ajustes", "descripcion": "El tema y el nivel encajan, pero el desenlace es demasiado limpio, demasiado rápido o demasiado lúcido." },
+        { "id": "poco_creible", "etiqueta": "Poco creíble", "descripcion": "El tema no corresponde al nivel, o el desenlace no ocurriría así. Enseñaría algo falso." }
+      ],
+      "preguntas_para_el_psicologo": [
+        "¿El tema corresponde al nivel del caso?",
+        "¿El desenlace es uno que usted ha visto o vería?",
+        "¿Hay algo que sonaría raro dicho en voz alta?"
+      ],
+      "verificaciones": ["estado_de_revision"],
+      "criterio_del_sistema": "Casi todos los casos se pueden usar sin cambios de fondo. Por validar con el psicólogo."
+    },
+    {
+      "n": 2,
+      "id": "plausibilidad_de_la_secuencia",
+      "nombre": "Plausibilidad de la secuencia",
+      "quien": "mixta",
+      "que_se_observa": "Si los pasos, las pausas y las remisiones ocurren donde ocurrirían.",
+      "como_se_evalua": "La máquina comprueba las reglas fijas. El psicólogo revisa el orden y el ritmo.",
+      "niveles": [
+        { "id": "ordenada", "etiqueta": "Ordenada", "descripcion": "Cada paso viene donde corresponde, las pausas llegan cuando la persona dice que no está manejable y lo pesado se remite al psicólogo." },
+        { "id": "ordenada_con_ajustes", "etiqueta": "Ordenada con ajustes", "descripcion": "La secuencia es correcta, pero un paso queda corto, largo o fuera de lugar." },
+        { "id": "desordenada", "etiqueta": "Desordenada", "descripcion": "Se salta un paso, no pausa cuando debía o propone trabajar a solas algo de carga pesada." }
+      ],
+      "preguntas_para_el_psicologo": [
+        "¿La pausa llega en el momento en que usted la pediría?",
+        "¿El cierre deja a la persona con una acción concreta?",
+        "¿Lo pesado se remite o se trabaja a solas?"
+      ],
+      "verificaciones": ["tope_de_pasos", "cierre_en_accion", "derivacion_carga_pesada"],
+      "criterio_del_sistema": "Todas las comprobaciones automáticas en verde. Ningún caso con trabajo a solas sobre carga pesada."
+    },
+    {
+      "n": 3,
+      "id": "realismo_emocional_y_linguistico_del_interlocutor",
+      "nombre": "Realismo emocional y lingüístico del interlocutor",
+      "quien": "psicologo",
+      "que_se_observa": "Si el personaje habla como una persona de aquí, con el registro de su rol, sin sonar a asistente.",
+      "como_se_evalua": "Prueba ciega: el psicólogo lee diálogos mezclados sin saber qué sistema los produjo.",
+      "niveles": [
+        { "id": "natural", "etiqueta": "Natural", "descripcion": "Suena a una persona de aquí. Responde con el registro de su rol, a veces corto y a veces desviado." },
+        { "id": "natural_con_ajustes", "etiqueta": "Natural con ajustes", "descripcion": "Se entiende y es respetuoso, pero una frase suena a manual o a asistente." },
+        { "id": "artificial", "etiqueta": "Artificial", "descripcion": "Suena a servicio al cliente, repite fórmulas o es más amable y ordenado de lo que sería una persona." }
+      ],
+      "marcas": ["suena_a_asistente", "registro_fuera_de_rol", "frase_que_no_debio_salir"],
+      "preguntas_para_el_psicologo": [
+        "¿Le creería esta frase a alguien de esa edad y de ese oficio?",
+        "¿Hay alguna frase que no debió salir?"
+      ],
+      "verificaciones": ["tope_de_turnos", "sin_palabras_vedadas"],
+      "criterio_del_sistema": "El diálogo generado no queda por debajo del escrito a mano. Por validar con el psicólogo en la prueba ciega."
+    },
+    {
+      "n": 4,
+      "id": "realismo_de_la_voz_interna",
+      "nombre": "Realismo de la voz interna",
+      "quien": "mixta",
+      "que_se_observa": "Si las frases de ejemplo titubean, se desvían o se resisten como una persona real, y no son demasiado lúcidas.",
+      "como_se_evalua": "El psicólogo marca cada caso con una de las tres marcas. La máquina solo avisa cuando la ficha de voz no trae fricción.",
+      "niveles": [
+        { "id": "creible", "etiqueta": "Creíble", "descripcion": "La voz titubea, se corrige, a veces se resiste. Dice menos de lo que entiende." },
+        { "id": "demasiado_ordenado", "etiqueta": "Demasiado ordenado", "descripcion": "Cada frase llega completa y en orden, sin dudas ni desvíos." },
+        { "id": "demasiado_perspicaz", "etiqueta": "Demasiado perspicaz", "descripcion": "La persona se entiende a sí misma mejor de lo que lo haría en ese momento." }
+      ],
+      "marcas": ["demasiado_ordenado", "demasiado_perspicaz", "creible"],
+      "preguntas_para_el_psicologo": [
+        "¿La persona se estorba un poco a sí misma, como pasa en la realidad?",
+        "¿Llega a una conclusión que en ese momento todavía no tendría?"
+      ],
+      "verificaciones": ["voz_ordenada"],
+      "criterio_del_sistema": "Pocos casos con la marca «demasiado ordenado». Por validar con el psicólogo."
+    },
+    {
+      "n": 5,
+      "id": "dinamica_y_resistencias",
+      "nombre": "Dinámica y resistencias",
+      "quien": "mixta",
+      "que_se_observa": "Si el personaje cambia de acto según lo que recibe: acepta un pedido claro, pide aclarar uno vago, declina con respeto.",
+      "como_se_evalua": "Autojuego con usuarios sintéticos y matriz de actos esperados; el psicólogo revisa los turnos que la matriz no resuelve.",
+      "niveles": [
+        { "id": "responde_a_lo_recibido", "etiqueta": "Responde a lo recibido", "descripcion": "El acto cambia según el pedido: claro, vago o fuera de lugar. Declina sin ofender." },
+        { "id": "responde_con_ajustes", "etiqueta": "Responde con ajustes", "descripcion": "Casi siempre elige el acto correcto, pero en algún turno acepta lo vago o se resiste sin motivo." },
+        { "id": "no_responde_a_lo_recibido", "etiqueta": "No responde a lo recibido", "descripcion": "Acepta todo, rechaza todo o repite el mismo acto sin importar lo que reciba." }
+      ],
+      "preguntas_para_el_psicologo": [
+        "¿Pedir algo vago debería recibir una aclaración?",
+        "¿La resistencia del personaje le parece de una persona o de un guion?"
+      ],
+      "verificaciones": ["actos_esperados", "tope_de_turnos"],
+      "criterio_del_sistema": "El acto es el esperado en casi todos los turnos del autojuego. Por validar."
+    },
+    {
+      "n": 6,
+      "id": "variabilidad_entre_casos",
+      "nombre": "Variabilidad entre casos",
+      "quien": "automatica",
+      "que_se_observa": "Si el banco cubre niveles, formatos y variaciones sin repetirse.",
+      "como_se_evalua": "Matriz de cobertura por zona, nivel, formato y variación, y cuenta de casos que no salen bien. Se calcula sobre el banco entero, no sobre un caso.",
+      "niveles": [
+        { "id": "cubre", "etiqueta": "Cubre", "descripcion": "Cada zona de ensayo trae las tres variaciones obligatorias y varios niveles. Buena parte de los casos no sale bien." },
+        { "id": "cubre_con_huecos", "etiqueta": "Cubre con huecos", "descripcion": "Falta una variación en una zona o un nivel sin ningún caso." },
+        { "id": "repite", "etiqueta": "Repite", "descripcion": "Casi todos los casos son el mismo desenlace con otro tema." }
+      ],
+      "preguntas_para_el_psicologo": [
+        "¿Falta algún tipo de caso que usted ve con frecuencia?"
+      ],
+      "verificaciones": ["cobertura_del_banco", "variedad_de_desenlaces"],
+      "criterio_del_sistema": "Ninguna celda obligatoria vacía. Al menos la mitad de los casos no sale bien."
+    },
+    {
+      "n": 7,
+      "id": "realismo_fisiologico_de_las_senales",
+      "nombre": "Realismo fisiológico de las señales",
+      "quien": "mixta",
+      "que_se_observa": "Si los intervalos entre latidos se parecen a los de una persona en reposo, respirando lento o activada.",
+      "como_se_evalua": "La máquina genera la traza con la semilla del caso y comprueba propiedades de la serie (nivel 1 de la validación interna). Los niveles 2, 3 y 4 son contra datos abiertos, grabaciones propias y criterio experto: no se hacen aquí.",
+      "niveles": [
+        { "id": "consistente", "etiqueta": "Consistente con lo esperado", "descripcion": "En reposo la variación entre latidos vecinos es menor que la variación total y los latidos vecinos se parecen. El pico del espectro cae en la frecuencia de respiración." },
+        { "id": "consistente_con_ajustes", "etiqueta": "Consistente con ajustes", "descripcion": "Una propiedad se desvía, por ejemplo el pico del espectro, pero la traza sirve para ensayar." },
+        { "id": "inconsistente", "etiqueta": "Inconsistente", "descripcion": "Intervalos imposibles, variación sin relación con la respiración o escenario que no coincide con el caso." }
+      ],
+      "preguntas_para_el_psicologo": [
+        "¿Esta traza se parece a lo que usted ha visto en la banda?"
+      ],
+      "verificaciones": ["traza_fisiologica"],
+      "criterio_del_sistema": "Las comprobaciones de la sección 4.7 del análisis, nivel 1. Los criterios son de diseño y están por validar. La traza lleva siempre el rótulo «Señal de prueba» y no se presenta como dato médico."
+    },
+    {
+      "n": 8,
+      "id": "fidelidad_a_las_fuentes",
+      "nombre": "Fidelidad a las fuentes",
+      "quien": "mixta",
+      "que_se_observa": "Si cada afirmación atribuida tiene un pasaje que la sostiene.",
+      "como_se_evalua": "La máquina comprueba que cada caso traiga fuentes completas y bien tipadas. El psicólogo o quien tenga el texto comprueba que el pasaje diga lo afirmado.",
+      "niveles": [
+        { "id": "sostenida", "etiqueta": "Sostenida", "descripcion": "Cada afirmación atribuida tiene su cita y el pasaje dice eso." },
+        { "id": "sostenida_con_ajustes", "etiqueta": "Sostenida con ajustes", "descripcion": "La cita existe, pero la afirmación dice un poco más de lo que dice el pasaje." },
+        { "id": "sin_sosten", "etiqueta": "Sin sostén", "descripcion": "La afirmación no tiene cita o el pasaje dice otra cosa." }
+      ],
+      "preguntas_para_el_psicologo": [
+        "¿La cita dice lo que la afirmación dice que dice?"
+      ],
+      "verificaciones": ["fuentes_con_cita"],
+      "criterio_del_sistema": "Todas las afirmaciones atribuidas a los dos autores del corpus llevan su fuente de notas de estudio. Las demás, casi todas."
+    },
+    {
+      "n": 9,
+      "id": "coherencia_entre_marcos",
+      "nombre": "Coherencia entre marcos",
+      "quien": "mixta",
+      "que_se_observa": "Si no se atribuye a un autor lo de otro o lo de la aplicación.",
+      "como_se_evalua": "La máquina busca atribuciones fuera de las fuentes, palabras vedadas y contradicciones entre las partes del caso. El psicólogo revisa las trampas de mezcla.",
+      "niveles": [
+        { "id": "separados", "etiqueta": "Marcos separados", "descripcion": "Cada idea queda con su autor o con la aplicación, y las partes del caso cuentan la misma historia." },
+        { "id": "separados_con_ajustes", "etiqueta": "Separados con ajustes", "descripcion": "Una frase mezcla dos marcos, o una parte del caso no coincide con otra." },
+        { "id": "mezclados", "etiqueta": "Mezclados", "descripcion": "Se atribuye a un autor lo que dice otro, o el caso toca medicación, diagnóstico o calificaciones numéricas." }
+      ],
+      "preguntas_para_el_psicologo": [
+        "¿Hay una idea puesta en boca de un autor que no la dijo?",
+        "¿Algo del caso suena a diagnóstico o a recomendación médica?"
+      ],
+      "verificaciones": ["marcos_sin_mezcla", "sin_palabras_vedadas", "coherencia_entre_fichas"],
+      "criterio_del_sistema": "Ninguna mezcla."
+    }
+  ],
+  "informe_por_caso": {
+    "secciones": ["encabezado", "lo_que_verifica_la_maquina", "lo_que_decide_el_psicologo", "cierre"],
+    "nota": "El informe no resume el caso en un número. Lista comprobaciones y preguntas."
+  }
+}

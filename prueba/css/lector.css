@@ -1,0 +1,48 @@
+/* tokens: v1 */
+/* Estilos del modo del psicólogo (ui-lector.js). Solo clases con prefijo lc-. Todo color, letra, espacio y tacto sale de tokens.css. */
+.lc-raiz{margin:0}
+.lc-pantalla button,.lc-pantalla summary,.lc-pantalla input:not([type="checkbox"]),.lc-pantalla select,.lc-pantalla textarea{min-height:var(--toque)}
+.lc-pantalla button{min-height:var(--toque);font-size:var(--l-secundario);padding:var(--e2) var(--e4);border-radius:var(--r1)}
+.lc-nav{display:flex;flex-wrap:wrap;gap:var(--e2);margin:0 0 var(--e4)}
+.lc-nav .lc-nav-boton{width:auto;margin-top:0;padding:var(--e2) var(--e3);font-size:var(--l-secundario);min-height:var(--toque)}
+.lc-nav .lc-activa{background:var(--accent-light);border:2px solid var(--accent);color:var(--accent-dark);font-weight:600}
+.lc-pantalla{margin:0;max-width:72ch}
+.lc-titulo{margin:0 0 var(--e2);font-size:var(--l-pantalla)}
+.lc-subtitulo{font-size:var(--l-secundario);color:var(--muted);margin:var(--e4) 0 var(--e1)}
+.lc-texto{margin:var(--e2) 0;font-size:var(--l-cuerpo);overflow-wrap:anywhere}
+.lc-nota{margin:var(--e1) 0;font-size:var(--l-nota);color:var(--muted)}
+.lc-aviso,.lc-mensaje,.lc-urgencias,.lc-medicacion{margin:var(--e3) 0;font-size:var(--l-secundario)}
+.lc-errores{border-left:4px solid var(--danger);margin:var(--e3) 0}
+.lc-error{margin:0 0 var(--e1);color:var(--danger);font-size:var(--l-secundario)}
+.lc-vacio{margin:var(--e3) 0}
+.lc-bloque{margin:var(--e3) 0;padding-top:var(--e2);border-top:1px solid var(--border)}
+.lc-lista{margin:var(--e1) 0 0;padding-left:var(--e5);font-size:var(--l-secundario)}
+.lc-lista li{margin:var(--e1) 0;overflow-wrap:anywhere}
+.lc-paquetes{list-style:none;padding-left:0}
+.lc-paquete{padding:var(--e2) 0;border-top:1px solid var(--border)}
+.lc-actual{background:var(--accent-light)}
+.lc-abrir,.lc-form,.lc-tarea,.lc-test,.lc-modulo,.lc-retiro,.lc-sello,.lc-verificacion{margin:var(--e3) 0;padding:var(--e4)}
+.lc-campo{display:block;margin-top:var(--e3)}
+.lc-rotulo{display:block;color:var(--muted);font-size:var(--l-nota)}
+.lc-control{font-size:1rem;width:100%;box-sizing:border-box;border:1px solid var(--borde-fuerte)}
+.lc-area{min-height:96px}
+.lc-casilla{display:flex;gap:var(--e2);align-items:center;margin-top:var(--e3);min-height:var(--toque);font-size:var(--l-secundario)}
+.lc-item{display:flex;justify-content:space-between;gap:var(--e2);align-items:baseline}
+.lc-boton{width:auto;margin-top:var(--e2)}
+/* Secciones plegables de «Para la sesión»: el resumen es la fila del índice. */
+.lc-plegable{margin:var(--e2) 0;border:1px solid var(--border);border-radius:var(--r2);background:var(--panel)}
+.lc-plegable>summary{display:flex;align-items:center;min-height:var(--toque);padding:var(--e2) var(--e4);font-size:var(--l-cuerpo);font-weight:600;color:var(--accent-dark);cursor:pointer}
+.lc-plegable[open]>summary{border-bottom:1px solid var(--border)}
+.lc-plegable-cuerpo{padding:var(--e2) var(--e4) var(--e4)}
+.lc-indice-nota{margin:var(--e2) 0;font-size:var(--l-nota);color:var(--muted)}
+@media (max-width:520px){
+  .lc-nav .lc-nav-boton{flex:1 1 40%}
+  .lc-item{flex-direction:column;align-items:stretch}
+}
+/* Desde 840 px la navegación de siete vistas pasa a columna fija a la izquierda. */
+@media (min-width:840px){
+  .lc-raiz{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:var(--e5);align-items:start}
+  .lc-raiz>*{grid-column:2}
+  .lc-raiz>.lc-nav{grid-column:1;grid-row:1 / span 5;flex-direction:column;flex-wrap:nowrap;position:sticky;top:var(--e4);margin:0}
+  .lc-nav .lc-nav-boton{flex:0 0 auto;width:100%;text-align:left}
+}

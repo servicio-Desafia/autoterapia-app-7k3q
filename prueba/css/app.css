@@ -1,0 +1,172 @@
+/* tokens: v1 */
+/* Cascarón: barra superior, barra o riel de las cinco entradas, índice de sección, avisos y componentes base. Todo sobre variables de tokens.css. */
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+:root{--alto-barra:56px;--ancho-riel:7.5rem;--ancho-indice:19rem}
+html{scroll-padding-top:calc(var(--alto-barra) + var(--e2))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:var(--l-cuerpo);line-height:1.5;padding-top:var(--alto-barra);padding-bottom:calc(var(--alto-barra) + env(safe-area-inset-bottom))}
+input,select,textarea{width:100%;min-height:var(--toque);margin-top:var(--e1);padding:var(--e2) var(--e3);border-radius:var(--r1);border:1px solid var(--borde-fuerte);background:var(--superficie);color:var(--ink);font-family:inherit;font-size:var(--l-cuerpo)}
+textarea{line-height:1.5}
+input[type="checkbox"],input[type="radio"]{width:var(--toque);height:var(--toque);min-height:0;margin:0 var(--e2) 0 0;flex:none;accent-color:var(--acento)}
+label{font-size:var(--l-secundario);color:var(--muted);display:block}
+label.casilla{display:flex;align-items:center;min-height:var(--toque);font-size:var(--l-cuerpo);color:var(--ink);margin-top:var(--e2)}
+h1{font-size:var(--l-pantalla);margin:0 0 var(--e1);color:var(--accent-dark)}
+h2{font-size:var(--l-titulo);margin:0 0 var(--e3);color:var(--accent-dark)}
+h3{font-size:var(--l-secundario);color:var(--muted);margin:var(--e4) 0 var(--e2)}
+p{margin:0 0 var(--e2)}
+summary{min-height:var(--toque);padding:var(--e3) 0;cursor:pointer;font-size:var(--l-cuerpo)}
+
+/* Barra superior: nombre de la sección a la izquierda y ayuda a la derecha. */
+.barra-superior{position:fixed;top:0;left:0;right:0;height:var(--alto-barra);z-index:50;display:flex;align-items:center;padding:0 var(--e2);background:var(--panel);border-bottom:1px solid var(--border)}
+.btn-indice{flex:0 1 auto;max-width:calc(100% - 13rem);min-height:var(--toque);padding:0 var(--e3);border:none;border-radius:var(--r1);background:none;color:var(--accent-dark);font-size:var(--l-cuerpo);font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-indice:active{background:var(--accent-light)}
+.cabecera{display:none;max-width:calc(72ch + var(--e6) * 2);margin:0 auto;padding:var(--e4) var(--e4) var(--e1)}
+.cabecera p{margin:0}
+body.vista-hoy .cabecera{display:block}
+
+/* Las cinco entradas: barra inferior en teléfono, riel a la izquierda desde 600 px. */
+nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;padding:0 0 env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--border)}
+nav#tabs button{flex:1 1 0;min-height:var(--toque-principal);padding:var(--e2) var(--e1);border:none;border-top:3px solid transparent;border-radius:0;background:none;color:var(--muted);font-size:var(--l-secundario);cursor:pointer}
+nav#tabs button.on{background:var(--accent-light);border-top-color:var(--accent);color:var(--accent-dark);font-weight:700}
+nav#tabs button:active{background:var(--accent-light)}
+
+/* Índice de sección: el mismo nav#subtabs, a pantalla completa en teléfono y tableta angosta, columna fija desde 840 px. */
+nav#subtabs{display:none;flex-direction:column;position:fixed;top:var(--alto-barra);bottom:calc(var(--alto-barra) + env(safe-area-inset-bottom));left:0;right:0;z-index:45;overflow-y:auto;padding:var(--e2) var(--e3);background:var(--bg)}
+body.indice-abierto nav#subtabs{display:flex}
+nav#subtabs button{display:block;width:100%;min-height:var(--toque-principal);margin:0 0 var(--e1);padding:var(--e2) var(--e3);border:1px solid var(--border);border-left:4px solid transparent;border-radius:var(--r1);background:var(--panel);color:var(--ink);font-size:var(--l-cuerpo);text-align:left;cursor:pointer;transition:background-color var(--mov)}
+nav#subtabs button.on{background:var(--accent-light);border-left-color:var(--accent);color:var(--accent-dark)}
+nav#subtabs button:active{background:var(--accent-light)}
+.indice-nombre{display:block;font-weight:600}
+.indice-desc{display:block;font-size:var(--l-secundario);color:var(--muted);font-weight:400}
+
+main{max-width:calc(72ch + var(--e6) * 2);margin:0 auto;padding:0 var(--e4)}
+
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--e4);margin:var(--e4) 0}
+.btn{display:block;background:var(--accent);color:var(--sobre-acento);border:none;min-height:var(--toque-principal);padding:var(--e3) var(--e5);border-radius:var(--r2);font-size:var(--l-cuerpo);font-weight:600;cursor:pointer;width:100%;margin-top:var(--e4);transition:background-color var(--mov),opacity var(--mov)}
+.btn:active{background:var(--accent-dark);color:var(--sobre-acento)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.ghost{background:none;border:2px solid var(--accent);color:var(--accent-dark);min-height:var(--toque);padding:var(--e2) var(--e4);border-radius:var(--r1);font-size:var(--l-secundario);cursor:pointer;transition:background-color var(--mov)}
+.ghost:active{background:var(--accent-light)}
+.ghost:disabled{opacity:.5;cursor:not-allowed}
+.ghost.on{background:var(--accent);color:var(--sobre-acento)}
+.view{display:none}
+.view.on{display:block}
+.oculto{display:none}
+
+/* Avisos: estado (se cierra con «Entendido»), error (alerta, se cierra solo o a mano) y pausa (no se cierra). */
+.banner{margin:var(--e4) 0}
+.aviso{display:flex;align-items:center;gap:var(--e3);padding:var(--e3) var(--e4);border-radius:var(--r2);background:var(--accent-light);border:1px solid var(--border);color:var(--accent-dark);font-size:var(--l-secundario)}
+.aviso + .aviso{margin-top:var(--e2)}
+.aviso-texto{flex:1 1 auto;min-width:0}
+.aviso .ghost,.aviso .btn{flex:none;margin:0}
+.aviso-error{background:var(--panel);border:2px solid var(--danger);color:var(--ink)}
+.aviso-pausa{background:var(--panel);border:2px solid var(--accent);color:var(--ink)}
+.tarjeta{background:var(--panel);border:1px solid var(--border);border-radius:var(--r2);padding:var(--e4);margin-bottom:var(--e3)}
+.tarjeta strong{color:var(--accent-dark)}
+.tarjeta .sub{color:var(--muted);font-size:var(--l-secundario);margin-left:var(--e2)}
+.linea{font-size:var(--l-secundario);margin-top:var(--e1)}
+.linea b{color:var(--muted)}
+.muted{color:var(--muted)}
+.titulo-seccion{font-size:var(--l-titulo);margin:var(--e5) 0 var(--e3);color:var(--accent-dark)}
+.fila{display:flex;gap:var(--e2);align-items:center;flex-wrap:wrap;margin-top:var(--e3)}
+.rejilla-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--e3)}
+.rejilla-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--e2)}
+.aviso-neutro{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--e3) var(--e4);margin:var(--e3) 0;font-size:var(--l-secundario)}
+.nota{font-size:var(--l-nota);color:var(--muted);margin:var(--e2) 0 0}
+.nota.hint{color:var(--accent-dark)}
+.vacio{color:var(--muted);font-size:var(--l-secundario);padding:var(--e4);text-align:center}
+.peligro-texto{display:inline-flex;align-items:center;background:none;border:none;color:var(--danger);font-size:var(--l-secundario);cursor:pointer;min-height:var(--toque);padding:0 var(--e2);margin-top:var(--e2)}
+.enlace{display:inline-flex;align-items:center;background:none;border:none;color:var(--accent-dark);font-size:var(--l-secundario);cursor:pointer;min-height:var(--toque);padding:0 var(--e2);text-decoration:underline}
+.fila-mapa{display:flex;gap:var(--e3);padding:var(--e2) 0;border-top:1px solid var(--border);font-size:var(--l-secundario)}
+.fila-mapa .nivel{flex:0 0 96px;font-weight:600;color:var(--muted)}
+.fila-mapa .nivel.con-registros{color:var(--accent-dark)}
+.fila-mapa .cuerpo{flex:1}
+.fila-texto{padding:var(--e2) 0;border-top:1px solid var(--border);font-size:var(--l-secundario)}
+.fila-texto .destacado{font-weight:600;color:var(--accent-dark)}
+.cifra{font-size:var(--l-pantalla);font-weight:600;color:var(--accent-dark)}
+.rotulo-prueba{display:inline-block;margin-top:var(--e2);padding:var(--e1) var(--e3);border-radius:var(--r1);border:1px dashed var(--accent);color:var(--accent-dark);font-size:var(--l-nota)}
+.marcapasos{margin:var(--e4) 0;text-align:center}
+.marcapasos-circulo{width:140px;height:140px;margin:var(--e3) auto;border-radius:50%;background:var(--accent-light);border:2px solid var(--accent);transform-origin:center}
+.marcapasos .texto-fase{font-size:var(--l-titulo);color:var(--accent-dark);font-weight:600}
+.grafica{width:100%;height:auto;color:var(--accent);display:block}
+.leyenda{display:flex;gap:var(--e4);font-size:var(--l-nota);color:var(--muted);margin-top:var(--e2)}
+.leyenda svg{width:28px;height:8px;vertical-align:middle;margin-right:var(--e2);color:var(--accent)}
+.video-detalle video{width:100%;max-height:260px;margin-top:var(--e2);border-radius:var(--r1)}
+.vista-previa{width:100%;max-height:200px;margin-top:var(--e2);border-radius:var(--r1);background:var(--bg)}
+.banner .frase-paquete{font-weight:600;word-break:break-all}
+
+/* Rejillas de dos y tres campos: una columna con pantalla angosta. */
+@media (max-width:520px){
+  .rejilla-3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:399px){
+  .rejilla-2,.rejilla-3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+/* Teléfono y tableta angosta: con el índice abierto solo se ve el índice. */
+@media (max-width:839px){
+  body.indice-abierto main,body.indice-abierto .cabecera{display:none}
+}
+
+/* 600 px o más: riel a la izquierda con las cinco entradas. */
+@media (min-width:600px){
+  body{padding-left:var(--ancho-riel);padding-bottom:0}
+  nav#tabs{top:0;right:auto;bottom:0;width:var(--ancho-riel);flex-direction:column;justify-content:flex-start;gap:var(--e1);padding:var(--e3) var(--e2);border-top:none;border-right:1px solid var(--border)}
+  nav#tabs button{flex:0 0 auto;min-height:var(--toque-principal);border-top:none;border-left:4px solid transparent;border-radius:var(--r1);text-align:left;padding:var(--e2) var(--e3)}
+  nav#tabs button.on{border-left-color:var(--accent)}
+  .barra-superior{left:var(--ancho-riel)}
+  nav#subtabs{left:var(--ancho-riel);bottom:0}
+}
+
+/* 840 px o más: riel, columna de índice siempre visible y columna de contenido. */
+@media (min-width:840px){
+  body.con-indice{padding-left:calc(var(--ancho-riel) + var(--ancho-indice))}
+  body.con-indice .barra-superior{left:calc(var(--ancho-riel) + var(--ancho-indice))}
+  body.con-indice nav#subtabs{display:flex;right:auto;width:var(--ancho-indice);border-right:1px solid var(--border)}
+  .btn-indice{display:none}
+  body.vista-hoy main,body.vista-hoy .cabecera{max-width:64rem}
+}
+
+/* Estilos del modo del psicólogo: sin riel ni barra de entradas. */
+body.modo-psicologo{padding-left:0;padding-bottom:0}
+body.modo-psicologo .barra-superior{left:0}
+body.modo-psicologo .btn-indice{display:none}
+
+/* Práctica en curso: queda solo el paso, los controles y la ayuda (3.3). */
+body.en-practica{padding-top:0;padding-bottom:0;padding-left:0}
+body.en-practica .barra-superior,body.en-practica nav#tabs,body.en-practica nav#subtabs,body.en-practica .cabecera,body.en-practica .aviso-estado{display:none !important}
+body.en-practica main{padding-top:var(--alto-barra)}
+
+/* Integración W6: filtro por técnica, conversación de ensayo, protocolo de crisis, banda en el Taller y tendencia del cuerpo. */
+.sim-filtros{align-items:flex-end}
+.sim-filtros label{flex:1 1 180px}
+.sim-conversacion{margin-top:var(--e5);padding-top:var(--e2);border-top:1px solid var(--border)}
+.sim-hilo{margin:var(--e3) 0}
+.sim-msg{margin:var(--e2) 0;padding:var(--e2) var(--e3);border-radius:var(--r2);font-size:var(--l-secundario)}
+.sim-msg-persona{background:var(--accent-light);margin-left:var(--e5)}
+.sim-msg-personaje{background:var(--panel);border:1px solid var(--border);margin-right:var(--e5)}
+.sim-msg-sistema{color:var(--muted);font-size:var(--l-secundario);padding:var(--e1) 0}
+.sim-msg-quien{color:var(--accent-dark)}
+.sim-crisis{background:var(--accent-light);border:2px solid var(--accent);border-radius:var(--radius);padding:var(--e4);margin:var(--e4) 0}
+.sim-crisis-pasos li{margin:var(--e2) 0}
+.sim-crisis-peligro{font-weight:600}
+.tl-btn-banda{margin-top:var(--e4)}
+.tendencia-cuerpo ul{margin:var(--e1) 0 var(--e2);padding-left:var(--e5)}
+
+/* Guardia de crisis: el botón queda sobre los diálogos (capa 55) y bajo el panel de ayuda (capa 100). */
+.ayuda-ahora{position:fixed;top:var(--e1);right:var(--e2);z-index:90;min-height:var(--toque);padding:0 var(--e4);border-radius:var(--r1);border:2px solid var(--danger);background:var(--panel);color:var(--ink);font-size:var(--l-secundario);font-weight:600;cursor:pointer}
+.crisis-fondo{position:fixed;inset:0;z-index:100;background:var(--velo);overflow-y:auto;padding:var(--e4)}
+.crisis-caja{max-width:560px;margin:0 auto;background:var(--panel);color:var(--ink);border:2px solid var(--accent);border-radius:var(--r2);padding:var(--e4)}
+.crisis-caja button{min-height:var(--toque)}
+.crisis-titulo{font-size:var(--l-titulo);margin:0 0 var(--e3);color:var(--accent-dark)}
+.crisis-pasos li{margin:var(--e2) 0}
+.crisis-peligro{font-weight:600}
+.crisis-entiendo{margin-top:var(--e3);width:100%}
+
+/* Foco visible, texto solo para lector y fila de acción. */
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.solo-lector{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.fila-accion{display:flex;align-items:center;gap:var(--e3);min-height:var(--toque-principal)}

@@ -1,0 +1,27 @@
+/* Sistema visual: única fuente de color, letra, espacio, tacto, radio y movimiento (diseño 3.4). Va enlazada de primera. */
+:root{
+  color-scheme:light dark;
+  /* color: claro */
+  --fondo:#f3f6f4; --superficie:#ffffff; --texto:#1f2d2a; --texto-2:#52625d;
+  --borde:#dfe6e2; --borde-fuerte:#7d8f89;
+  --acento:#3a6b5e; --sobre-acento:#ffffff; --acento-suave:#e6efe9; --acento-texto:#244e42;
+  --peligro:#a8432f; --sobre-peligro:#ffffff; --foco:#244e42; --velo:rgba(0,0,0,.6);
+  /* letra: nunca menos de .875rem */
+  --l-nota:.875rem; --l-secundario:.9375rem; --l-cuerpo:1.0625rem; --l-titulo:1.25rem; --l-pantalla:1.5rem; --l-paso:1.375rem;
+  /* espacio: escala de 4 */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px;
+  /* tacto, radio y movimiento */
+  --toque:48px; --toque-principal:56px; --r1:8px; --r2:12px; --r3:16px; --mov:160ms;
+  /* alias de los nombres actuales (no se borran) */
+  --bg:var(--fondo); --panel:var(--superficie); --ink:var(--texto); --muted:var(--texto-2);
+  --accent:var(--acento); --accent-light:var(--acento-suave); --accent-dark:var(--acento-texto);
+  --border:var(--borde); --danger:var(--peligro); --radius:var(--r2);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --fondo:#121715; --superficie:#1b211f; --texto:#e7efe9; --texto-2:#a9b9b2;
+    --borde:#2b3531; --borde-fuerte:#7f918a;
+    --acento:#6fbfa2; --sobre-acento:#0d1f19; --acento-suave:#223a32; --acento-texto:#9fd9c1;
+    --peligro:#e08a76; --sobre-peligro:#1b0f0b; --foco:#9fd9c1;
+  }
+}

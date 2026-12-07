@@ -1,0 +1,51 @@
+/* tokens: v1 */
+/* Taller de prácticas (prefijo tl-). Usa las variables de tokens.css. El modo inmersivo lo define app.css. */
+#view-taller{max-width:760px;margin:0 auto;padding:var(--e4)}
+.tl-aviso,.tl-nota{font-size:var(--l-nota);color:var(--muted)}
+.tl-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:var(--e3);margin:var(--e3) 0}
+#view-taller select,#view-taller textarea{display:block;width:100%;min-height:var(--toque);font:inherit;font-size:1rem;padding:var(--e2) var(--e3);border:1px solid var(--borde-fuerte);border-radius:var(--r1);background:var(--panel);color:var(--ink)}
+.tl-tarjeta{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--e3) var(--e4);margin:var(--e3) 0}
+.tl-fila{min-height:var(--toque-principal)}
+.tl-tarjeta h2{margin:0 0 var(--e1);font-size:var(--l-titulo)}
+.tl-datos{font-size:var(--l-nota);color:var(--muted)}
+.tl-vacio{color:var(--muted);padding:var(--e3) 0}
+.tl-bloque{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--e3) var(--e4);margin:var(--e3) 0}
+.tl-lista{margin:0;padding-left:20px}
+.tl-no,.tl-parar,.tl-derivar{border-left:4px solid var(--danger)}
+.tl-parar-texto{font-weight:600;color:var(--accent-dark)}
+.tl-bloqueo{background:var(--accent-light);border:1px solid var(--accent);border-radius:var(--radius);padding:var(--e3) var(--e4);margin:var(--e3) 0}
+.tl-plegable{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:0 var(--e4);margin:var(--e2) 0}
+.tl-plegable>summary{min-height:var(--toque-principal);display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--accent-dark)}
+.tl-plegable[open]>summary{margin-bottom:var(--e2)}
+.tl-plegable>:last-child{margin-bottom:var(--e3)}
+.tl-btn,.tl-btn-sec,.tl-btn-parar{font:inherit;font-size:var(--l-cuerpo);border-radius:var(--r1);padding:var(--e3) var(--e5);margin:var(--e2) var(--e2) var(--e2) 0;cursor:pointer;min-height:var(--toque)}
+.tl-btn{background:var(--accent);color:var(--sobre-acento);border:none;min-height:var(--toque-principal)}
+.tl-btn-sec{background:transparent;color:var(--accent-dark);border:1px solid var(--accent)}
+.tl-btn-parar{background:transparent;color:var(--danger);border:2px solid var(--danger);min-height:var(--toque-principal)}
+.tl-paso{font-size:var(--l-paso);line-height:1.5;margin:var(--e4) 0}
+.tl-crono{font-size:var(--l-pantalla);font-weight:600;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.tl-marcapasos{text-align:center;margin:var(--e4) 0}
+.tl-circulo{width:140px;height:140px;margin:var(--e3) auto;border-radius:50%;background:var(--accent-light);border:2px solid var(--accent);transform-origin:center}
+.tl-fase{font-size:var(--l-titulo);font-weight:600;color:var(--accent-dark)}
+.tl-acciones{display:flex;flex-wrap:wrap;gap:var(--e2);margin-top:var(--e4);position:sticky;bottom:0;padding:var(--e3) 0;background:var(--bg)}
+.tl-acciones .tl-btn,.tl-acciones .tl-btn-parar{flex:1 1 9rem;margin:0}
+.tl-guion{margin:var(--e3) 0}
+.tl-guion>summary{min-height:var(--toque);display:flex;align-items:center;cursor:pointer}
+.tl-opciones label.casilla{font-size:1rem;min-height:var(--toque);display:flex;align-items:center;gap:var(--e2)}
+.tl-errores{color:var(--danger);min-height:1.2em}
+@media (prefers-reduced-motion: reduce){.tl-circulo{transition:none}}
+
+/* Guía en audio (prefijo ag-) */
+.tl-audio{margin:var(--e2) 0}
+.tl-ag-reproductor{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--e4)}
+.tl-ag-aviso{font-size:var(--l-secundario);margin:6px 0;color:var(--accent-dark)}
+.tl-ag-malestar{font-weight:600}
+.tl-ag-acciones{display:flex;gap:var(--e3);margin:var(--e4) 0}
+.tl-ag-btn{font:inherit;font-size:var(--l-titulo);font-weight:600;border-radius:var(--r2);padding:var(--e4) var(--e5);min-height:var(--toque-principal);min-width:140px;cursor:pointer;flex:1}
+.tl-ag-iniciar{background:var(--accent);color:var(--sobre-acento);border:none}
+.tl-ag-detener,.tl-ag-mal{background:transparent;color:var(--danger);border:3px solid var(--danger)}
+.tl-ag-mal{width:100%;margin-top:var(--e3);font-size:1rem;min-height:var(--toque)}
+.tl-ag-iniciar:disabled{opacity:.5}
+.tl-ag-barra{width:100%;margin:6px 0}
+.tl-ag-tiempo{font-size:var(--l-titulo);font-variant-numeric:tabular-nums;color:var(--accent-dark);margin:var(--e1) 0}
+.tl-ag-mensaje{font-size:var(--l-secundario);color:var(--muted);min-height:1.2em}

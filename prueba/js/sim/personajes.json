@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "estado": "BOR",
+  "rotulo": "BORRADOR sin validar por tu psicólogo. Personajes inventados: ninguno es una persona real.",
+  "aviso": "La persona real puede responder distinto. Si la conversación toca una relación importante, llévala primero a supervisión.",
+  "personajes": [
+    {
+      "id": "colega",
+      "nombre": "La colega del turno",
+      "rol": "colega",
+      "rasgos_habla": ["frases cortas", "directa y amable", "dice «listo» y «dale»"],
+      "firmeza": 0.6,
+      "reparto": { "acepta": 3, "contrapropone": 3, "declina": 4 },
+      "resistencias": {
+        "pide_aclarar": { "aclarar": 3, "malentendido": 1, "evasiva": 1 },
+        "contrapropone": { "acuerdo_condicionado": 2, "otra_propuesta": 2 },
+        "declina": { "respeto": 3, "enojo_contenido": 1, "evasiva": 1 }
+      },
+      "frases": {
+        "acepta": {
+          "directa": ["Listo, de acuerdo. Así lo dejamos.", "Dale, cuenta conmigo. Quedamos así."]
+        },
+        "pide_aclarar": {
+          "aclarar": ["¿Qué sería exactamente y para cuándo? Así lo entiendo bien.", "¿Para cuándo, exactamente? No me quedó claro."],
+          "malentendido": ["¿Entonces {lo_que} es solo para esta semana? Yo había entendido otra cosa.", "A ver si entendí: ¿es algo que hago yo sola, o lo hacemos entre las dos?"],
+          "evasiva": ["Uy, ahorita ando con mil cosas. ¿Eso es para ya o puede esperar?", "Déjame pensarlo. ¿Qué tan urgente es?"]
+        },
+        "contrapropone": {
+          "acuerdo_condicionado": ["Puedo, pero solo si me lo confirmas por escrito.", "Sí, siempre que me avises un día antes."],
+          "otra_propuesta": ["Esa fecha no me queda. ¿Qué tal si lo hacemos el jueves?", "Te propongo otra cosa: lo vemos mañana y lo cerramos ahí."]
+        },
+        "declina": {
+          "respeto": ["Gracias por decírmelo de frente. Esta vez no puedo.", "Prefiero que no. Gracias por preguntarme."],
+          "enojo_contenido": ["Mira, este no es el momento. No voy a poder.", "Otra cosa más encima. No, esta vez no."],
+          "evasiva": ["No sé si pueda. Prefiero no comprometerme ahora.", "Ahorita no me comprometo a nada. Ya vemos."]
+        }
+      }
+    },
+    {
+      "id": "jefe",
+      "nombre": "El jefe de área",
+      "rol": "jefe",
+      "rasgos_habla": ["formal", "siempre con poco tiempo", "pide fechas y plazos"],
+      "firmeza": 0.7,
+      "reparto": { "acepta": 2, "contrapropone": 4, "declina": 4 },
+      "resistencias": {
+        "pide_aclarar": { "aclarar": 3, "malentendido": 1, "evasiva": 2 },
+        "contrapropone": { "acuerdo_condicionado": 2, "otra_propuesta": 2 },
+        "declina": { "respeto": 2, "enojo_contenido": 1, "evasiva": 2 }
+      },
+      "frases": {
+        "acepta": {
+          "directa": ["De acuerdo. Cuente con eso.", "Está bien, lo hacemos así. Hecho."]
+        },
+        "pide_aclarar": {
+          "aclarar": ["¿Para qué día sería? No tengo la fecha clara.", "¿Qué sería exactamente, y en qué plazo?"],
+          "malentendido": ["Un momento: ¿esto lo asumo yo, o solo lo apruebo?", "¿Entonces {lo_que} implica a todo el equipo? Yo había entendido que no."],
+          "evasiva": ["Estoy en reuniones toda la semana. ¿Es algo que no pueda esperar?", "Eso lo vemos luego. ¿Lo puede dejar por escrito?"]
+        },
+        "contrapropone": {
+          "acuerdo_condicionado": ["Lo hacemos, pero solo si queda por escrito.", "De acuerdo, siempre que me lo recuerde un día antes."],
+          "otra_propuesta": ["Esa fecha no me sirve. ¿Qué tal si lo pasamos a la próxima semana?", "Le propongo algo distinto: lo revisamos el viernes, con calma."]
+        },
+        "declina": {
+          "respeto": ["Agradezco que lo plantee, pero no puedo asumirlo ahora.", "No me sirve así. Lo respeto, pero la respuesta es no."],
+          "enojo_contenido": ["Eso no estaba en el plan. No voy a poder.", "Con esta carga, no. No es posible."],
+          "evasiva": ["No sé si pueda. Prefiero no prometer nada.", "Por ahora no me comprometo. Ya veremos."]
+        }
+      }
+    },
+    {
+      "id": "socio",
+      "nombre": "El socio del negocio",
+      "rol": "socio",
+      "rasgos_habla": ["informal", "negocia todo", "habla de tiempo y plata"],
+      "firmeza": 0.5,
+      "reparto": { "acepta": 3, "contrapropone": 4, "declina": 3 },
+      "resistencias": {
+        "pide_aclarar": { "aclarar": 3, "malentendido": 2, "evasiva": 1 },
+        "contrapropone": { "acuerdo_condicionado": 3, "otra_propuesta": 2 },
+        "declina": { "respeto": 2, "enojo_contenido": 1, "evasiva": 1 }
+      },
+      "frases": {
+        "acepta": {
+          "directa": ["Pues sí, listo. Hagámoslo así.", "Me parece bien. Trato hecho."]
+        },
+        "pide_aclarar": {
+          "aclarar": ["Pues dime bien: ¿qué sería y para cuándo?", "¿Cuánto tiempo o plata implicaría eso? No lo veo claro."],
+          "malentendido": ["Ah, ¿o sea que {lo_que} corre por mi cuenta? Yo pensé que era a medias.", "¿Me hablas de esta semana o del mes? Porque no es lo mismo."],
+          "evasiva": ["Pues mira, ahorita estoy full. ¿Eso es urgente?", "Veamos, ¿qué tan urgente es? Ahorita no tengo cabeza."]
+        },
+        "contrapropone": {
+          "acuerdo_condicionado": ["Listo, pero solo si repartimos el trabajo a medias.", "Acepto, con una condición: que lo dejemos por escrito."],
+          "otra_propuesta": ["Así no me queda. ¿Qué tal si lo hacemos a medias?", "Mejor te propongo esto: lo hacemos el lunes y dividimos el costo."]
+        },
+        "declina": {
+          "respeto": ["Gracias por contármelo, pero no puedo con eso ahora.", "Prefiero que no. Es una decisión mía, nada personal."],
+          "enojo_contenido": ["Hombre, otra vez lo mismo. No, así no.", "Sinceramente, me cae mal el momento. No voy a poder."],
+          "evasiva": ["No sé si pueda. Prefiero no decir que sí a la carrera.", "No me comprometo ahora. Ya miramos."]
+        }
+      }
+    },
+    {
+      "id": "hermana",
+      "nombre": "La hermana mayor",
+      "rol": "hermana",
+      "rasgos_habla": ["cálida y directa", "a veces cambia de tema", "dice «ay» y «es que»"],
+      "firmeza": 0.5,
+      "reparto": { "acepta": 4, "contrapropone": 3, "declina": 3 },
+      "resistencias": {
+        "pide_aclarar": { "aclarar": 3, "malentendido": 2, "evasiva": 2 },
+        "contrapropone": { "acuerdo_condicionado": 2, "otra_propuesta": 2 },
+        "declina": { "respeto": 3, "enojo_contenido": 1, "evasiva": 2 }
+      },
+      "frases": {
+        "acepta": {
+          "directa": ["Sí, puedo. Quedamos así.", "Dale, de acuerdo. Cuenta conmigo."]
+        },
+        "pide_aclarar": {
+          "aclarar": ["¿Para cuándo lo necesitas? No te entendí bien.", "¿Qué sería exactamente? Explícamelo otra vez."],
+          "malentendido": ["¿Me estás pidiendo que lo haga yo sola? Yo pensé que era entre las dos.", "A ver, ¿{lo_que} es para este fin de semana? Yo había entendido el próximo."],
+          "evasiva": ["Ay, justo ahora tengo mil cosas. ¿Puedes dejarlo para después?", "Mmm, no sé. ¿Es muy urgente?"]
+        },
+        "contrapropone": {
+          "acuerdo_condicionado": ["Sí, pero solo si me avisas con tiempo.", "Puedo, siempre que no sea muy tarde."],
+          "otra_propuesta": ["Ese día no me queda. ¿Qué tal si lo hacemos el sábado?", "Te propongo algo: lo hablamos este fin de semana y ahí decidimos."]
+        },
+        "declina": {
+          "respeto": ["Te quiero, pero esta vez no puedo.", "Gracias por decírmelo. Prefiero que no."],
+          "enojo_contenido": ["Es que todo es para ya. No, esta vez no.", "Me sorprende que me lo pidas así. No voy a poder."],
+          "evasiva": ["No sé si pueda. Prefiero no prometerte nada.", "Ahora no me comprometo. Hablemos luego."]
+        }
+      }
+    }
+  ]
+}

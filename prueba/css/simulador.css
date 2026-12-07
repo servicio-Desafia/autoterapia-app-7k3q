@@ -1,0 +1,47 @@
+/* tokens: v1 */
+/* Estilos del simulador. Solo clases con prefijo sim-. Todo valor sale de las variables de tokens.css. */
+.sim-raiz{margin:0}
+.sim-franja{border-left:4px solid var(--acento);font-weight:600;color:var(--acento-texto);position:sticky;top:0;z-index:2}
+.sim-aviso{margin:var(--e2) 0}
+.sim-zona{margin:var(--e3) 0;border:1px solid var(--borde);border-radius:var(--r2);background:var(--superficie)}
+.sim-zona>summary{min-height:var(--toque);padding:var(--e2) var(--e4);display:flex;align-items:center;cursor:pointer;font-size:var(--l-titulo);font-weight:600;color:var(--acento-texto);border-radius:var(--r2)}
+.sim-zona-nombre{margin:0;font-size:inherit;font-weight:inherit;color:inherit}
+.sim-zona>summary:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.sim-zona[open]>summary{min-height:var(--toque);border-bottom:1px solid var(--borde);border-radius:var(--r2) var(--r2) 0 0}
+.sim-zona-cuerpo{padding:var(--e3) var(--e4) var(--e1)}
+.sim-tarjeta{padding:var(--e3)}
+.sim-caso-titulo{margin:0 0 var(--e1);font-size:var(--l-secundario);color:var(--acento-texto)}
+.sim-caso-detalle{font-size:var(--l-nota);margin:0 0 var(--e2)}
+.sim-acciones{gap:var(--e2)}
+.sim-acciones .btn,.sim-respuestas .btn{width:auto;margin-top:0;min-height:var(--toque)}
+.sim-respuestas{margin-top:var(--e3)}
+.sim-carga-pesada{margin-top:var(--e5);padding-top:var(--e2);border-top:1px solid var(--borde)}
+.sim-bloque{margin:var(--e3) 0}
+.sim-subtitulo{font-size:var(--l-nota);color:var(--texto-2);margin:var(--e3) 0 var(--e1)}
+.sim-texto{margin:0 0 var(--e2);font-size:var(--l-secundario)}
+.sim-encabezado{margin-bottom:var(--e2)}
+.sim-caso{margin:0}
+.sim-cuerpo{margin-top:var(--e3)}
+.sim-paso-cabecera{margin-bottom:var(--e2)}
+.sim-paso-nombre{font-weight:600;color:var(--acento-texto);margin:0}
+.sim-titulo-foco{margin:0 0 var(--e2);outline:none}
+.sim-paso{margin:var(--e2) 0}
+.sim-tiempos{margin-top:var(--e2)}
+.sim-pregunta{font-weight:600;margin:var(--e4) 0 var(--e1)}
+.sim-respuesta{margin:var(--e2) 0 0}
+.sim-pausa,.sim-detenido,.sim-ayuda,.sim-error{margin:var(--e3) 0}
+.sim-real-acceso{margin-top:var(--e4);text-align:right}
+.sim-boton-real{width:auto;min-height:var(--toque)}
+.sim-real{margin:var(--e3) 0}
+.sim-registros,.sim-fin{margin:var(--e3) 0}
+.sim-registro{margin-bottom:var(--e3)}
+.sim-registro-dia{font-size:var(--l-nota);margin:0 0 var(--e2)}
+.sim-registro-grupo{margin:var(--e2) 0}
+.sim-campo-nombre{color:var(--texto-2);font-weight:600}
+.sim-campo-valor{color:var(--texto)}
+.sim-ejemplo{margin-left:var(--e2);padding:var(--e1) var(--e2);border-radius:var(--r1);border:1px dashed var(--acento);color:var(--acento-texto);font-size:var(--l-nota)}
+.sim-lista{margin:var(--e1) 0 0;padding-left:var(--e5);font-size:var(--l-secundario)}
+.sim-lista li{margin:var(--e1) 0}
+.sim-fuentes{list-style:disc}
+.sim-fuente-afirmacion{color:var(--texto)}
+.sim-fuente-cita{font-size:var(--l-nota)}
